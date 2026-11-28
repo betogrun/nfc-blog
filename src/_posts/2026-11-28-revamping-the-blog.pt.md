@@ -2,7 +2,7 @@
 layout: post
 title: "Por que eu não fiz o meu blog do zero"
 description: "Sobre a tentação de construir tudo do zero com IA, e por que frameworks e bibliotecas continuam importantes."
-tags: []
+tags: [ai, ruby, bridgetown]
 published: false
 ---
 
