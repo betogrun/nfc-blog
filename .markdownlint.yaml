@@ -1,0 +1,4 @@
+# markdownlint settings for the posts, read by the editor's linter (markdownlint-cli2).
+# Defaults stay on, minus the rules that fight the blog's conventions:
+MD013: false # a paragraph is one long line; the browser wraps it
+MD014: false # shell commands in console blocks start with "$" even without output
