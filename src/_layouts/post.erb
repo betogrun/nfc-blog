@@ -10,9 +10,12 @@ layout: default
     <% end %>
   </header>
 
+  <% body = HeadingAnchors.add(OpeningPhrase.wrap(yield), label: t("post.section_link")) %>
+  <%= render ArticleToc.new(entries: TableOfContents.entries(body)) %>
+
   <div class="article-content" data-copy="<%= t("code.copy") %>"
     data-copy-copied="<%= t("code.copied") %>" data-copy-failed="<%= t("code.copy_failed") %>">
-    <%= HeadingAnchors.add(OpeningPhrase.wrap(yield), label: t("post.section_link")).html_safe %>
+    <%= body.html_safe %>
   </div>
 
   <p class="article-filed">

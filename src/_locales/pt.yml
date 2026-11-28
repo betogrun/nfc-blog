@@ -30,6 +30,7 @@ pt:
     contents: Sumário
     enable_javascript: Ative o JavaScript para ver os comentários.
     section_link: Link pra esta seção
+    on_this_page: Nesta página
   code:
     copy: Copiar
     copied: Copiado
