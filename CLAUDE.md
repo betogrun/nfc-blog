@@ -154,6 +154,19 @@ Work is issue-driven, and Ruby code is written test-first.
 - `<head>` metadata (Open Graph, Twitter card, canonical) comes from bridgetown-seo-tag
   via the `seo_metadata` helper (`plugins/builders/seo_metadata.rb`); don't hand-write
   those tags. Site-wide values live in `src/_data/site_metadata.yml`.
+- Each post gets its own Open Graph card (#161), a 1200×630 PNG served next to it
+  (`/posts/<slug>.png`, `/pt/posts/<slug>.png`): the date and topics in mono, the title in EB
+  Garamond (the largest size that fits in three lines), a rule, the site name and its address,
+  on the light paper. `Builders::OgCards` makes it the post's `image` (with width, height and the
+  title as alt) and its twitter card `summary_large_image`; seo-tag writes the tags. A post with
+  an `image:` in its front matter keeps it; other pages keep the site image (`src/_defaults.yml`).
+  - Drawing: `frontend/og_card/render.js` (Node, run by the build) lays the card out with fontkit
+    from the WOFF2 fonts in `frontend/fonts/`, turns the text into outlines and renders the SVG with
+    resvg (`@resvg/resvg-js`); both are pinned npm dev dependencies, with no browser or system
+    fonts. Line breaking and the meta line are in `layout.js`, tested with `npm test`.
+  - Caching: `OgCards` (`plugins/og_cards.rb`) keeps the cards in `tmp/og_cards/<digest>/`, keyed
+    on what a card shows and on the renderer's files, fonts and `package-lock.json`, so a card is
+    drawn again only when one of them changes; the build adds them as static files.
 - The header has no site links (#141): its top line holds the search magnifier (#159), the
   language selector and the theme toggle, and the masthead signs every page "by Alberto Rocha", linking to About; the footer
   links to About too. `TopicIndex` (every tag, alphabetical, with its post count) closes every
