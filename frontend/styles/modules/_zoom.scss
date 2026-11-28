@@ -1,0 +1,123 @@
+// =============================================================================
+// Enlarged images (#164)
+// =============================================================================
+
+// An image marked {: .zooming} in a post sits in a button (frontend/javascript/zoom.js) and
+// opens in a modal dialog that covers the window, over the page's own paper.
+
+@use "../variables" as *;
+@use "../mixins" as *;
+
+$zoom-speed: .18s;
+
+// The button around the image looks like the image alone.
+.zoom-open {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+  margin-bottom: 24px;
+  cursor: zoom-in;
+  background: none;
+  border: 0;
+
+  .article-content & img {
+    margin-bottom: 0;
+  }
+}
+
+// The dialog fills the window and centers the image; a click anywhere closes it.
+.zoom {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  color: var(--ink-strong);
+  cursor: zoom-out;
+  background: transparent;
+  border: 0;
+  outline: none; // it has the focus while open, and covers the whole window
+  opacity: 0;
+  transition: opacity $zoom-speed ease-out, overlay $zoom-speed allow-discrete,
+    display $zoom-speed allow-discrete;
+
+  &[open] {
+    display: grid;
+    place-items: center;
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  &::backdrop {
+    background-color: color-mix(in srgb, var(--page-background) 96%, transparent);
+    opacity: 0;
+    transition: opacity $zoom-speed ease-out, overlay $zoom-speed allow-discrete,
+      display $zoom-speed allow-discrete;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  // Without a size from the script (the image not loaded yet), the window still holds it.
+  img {
+    max-width: calc(100% - 32px);
+    max-height: calc(100% - 128px);
+    box-shadow: 0 6px 28px rgb(0 0 0 / 18%);
+    transform: scale(.96);
+    transition: transform $zoom-speed ease-out;
+  }
+
+  &[open] img {
+    transform: none;
+
+    @starting-style {
+      transform: scale(.96);
+    }
+  }
+}
+
+.zoom-close {
+  @include touch-target;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 0;
+  font-family: $display-font-family;
+  font-size: 34px;
+  line-height: 1;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+// The page behind doesn't scroll while an image is open.
+:root:has(.zoom[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom,
+  .zoom::backdrop,
+  .zoom img {
+    transition: none;
+  }
+}
+
+// Paper shows the image where it sits in the post.
+@media print {
+  .zoom {
+    display: none !important;
+  }
+}
