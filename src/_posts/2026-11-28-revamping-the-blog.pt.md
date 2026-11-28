@@ -26,7 +26,7 @@ No meio disso vieram as perguntas que me fizeram parar. Eu queria um lugar pra e
 
 Construir o blog do zero não era o meu objetivo. O que eu queria era voltar a ter um lugar só meu, e o quanto antes. Um endereço que é meu, onde os textos técnicos de anos atrás e os do Substack ficam juntos, com o código à mão pra mexer quando der vontade.
 
-E ser meu não quer dizer ser feito por mim. Já tenho outros projetos pessoais e sobra pouco tempo, e mesmo com a ajuda da IA ainda precisamos tomar várias decisões. No caso de um blog do zero, seria escrever tudo o que já existe em outras plataformas: feed, sitemap, paginação, tags, as informações que aparecem quando alguém compartilha um link. O que faz o blog ser meu é o domínio, os textos e poder mudar o que eu quiser.
+E ser meu não quer dizer ser feito por mim. O tempo que eu tenho pro blog é curto, e prefiro usar esse tempo pra escrever, não pra manter um gerador de sites. Mesmo com a ajuda da IA, ainda precisamos tomar várias decisões. No caso de um blog do zero, seria escrever tudo o que já existe em outras plataformas: feed, sitemap, paginação, tags, as informações que aparecem quando alguém compartilha um link. O que faz o blog ser meu é o domínio, os textos e poder mudar o que eu quiser.
 
 Isso também não quer dizer largar o Substack. É lá que estão os leitores e a newsletter, e os mesmos textos vão estar nos dois lugares, mas a casa é o blog. Existe até um nome pra isso na comunidade IndieWeb: [POSSE](https://indieweb.org/POSSE){:target="_blank"}, de *Publish on your Own Site, Syndicate Elsewhere*, ou seja, publicar no seu próprio site e distribuir pros outros lugares a partir dele.
 
@@ -38,8 +38,8 @@ Só depois que a base estava de pé é que vieram as novidades: um nome novo, um
 
 ## Pra além do blog
 
-Nada disso é novidade. Quem trabalha com software há alguns anos já ouviu muitas vezes que não vale a pena reinventar a roda, nem desconsiderar bibliotecas e frameworks que já existem. O que mudou é que, com IA, construir do zero ficou muito mais fácil, e isso é uma tentação. Fica fácil sair construindo antes de saber direito do que precisamos. A IA responde o que perguntamos, e a qualidade da escolha depende de quão bem a necessidade está definida.
+Nada disso é novidade, e é algo em que eu acredito muito. Gosto da imagem de subir nos ombros de gigantes: frameworks e bibliotecas são isso pra mim, anos de decisões, correções e casos estranhos que muita gente já resolveu. Com IA, tem quem diga que dá pra gerar tudo e dispensar frameworks e bibliotecas. Eu continuo achando que eles são necessários. O que mudou é que construir do zero ficou muito mais fácil, e isso é uma tentação. Fica fácil sair construindo antes de saber direito do que precisamos. A IA responde o que perguntamos, e a qualidade da escolha depende de quão bem a necessidade está definida.
 
 E isso não vale só pra projeto pessoal. Times inteiros podem cair na mesma armadilha: com IA, começar algo novo parece rápido, e a conta da manutenção só chega depois. Antes de escolher uma tecnologia, vale parar, definir o que se precisa de verdade e deixar isso guiar a escolha.
 
-Daqui pra frente, o blog e o Substack vão ter os mesmos textos, e os que saíram no Substack vão chegando ao blog aos poucos. Claro, um dia isso pode mudar e talvez eu faça a minha própria plataforma de blogs. Essa possibilidade sempre vai existir.
+Quanto ao blog, um dia essa decisão pode mudar e talvez eu faça a minha própria plataforma. Essa possibilidade sempre vai existir.
