@@ -16,7 +16,7 @@ A partir daí a tentação apareceu rápido. Por que não fazer um blog do zero?
 
 ## A conversa
 
-Levei a dúvida pra IA, e o que aconteceu foi curioso: a cada coisa que eu contava, a recomendação mudava. Quando a pergunta era só se o Jekyll ainda valia a pena, a sugestão foi atualizar e seguir com ele. Quando contei que gostava de Ruby e queria mexer no blog escrevendo Ruby, a sugestão virou o Bridgetown, um gerador que nasceu como fork do Jekyll e deixa escrever templates, componentes e configuração em Ruby. Quando eu mesmo puxei a conversa pra fazer do zero, porque como engenheiro queria o blog como algo mais que um lugar pra escrever, ela concordou que era a opção mais coerente.
+Levei a dúvida pra IA, e o que aconteceu foi curioso: a cada coisa que eu contava, a recomendação mudava. Quando a pergunta era só se o Jekyll ainda valia a pena, a sugestão foi atualizar e seguir com ele. Quando contei que gostava de Ruby e queria programar o blog em Ruby, a sugestão virou o Bridgetown, um gerador que nasceu como fork do Jekyll e deixa escrever templates, componentes e configuração em Ruby. Quando eu mesmo puxei a conversa pra fazer do zero, porque como engenheiro queria o blog como algo mais que um lugar pra escrever, ela concordou que era a opção mais coerente.
 
 Repare que nenhuma opção nova apareceu nesse meio tempo. Quem estava mudando era eu, conforme explicava melhor o que queria.
 
