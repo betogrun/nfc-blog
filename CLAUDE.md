@@ -143,16 +143,19 @@ Work is issue-driven, and Ruby code is written test-first.
   commands after a `$` or `%` prompt; Rouge also marks some output as a prompt (`.gp`).
   `bash`, `shell`, `sh` and `zsh` blocks lose a leading `$ ` on each line and keep every line.
 - Keyboard (#154): a "skip to content" link, the first focusable element on every page, jumps to
-  `<main id="content">`. `←`/`→` follow the page's older/newer link (`.article-nav-*` on posts,
-  `.article-pagination-*` on lists) via `arrow_keys.js`; when a key acts is decided in
-  `arrow_link.js`, tested with `npm test` (no modifiers, not in form controls, buttons or a
-  scrolling code block). `/` is kept for a future search. The interface doesn't list the keys.
+  `<main id="content">`. `keyboard.js` handles the keys: `←`/`→` follow the page's older/newer
+  link (`.article-nav-*` on posts, `.article-pagination-*` on lists), and `/` opens search
+  (#159): it focuses the field on the search page and follows the header's magnifier elsewhere.
+  When a key acts is decided in `arrow_link.js` (no modifiers, not in form controls, buttons or
+  a scrolling code block) and `search_key.js` (not while typing in a field; Shift and AltGr
+  allowed, since some layouts need them for `/`), both tested with `npm test`. The interface
+  doesn't list the keys; only the magnifier's tooltip names `/`.
 - Icons: `render Icon.new("name")` inlines `frontend/icons/name.svg`.
 - `<head>` metadata (Open Graph, Twitter card, canonical) comes from bridgetown-seo-tag
   via the `seo_metadata` helper (`plugins/builders/seo_metadata.rb`); don't hand-write
   those tags. Site-wide values live in `src/_data/site_metadata.yml`.
-- The header has no site links (#141): its top line holds the language selector and the theme
-  toggle, and the masthead signs every page "by Alberto Rocha", linking to About; the footer
+- The header has no site links (#141): its top line holds the search magnifier (#159), the
+  language selector and the theme toggle, and the masthead signs every page "by Alberto Rocha", linking to About; the footer
   links to About too. `TopicIndex` (every tag, alphabetical, with its post count) closes every
   home page and makes up the Topics page at `/tags`.
 - The home's subtitle, in the masthead under the name and the byline, rolls one of `taglines` (in `site_metadata.yml`) per
@@ -164,6 +167,29 @@ Work is issue-driven, and Ruby code is written test-first.
   API and a coarse pointer); elsewhere it shows and hides the `ShareLinks` row under it (copy
   link, LinkedIn, Bluesky, X, Hacker News, Reddit, email), built in Ruby from the post's title
   and URL. Plain links only: no third-party scripts or tracking parameters.
+- Search (#159) is client-side, with Pagefind (an npm dev dependency, pinned): `bin/bt deploy`
+  builds the site, then runs Pagefind over `output/` (settings in `pagefind.yml`), which writes
+  the index and its script to `output/pagefind/`. The dev server builds no index: run
+  `bin/bt search:index` after `bin/bt start` has built the site (`keep_files` keeps it across
+  rebuilds).
+  - What is indexed: posts only, through `data-pagefind-body` on the post layout's `<article>`
+    (title, description, text). Inside it, `data-pagefind-ignore` leaves out the meta line,
+    the table of contents, the heading `#` anchors, "filed under" with the share button and the
+    share row; the nav, Disqus and the rest of the page sit outside it. Each post also carries
+    its date as meta (ISO) and filters: `tag` and `listed` (the languages whose lists show it,
+    `Locales.listed_in`, one empty element per language because Pagefind takes one filter
+    value per attribute).
+  - Languages: Pagefind builds one index per `<html lang>`. The search page (`src/search.erb`,
+    `/search` and `/pt/search`) searches its own language's; under `/pt/` the English index is
+    merged in (`mergeIndex`, from a full URL, since Pagefind skips its own bundle's path) and
+    the search keeps to `listed: pt`, so the English posts not translated yet show up marked
+    "em inglês", as in the lists.
+  - The page: `search.js` loads `/pagefind/pagefind.js` on that page only and renders our own
+    markup (title, excerpt with the matched words in `<mark>` on `--mark`, date in the page's
+    format); what a result shows is decided in `search_view.js`, tested with `npm test`. Its
+    words come from `data-search-*` attributes (`search:` in the locales). The form works
+    without the script through `?q=`, which the script keeps in the address; without
+    JavaScript the page says that search needs it. `Esc` clears the field.
 - Visual checks: headless Chromium screenshots of `bin/bt start`; simulate the dark
   OS setting with `--blink-settings=preferredColorScheme=0`.
 
@@ -197,5 +223,6 @@ Work is issue-driven, and Ruby code is written test-first.
 | Lint (autofix: `-a`)        | `bin/rubocop`    |
 | Link check (`--external` adds outside links) | `bin/bt check_links` |
 | Full CI gate                | `bin/ci`         |
-| Production build            | `bin/bt deploy`  |
+| Production build (with the search index) | `bin/bt deploy` |
+| Search index for the dev server | `bin/bt search:index` |
 | Check a deployed site       | `bin/bt check_deploy <url>` |
