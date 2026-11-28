@@ -131,6 +131,9 @@ Work is issue-driven, and Ruby code is written test-first.
 - Every h2–h4 in a post links to itself through a `#` that `HeadingAnchors`
   (`plugins/heading_anchors.rb`) appends in the post layout, using Kramdown's ids. Don't change
   how ids are generated: shared links point at them.
+- On paper (`frontend/styles/_print.scss`, #147) an outside link prints its URL after its text.
+  A link whose text already is its URL (an autolink, `<https://…>`) gets the `autolink` class
+  from `Autolinks` (`plugins/autolinks.rb`, #163) in the post layout and prints it once.
 - A post with three or more sections gets a table of contents (#152) between its header and
   its body: `TableOfContents` (`plugins/table_of_contents.rb`) reads the h2–h4 of the rendered
   body, taking the highest level present as the top one and nesting the level below, and
