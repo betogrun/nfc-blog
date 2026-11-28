@@ -3,13 +3,17 @@ require "tmpdir"
 require_relative "../config/custom_commands"
 
 class TestNewPost < Minitest::Test
+  # Without $EDITOR the command never opens an editor, so running the tests from a
+  # terminal doesn't stop at one.
   def setup
     @root = Dir.mktmpdir
     FileUtils.mkdir_p File.join(@root, "src/_posts")
+    @editor = ENV.delete("EDITOR")
   end
 
   def teardown
     FileUtils.rm_rf @root
+    ENV["EDITOR"] = @editor
   end
 
   # The command returns a path relative to the project root; expand it inside the
@@ -66,5 +70,24 @@ class TestNewPost < Minitest::Test
 
   def test_slugs_drop_apostrophes_and_accents
     assert_equal "configuracao-do-rails-whats-new", Commands::NewPost.slug("Configuração do Rails: what’s new")
+  end
+
+  def test_opens_the_draft_in_the_editor_from_a_terminal
+    assert_equal %w[nvim src/_posts/draft.md],
+                 Commands::NewPost.editor_command("src/_posts/draft.md", env: { "EDITOR" => "nvim" }, tty: true)
+  end
+
+  def test_keeps_the_flags_in_the_editor_variable
+    assert_equal ["code", "--wait", "src/_posts/draft.md"],
+                 Commands::NewPost.editor_command("src/_posts/draft.md", env: { "EDITOR" => "code --wait" }, tty: true)
+  end
+
+  def test_opens_no_editor_outside_a_terminal
+    assert_nil Commands::NewPost.editor_command("src/_posts/draft.md", env: { "EDITOR" => "nvim" }, tty: false)
+  end
+
+  def test_opens_no_editor_without_one_set
+    assert_nil Commands::NewPost.editor_command("src/_posts/draft.md", env: {}, tty: true)
+    assert_nil Commands::NewPost.editor_command("src/_posts/draft.md", env: { "EDITOR" => " " }, tty: true)
   end
 end
