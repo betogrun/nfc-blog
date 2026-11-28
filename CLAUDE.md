@@ -69,6 +69,9 @@ https://blog.albertorocha.me.
 - Portuguese lists (home, tags, tag pages, older-post link) show every post: the translation
   where there is one, otherwise the English post marked "em inglês" (`Locales.listed_posts`).
   Portuguese tag pages exist only for tags with posts; the Portuguese feed has translations only.
+- A post ends with `ArticleNav` (#153): `← older`, Contents, `newer →`, the neighbours in
+  `Locales.listed_posts`, so a Portuguese page may link to an English post, marked "em inglês".
+  Keep the `.article-nav-older` and `.article-nav-newer` classes: the keyboard shortcuts use them.
 - The header's `EN · PT` selector and the `hreflang` links show only on pages that exist in
   both languages. A script in `<head>` sends a reader whose browser prefers Portuguese to the
   translation, and a language picked in the selector is saved and always wins.

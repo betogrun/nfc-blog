@@ -27,16 +27,19 @@ class TestArticleNavPage < Bridgetown::Test
   PAGY = "/posts/overwriting-pagy-navigation-helper".freeze
   RENAME = "/posts/rename-git-master-to-main".freeze
 
-  def squish(text) = text.split.join(" ")
+  # The arrows sit after a no-break space, so they never wrap to a line of their own.
+  NBSP = "\u00a0".freeze
+
+  def squish(text) = text.split(/[ \t\n]+/).join(" ").strip
 
   def links = document.query_selector_all(".article-nav a").map { [it[:class], squish(it.text), it[:href]] }
 
   it "links a middle post to the older post, the home and the newer post, in that order" do
     html get PAGY
 
-    assert_equal [["article-nav-older", "← Renaming the default Git branch to main", RENAME],
+    assert_equal [["article-nav-older", "←#{NBSP}Renaming the default Git branch to main", RENAME],
                   ["article-nav-contents", "Contents", "/"],
-                  ["article-nav-newer", "Publishing Ruby Gems with GitHub Actions →", GEMS]], links
+                  ["article-nav-newer", "Publishing Ruby Gems with GitHub Actions#{NBSP}→", GEMS]], links
   end
 
   it "gives the newest post no newer link" do
@@ -49,7 +52,7 @@ class TestArticleNavPage < Bridgetown::Test
     html get "/posts/feature-branch-workflow"
 
     assert_equal [["article-nav-contents", "Contents", "/"],
-                  ["article-nav-newer", "How to undo a commit →", "/posts/undo-git-commit"]], links
+                  ["article-nav-newer", "How to undo a commit#{NBSP}→", "/posts/undo-git-commit"]], links
   end
 
   it "marks no link as another language on English pages" do
