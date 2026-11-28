@@ -1,9 +1,17 @@
-<footer class="footer scrollappear" style="display: flex; justify-content: space-between; flex-wrap: wrap;">
-  <p>
-    Notes, tips and tricks by
-    <a href="/about" title="About me"><%= metadata.author %></a>.
-  </p>
-  <p>
-    <a href="/tags" title="All tags">ALL TAGS</a>
-  </p>
+<% navigation = Navigation.new(metadata:, page:) %>
+<footer class="site-footer">
+  <div class="site-dinkus" aria-hidden="true">· · ·</div>
+  <% if navigation.about_page? %>
+    <span class="site-footer-about" aria-current="page"><%= t("nav.about") %></span>
+  <% else %>
+    <a class="site-footer-about" href="<%= navigation.about_path %>"><%= t("nav.about") %></a>
+  <% end %>
+  <nav aria-label="<%= t("footer.elsewhere") %>">
+    <% navigation.links.each do |link| %>
+      <a href="<%= link.href %>" aria-label="<%= link.title %>"<% if link.external %> rel="noreferrer noopener" target="_blank"<% end %>>
+        <%= render Icon.new(link.icon) %>
+      </a>
+    <% end %>
+  </nav>
+  <p>© <%= Time.now.year %> <%= metadata.author %></p>
 </footer>

@@ -1,17 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="<%= t("lang") %>" data-locale="<%= I18n.locale %>">
   <head>
     <%= render "head", metadata: site.metadata %>
   </head>
   <body>
-    <main>
-      <div class="grid grid-centered">
-        <div class="grid-cell">
-          <%= render Navigation.new(metadata: site.metadata) %>
-          <%= yield %>
-          <%= render "footer", metadata: site.metadata %>
-        </div>
-      </div>
+    <%= render Navigation.new(metadata: site.metadata, tagline: data.tagline, alternates: Locales.alternates(resource), page: resource) %>
+    <main class="page">
+      <%= yield %>
     </main>
+    <div class="page">
+      <%= render "footer", metadata: site.metadata, page: resource %>
+    </div>
   </body>
 </html>
