@@ -7,13 +7,6 @@ tags: [automation, ruby, git, github]
 
 Neste post, vou mostrar como usar o GitHub Actions pra automatizar a publicação de gems sempre que uma nova versão é criada.
 
-###### Vamos ver os seguintes tópicos:
-- Criação e publicação de gems
-- Introdução ao GitHub Actions
-- Versionamento de gems e manutenção do changelog
-- Configuração do GitHub Actions pra publicar gems
-- Automação da publicação com a criação de tags
-
 ### Criação e publicação de gems
 
 Em Ruby, bibliotecas de código são chamadas de gems. Elas podem ser encontradas e instaladas a partir de um repositório público chamado [RubyGems](https://rubygems.org/){:target="_blank"}, o principal serviço de hospedagem e gestão de gems da comunidade Ruby.
