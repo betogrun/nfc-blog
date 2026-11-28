@@ -1,6 +1,10 @@
 <header class="site-header">
   <div class="site-bar">
     <div class="site-prefs">
+      <a class="search-link" href="<%= search_path %>" aria-label="<%= t("search.open") %>"
+        title="<%= t("search.shortcut") %>" aria-keyshortcuts="/"<% if search_page? %> aria-current="page"<% end %>>
+        <%= render Icon.new("search") %>
+      </a>
       <% if @alternates.any? %>
         <nav class="language-nav" aria-label="<%= t("nav.language") %>">
           <% @alternates.each_with_index do |(locale, href), index| %>

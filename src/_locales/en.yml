@@ -45,6 +45,22 @@ en:
     copy: Copy
     copied: Copied
     copy_failed: Copy failed
+  search:
+    title: Search
+    # The magnifier in the header: its name, and the tooltip naming its / shortcut.
+    open: Search
+    shortcut: Search (/)
+    label: Search the blog
+    placeholder: Search the blog
+    # The line above the results; the page's script fills in %{count} and %{query}.
+    count:
+      zero: No posts for “%{query}”.
+      one: 1 post for “%{query}”
+      other: "%{count} posts for “%{query}”"
+    more: more results
+    # When the index can't be loaded (the dev server builds none).
+    unavailable: Search isn't available right now.
+    no_js_html: Search needs JavaScript. You can still browse the <a href="%{topics}">topics</a>.
   pagination:
     label: Pagination
     older: Older posts

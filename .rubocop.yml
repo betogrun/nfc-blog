@@ -33,6 +33,11 @@ Lint/MissingSuper:
   Exclude:
     - src/_components/**/*
 
+# Tests compare interface strings as I18n writes them, with %{name} placeholders.
+Style/FormatStringToken:
+  Exclude:
+    - test/**/*
+
 # Roda route blocks receive the request; `route(&:bridgetown)` would change semantics.
 Style/SymbolProc:
   AllowedMethods:
