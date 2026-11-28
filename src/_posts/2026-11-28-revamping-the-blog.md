@@ -3,6 +3,7 @@ layout: post
 title: "Why I didn't build my blog from scratch"
 description: "On the temptation to build everything from scratch with AI, and why frameworks and libraries still matter."
 tags: [ai, ruby, bridgetown]
+toc: false
 published: false
 ---
 
