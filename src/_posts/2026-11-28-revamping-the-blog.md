@@ -4,7 +4,6 @@ title: "Why I didn't build my blog from scratch"
 description: "On the temptation to build everything from scratch with AI, and why frameworks and libraries still matter."
 tags: [ai, ruby, bridgetown]
 toc: false
-published: false
 ---
 
 For a long time I had wanted to update [my blog](https://blog.albertorocha.me){:target="_blank"}, but I never had the time. It was a [Jekyll](https://jekyllrb.com){:target="_blank"} site hosted on [GitHub Pages](https://pages.github.com){:target="_blank"}, with the [Chalk](https://github.com/nielsenramon/chalk){:target="_blank"} theme, and it had been sitting still since 2024. In the meantime I didn't stop writing: I started publishing on [Substack](https://albertogr.substack.com){:target="_blank"}, first a few essays on AI, then a series on Ruby that I haven't finished yet. For writing alone, Substack was enough. So why go back to a blog?

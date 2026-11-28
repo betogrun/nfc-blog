@@ -4,7 +4,6 @@ title: "Por que eu não fiz o meu blog do zero"
 description: "Sobre a tentação de construir tudo do zero com IA, e por que frameworks e bibliotecas continuam importantes."
 tags: [ai, ruby, bridgetown]
 toc: false
-published: false
 ---
 
 Já havia um bom tempo que eu queria atualizar o [meu blog](https://blog.albertorocha.me){:target="_blank"}, mas nunca tinha tempo. Ele era um site [Jekyll](https://jekyllrb.com){:target="_blank"} hospedado no [GitHub Pages](https://pages.github.com){:target="_blank"}, com o tema [Chalk](https://github.com/nielsenramon/chalk){:target="_blank"}, e estava parado desde 2024. Nesse meio tempo eu não parei de escrever: comecei a publicar no [Substack](https://albertogr.substack.com){:target="_blank"}, primeiro alguns ensaios sobre IA, depois uma série sobre Ruby que ainda não terminei. Pra só escrever, o Substack já bastava. Então por que voltar a mexer num blog?
