@@ -105,6 +105,24 @@ class TestPostPage < Bridgetown::Test
     end
   end
 
+  describe "image dialog" do
+    # Images marked {: .zooming} open in a dialog (#164) built by JavaScript, which reads
+    # the names of its buttons from the post body.
+    {
+      PAGY => ["Enlarge image", "Close"],
+      "/pt/posts/publishing-ruby-gems-with-github-actions" => ["Ampliar imagem", "Fechar"]
+    }.each do |path, labels|
+      it "hands the image dialog its button names in the page's language on #{path}" do
+        html get path
+
+        content = document.query_selector(".article-content")
+        rendered = %w[data-zoom data-zoom-close].map { content[it] }
+
+        assert_equal labels, rendered
+      end
+    end
+  end
+
   describe "comments" do
     it "keys the Disqus thread by the post path and canonical URL" do
       html get PAGY

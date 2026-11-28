@@ -45,6 +45,11 @@ en:
     copy: Copy
     copied: Copied
     copy_failed: Copy failed
+  zoom:
+    # The button around an image marked {: .zooming}, followed by the image's alt text,
+    # and the button that closes the dialog showing it larger.
+    open: Enlarge image
+    close: Close
   search:
     title: Search
     # The magnifier in the header: its name, and the tooltip naming its / shortcut.
