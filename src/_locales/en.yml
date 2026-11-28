@@ -35,6 +35,8 @@ en:
     email: email
     more_posts: More posts
     contents: Contents
+    # Before the date a post was last updated, in its meta line (#162).
+    updated: updated
     enable_javascript: Please enable JavaScript to view the comments.
     # The accessible name of the "#" link after a heading in a post.
     section_link: Link to this section
@@ -45,6 +47,11 @@ en:
     copy: Copy
     copied: Copied
     copy_failed: Copy failed
+  zoom:
+    # The button around an image marked {: .zooming}, followed by the image's alt text,
+    # and the button that closes the dialog showing it larger.
+    open: Enlarge image
+    close: Close
   search:
     title: Search
     # The magnifier in the header: its name, and the tooltip naming its / shortcut.

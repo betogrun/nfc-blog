@@ -2,6 +2,7 @@
 layout: post
 title: "Working with Feature Branch Workflow"
 description: "How to use the feature branch workflow with a simple example"
+updated: 2017-04-04
 tags: [git]
 ---
 
