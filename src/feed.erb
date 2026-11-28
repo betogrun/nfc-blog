@@ -26,7 +26,7 @@ sitemap: false
       <title type="html"><%= normalize_whitespace(strip_html(smartify(post.data.title))) %></title>
       <link href="<%= url %>" rel="alternate" type="text/html" title="<%= post.data.title %>" />
       <published><%= post.date.xmlschema %></published>
-      <updated><%= post.date.xmlschema %></updated>
+      <updated><%= PostUpdated.time(post).xmlschema %></updated>
       <id><%= absolute_url(post.id) %></id>
       <content type="html" xml:base="<%= url %>"><%= post.content.strip %></content>
       <author>

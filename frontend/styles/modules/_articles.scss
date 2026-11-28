@@ -5,7 +5,7 @@
 @use "../variables" as *;
 @use "../mixins" as *;
 
-// The mono meta line: date, reading time and, in lists, tags.
+// The mono meta line: date, updated date (#162), reading time and, in lists, tags.
 .article-meta {
   font-family: $mono-font-family;
   font-size: 13px;
@@ -14,6 +14,12 @@
   a {
     color: var(--ink-strong);
   }
+}
+
+// When the line wraps on a phone, the updated date and the reading time stay whole.
+.article-meta-updated,
+.article-meta-minutes {
+  white-space: nowrap;
 }
 
 // Lists (home and tag pages)

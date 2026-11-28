@@ -2,6 +2,7 @@
 layout: post
 title: "Publishing Ruby Gems with GitHub Actions"
 description: "Automate the release of Ruby gems with GitHub Actions"
+updated: 2026-11-28
 tags: [automation, ruby, git, github]
 ---
 

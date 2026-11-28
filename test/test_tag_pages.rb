@@ -46,7 +46,7 @@ class TestTagPages < Bridgetown::Test
     it "exists for every tag used by a post" do
       known = YAML.load_file(File.expand_path("../src/_data/tags.yml", __dir__)).keys
       used = Dir[File.expand_path("../src/_posts/*.md", __dir__)].flat_map do |path|
-        YAML.safe_load(File.read(path)[/\A---\n(.*?)\n---/m, 1]).fetch("tags", [])
+        YAML.safe_load(File.read(path)[/\A---\n(.*?)\n---/m, 1], permitted_classes: [Date]).fetch("tags", [])
       end
 
       assert_empty used.uniq - known, "add these tags to src/_data/tags.yml"

@@ -1,8 +1,11 @@
 <p class="article-meta" data-pagefind-ignore>
   <% if @show_date %>
     <time datetime="<%= datetime %>"><%= date %></time><span class="article-meta-divider" aria-hidden="true"> · </span>
+    <% if updated %>
+      <span class="article-meta-updated"><%= t("post.updated") %> <time datetime="<%= updated.iso8601 %>"><%= updated_date %></time></span><span class="article-meta-divider" aria-hidden="true"> · </span>
+    <% end %>
   <% end %>
-  <%= minutes %> min
+  <span class="article-meta-minutes"><%= minutes %> min</span>
   <% if tags.any? %>
     <span class="article-meta-divider" aria-hidden="true"> · </span><span class="article-meta-tags"><% tags.each_with_index do |tag, index| %><%= ", " if index.positive? %><a href="<%= tag.href %>"><%= tag.name %></a><% end %></span>
   <% end %>
