@@ -66,7 +66,7 @@ https://blog.albertorocha.me.
   under `tag_names` in `pt.yml`.
 - `Locales` (`plugins/locales.rb`) gives a path in a language (`Locales.path("/tags")`), the
   posts in a language and a page's versions; use it for every internal link.
-- Portuguese lists (home, tags, tag pages, older-post link) show every post: the translation
+- Portuguese lists (home, tags, tag pages, the post nav) show every post: the translation
   where there is one, otherwise the English post marked "em inglês" (`Locales.listed_posts`).
   Portuguese tag pages exist only for tags with posts; the Portuguese feed has translations only.
 - A post ends with `ArticleNav` (#153): `← older`, Contents, `newer →`, the neighbours in
