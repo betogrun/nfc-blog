@@ -2,11 +2,13 @@ require "minitest_helper"
 require_relative "../plugins/heading_anchors"
 
 class TestHeadingAnchors < Minitest::Test
+  HASH = %(<span aria-hidden="true">#</span>).freeze
+
   describe "heading anchors" do
     def add(html, label: "Link to this section") = HeadingAnchors.add(html, label:)
 
     def anchor(id, label = "Link to this section")
-      %(<a class="heading-anchor" href="##{id}" aria-label="#{label}"><span aria-hidden="true">#</span></a>)
+      %(<a class="heading-anchor" href="##{id}" aria-label="#{label}" data-pagefind-ignore>#{HASH}</a>)
     end
 
     it "appends a link to the heading's own id inside the heading" do

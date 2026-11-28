@@ -1,7 +1,11 @@
 ---
 layout: default
 ---
-<article class="article">
+<%# Search (#159) indexes the article only: its title, description and text, with the date
+    (ISO, shown in the reader's language), its tags and the languages whose lists show it (one
+    empty element each: Pagefind takes a single filter value per attribute). %>
+<article class="article" data-pagefind-body data-pagefind-meta="date:<%= ArticleMeta.datetime(resource) %>">
+  <% Locales.listed_in(resource).each do |locale| %><span data-pagefind-filter="listed:<%= locale %>" hidden></span><% end %>
   <header class="article-header">
     <%= render ArticleMeta.new(post: resource, tags: false) %>
     <h1><%= data.title %></h1>
@@ -18,10 +22,10 @@ layout: default
     <%= body.html_safe %>
   </div>
 
-  <p class="article-filed">
+  <p class="article-filed" data-pagefind-ignore>
     <% tags = ArticleMeta.tags(resource) %>
     <% if tags.any? %>
-      <%= t("post.filed_under") %> <% tags.each_with_index do |tag, index| %><%= ", " if index.positive? %><a href="<%= tag.href %>"><%= tag.name %></a><% end %>
+      <%= t("post.filed_under") %> <% tags.each_with_index do |tag, index| %><%= ", " if index.positive? %><a href="<%= tag.href %>" data-pagefind-filter="tag"><%= tag.name %></a><% end %>
     <% end %>
     <span class="article-share" hidden><span aria-hidden="true"> · </span><button type="button" data-share
         data-share-title="<%= data.title %>" data-share-url="<%= absolute_url resource.relative_url %>"
