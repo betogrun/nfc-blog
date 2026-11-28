@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Revamping the blog"
+title: "Why I didn't build my blog from scratch"
 description: ""
 tags: []
 published: false

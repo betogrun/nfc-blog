@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Revitalizando o blog"
+title: "Por que eu não fiz o meu blog do zero"
 description: ""
 tags: []
 published: false
