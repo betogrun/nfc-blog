@@ -38,6 +38,8 @@ en:
     enable_javascript: Please enable JavaScript to view the comments.
     # The accessible name of the "#" link after a heading in a post.
     section_link: Link to this section
+    # The title of the table of contents of a long post.
+    on_this_page: On this page
   code:
     # The button that copies a code block (console blocks copy only their commands).
     copy: Copy

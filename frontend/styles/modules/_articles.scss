@@ -562,3 +562,67 @@
     font-size: 23px;
   }
 }
+
+// Table of contents: the sections of a long post, between its header and its body (see
+// plugins/table_of_contents.rb and ArticleToc). Quiet, as in a book: a small mono title
+// in spaced caps, plain entries a little smaller than the text, the level below indented,
+// and a thin rule closing it off from the body.
+.article-toc {
+  padding-bottom: 28px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--rule);
+  h2 {
+    margin: 0 0 12px;
+    font-family: $mono-font-family;
+    font-size: 13px;
+    font-weight: 400;
+    @include spaced-caps($caps-letter-spacing);
+    color: var(--meta);
+  }
+  ol {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  li {
+    margin: 6px 0;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  li li {
+    margin: 4px 0 0;
+    font-size: 16px;
+  }
+  ol ol {
+    padding-left: 1.4em;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    &:hover {
+      color: var(--ink-strong);
+      text-decoration: underline;
+      text-decoration-color: var(--rule);
+    }
+  }
+  code {
+    font-size: .76em;
+  }
+}
+
+@include breakpoint(small) {
+  .article-toc {
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+    // Entries wrap on phones; more space between them keeps each one apart, and the
+    // links clear of each other for fingers.
+    li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    li li {
+      margin: 8px 0 0;
+      font-size: 15px;
+    }
+  }
+}

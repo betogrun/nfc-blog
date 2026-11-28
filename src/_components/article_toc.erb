@@ -1,0 +1,17 @@
+<nav class="article-toc" aria-labelledby="<%= self.class::TITLE_ID %>">
+  <h2 id="<%= self.class::TITLE_ID %>"><%= t("post.on_this_page") %></h2>
+  <ol>
+    <% @entries.each do |entry| %>
+      <li>
+        <a href="#<%= entry.id %>"><%= entry.text.html_safe %></a>
+        <% if entry.children.any? %>
+          <ol>
+            <% entry.children.each do |child| %>
+              <li><a href="#<%= child.id %>"><%= child.text.html_safe %></a></li>
+            <% end %>
+          </ol>
+        <% end %>
+      </li>
+    <% end %>
+  </ol>
+</nav>
