@@ -3,9 +3,9 @@ require "nokolexbor"
 require_relative "site_url"
 
 # `bin/bt check_deploy URL` checks a deployed copy of the site (a Cloudflare preview or
-# production): every legacy URL, sitemap URL (translations included) and feed link answers 200
-# without redirecting, unknown paths get their language's 404 page with status 404, and no
-# page was rewritten by Cloudflare.
+# production): every legacy URL, sitemap URL (translations included), feed link and the search
+# (its pages and Pagefind's script) answers 200 without redirecting, unknown paths get their
+# language's 404 page with status 404, and no page was rewritten by Cloudflare.
 # Registered with the CLI in config/custom_commands.rb.
 module Commands
   class CheckDeploy < Bridgetown::Command
@@ -13,6 +13,8 @@ module Commands
 
     LEGACY_URLS = File.expand_path("../../test/fixtures/legacy_urls.txt", __dir__)
     FEEDS = %w[/sitemap.xml /feed.xml /pt/feed.xml /robots.txt].freeze
+    # The search pages, kept out of the sitemap, and Pagefind's script, built after the site (#159).
+    SEARCH = %w[/search /pt/search /pagefind/pagefind.js].freeze
     # A missing path in each language, and the <html lang> its 404 page must have.
     MISSING_PAGES = {
       "/check-deploy-missing-page" => 'lang="en"',
@@ -44,7 +46,7 @@ module Commands
       end
     end
 
-    self.description = "Check a deployed copy of the site (legacy URLs, sitemap, feed, 404)"
+    self.description = "Check a deployed copy of the site (legacy URLs, sitemap, feed, search, 404)"
 
     one :url, "Base URL of the deploy, e.g. a preview URL", required: true
 
@@ -55,7 +57,7 @@ module Commands
     # Each path is requested once; the order of the report follows the order of the requests.
     def self.problems(host, site_url:, legacy_paths: self.legacy_paths)
       responses = Hash.new { |cache, path| cache[path] = host.get(path) }
-      (legacy_paths + FEEDS).each { responses[it] }
+      (legacy_paths + FEEDS + SEARCH).each { responses[it] }
       linked_paths(responses, site_url).each { responses[it] }
 
       responses.flat_map { |path, response| page_problems(path, response) } + missing_page_problems(host)
