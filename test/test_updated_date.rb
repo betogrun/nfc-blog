@@ -144,12 +144,13 @@ class TestPostUpdatedRendering < Minitest::Test
   end
 end
 
-# What a post without `updated` shows: nothing new.
+# The built site: a post without `updated` shows nothing new, and one with it shows the date.
 class TestPostUpdatedPage < Bridgetown::Test
+  PAGY = "/posts/overwriting-pagy-navigation-helper".freeze
   GEMS = "/posts/publishing-ruby-gems-with-github-actions".freeze
 
   it "adds no updated date to a post without one" do
-    response = get GEMS
+    response = get PAGY
     html response
 
     assert_predicate response, :ok?
@@ -160,9 +161,16 @@ class TestPostUpdatedPage < Bridgetown::Test
   it "gives a feed entry without one its publication date as updated" do
     html get "/feed.xml"
 
-    dates = document.query_selector_all("entry").map { [it.at_css("published").text, it.at_css("updated").text] }
+    entry = document.query_selector_all("entry").find { it.at_css("link")[:href].end_with?(PAGY) }
 
-    refute_empty dates
-    assert_equal(dates.map(&:first), dates.map(&:last))
+    assert_equal entry.at_css("published").text, entry.at_css("updated").text
+  end
+
+  it "shows the updated date of a post that has one, in both languages" do
+    { GEMS => "updated 2026-11-28", "/pt#{GEMS}" => "atualizado em 28/11/2026" }.each do |url, text|
+      html get url
+
+      assert_equal text, document.query_selector(".article-header .article-meta-updated").text.split.join(" ")
+    end
   end
 end
