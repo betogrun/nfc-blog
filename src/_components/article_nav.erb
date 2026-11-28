@@ -1,0 +1,9 @@
+<nav class="article-nav" aria-label="<%= t("post.more_posts") %>">
+  <% if older %>
+    <a href="<%= older.relative_url %>" class="article-nav-older"<% if other_language?(older) %> lang="<%= t("lang", locale: older.data.locale) %>"<% end %>><span aria-hidden="true">←</span>&nbsp;<%= older.data.title %><% if other_language?(older) %> <span class="article-nav-language" lang="<%= t("lang") %>"><%= t("post.other_language") %></span><% end %></a>
+  <% end %>
+  <a href="<%= Locales.path("/") %>" class="article-nav-contents"><%= t("post.contents") %></a>
+  <% if newer %>
+    <a href="<%= newer.relative_url %>" class="article-nav-newer"<% if other_language?(newer) %> lang="<%= t("lang", locale: newer.data.locale) %>"<% end %>><%= newer.data.title %><% if other_language?(newer) %> <span class="article-nav-language" lang="<%= t("lang") %>"><%= t("post.other_language") %></span><% end %>&nbsp;<span aria-hidden="true">→</span></a>
+  <% end %>
+</nav>

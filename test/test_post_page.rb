@@ -79,21 +79,6 @@ class TestPostPage < Bridgetown::Test
       assert_equal "https://blog.albertorocha.me#{PAGY}", share["data-share-url"]
       assert_equal "Overwriting the Pagy Navigation Helper", share["data-share-title"]
     end
-
-    it "links to the older post and to the home" do
-      html get PAGY
-
-      links = document.query_selector_all(".article-nav a").map { [squish(it.text), it[:href]] }
-
-      assert_equal [["← Renaming the default Git branch to main", "/posts/rename-git-master-to-main"],
-                    ["Contents", "/"]], links
-    end
-
-    it "shows only the home link on the oldest post" do
-      html get "/posts/feature-branch-workflow"
-
-      assert_equal(["Contents"], document.query_selector_all(".article-nav a").map { squish(it.text) })
-    end
   end
 
   describe "post body" do

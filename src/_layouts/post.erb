@@ -29,14 +29,7 @@ layout: default
   <%= render ShareLinks.new(title: data.title, url: absolute_url(resource.relative_url)) %>
 </article>
 
-<nav class="article-nav" aria-label="<%= t("post.more_posts") %>">
-  <%# Lists are newest first, so the next one in this language's list is the older post. %>
-  <% posts = Locales.listed_posts(data.locale) %>
-  <% if (older = posts[posts.index(resource) + 1]) %>
-    <a href="<%= older.relative_url %>" class="article-nav-older"><span aria-hidden="true">←</span> <%= older.data.title %></a>
-  <% end %>
-  <a href="<%= Locales.path("/") %>" class="article-nav-contents"><%= t("post.contents") %></a>
-</nav>
+<%= render ArticleNav.new(post: resource) %>
 
 <% if site.metadata.disqus %>
   <div id="disqus_thread" class="article-comments"
