@@ -3,7 +3,7 @@
 // and the search keeps to the posts the Portuguese lists show (the listed filter): the
 // translations and the English posts not translated yet. The words come from the page's
 // data-search-* attributes; what a result shows is decided in search_view.js.
-import { countText, resultEntry } from "./search_view"
+import { countText, resultEntry } from "./search_view.js"
 
 const PAGEFIND = "/pagefind/pagefind.js"
 const PAGE_SIZE = 10
@@ -13,9 +13,11 @@ export function setupSearch() {
   if (root) new SearchPage(root).start()
 }
 
-class SearchPage {
-  constructor(root) {
+// Exported, with the loader as an option, for test/javascript/search_page.test.js.
+export class SearchPage {
+  constructor(root, { load = loadPagefind } = {}) {
     this.root = root
+    this.load = load
     this.words = root.dataset
     this.form = root.querySelector("form")
     this.input = root.querySelector("input[type='search']")
@@ -32,7 +34,7 @@ class SearchPage {
     if (!query) this.input.focus()
 
     try {
-      this.pagefind = await loadPagefind(this.words.searchMergeLanguage)
+      this.pagefind = await this.load(this.words.searchMergeLanguage)
     } catch {
       this.status.textContent = this.words.searchUnavailable
       return
@@ -50,9 +52,23 @@ class SearchPage {
       this.input.value = ""
       this.search("", 0)
     })
-    this.more.addEventListener("click", () => this.showMore())
+    this.more.addEventListener("click", () => this.showMoreOnce())
 
-    if (query) this.search(query, 0)
+    // Whatever is in the field once the index has loaded: the ?q= query, or what the reader
+    // typed while it loaded.
+    if (this.input.value) this.search(this.input.value, 0)
+  }
+
+  // A second click while a page of results loads would add that page twice.
+  async showMoreOnce() {
+    if (this.loadingMore) return
+
+    this.loadingMore = true
+    try {
+      await this.showMore()
+    } finally {
+      this.loadingMore = false
+    }
   }
 
   // Waits for a pause in typing (ms); a search started before it finishes is dropped.
