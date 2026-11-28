@@ -6,6 +6,8 @@ en:
   language_name: English
   # Post dates, as strftime formats.
   date_format: "%Y-%m-%d"
+  # The first link on every page, shown only when focused; it jumps past the header.
+  skip_link: Skip to content
   tagline:
     # The subtitle's tooltip; {roll} and {sides} are filled in by the page's script.
     rolled: rolled a {roll} on a d{sides}
@@ -36,11 +38,29 @@ en:
     enable_javascript: Please enable JavaScript to view the comments.
     # The accessible name of the "#" link after a heading in a post.
     section_link: Link to this section
+    # The title of the table of contents of a long post.
+    on_this_page: On this page
   code:
     # The button that copies a code block (console blocks copy only their commands).
     copy: Copy
     copied: Copied
     copy_failed: Copy failed
+  search:
+    title: Search
+    # The magnifier in the header: its name, and the tooltip naming its / shortcut.
+    open: Search
+    shortcut: Search (/)
+    label: Search the blog
+    placeholder: Search the blog
+    # The line above the results; the page's script fills in %{count} and %{query}.
+    count:
+      zero: No posts for “%{query}”.
+      one: 1 post for “%{query}”
+      other: "%{count} posts for “%{query}”"
+    more: more results
+    # When the index can't be loaded (the dev server builds none).
+    unavailable: Search isn't available right now.
+    no_js_html: Search needs JavaScript. You can still browse the <a href="%{topics}">topics</a>.
   pagination:
     label: Pagination
     older: Older posts

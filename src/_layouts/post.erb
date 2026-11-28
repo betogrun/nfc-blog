@@ -1,7 +1,11 @@
 ---
 layout: default
 ---
-<article class="article">
+<%# Search (#159) indexes the article only: its title, description and text, with the date
+    (ISO, shown in the reader's language), its tags and the languages whose lists show it (one
+    empty element each: Pagefind takes a single filter value per attribute). %>
+<article class="article" data-pagefind-body data-pagefind-meta="date:<%= ArticleMeta.datetime(resource) %>">
+  <% Locales.listed_in(resource).each do |locale| %><span data-pagefind-filter="listed:<%= locale %>" hidden></span><% end %>
   <header class="article-header">
     <%= render ArticleMeta.new(post: resource, tags: false) %>
     <h1><%= data.title %></h1>
@@ -10,15 +14,18 @@ layout: default
     <% end %>
   </header>
 
+  <% body = HeadingAnchors.add(OpeningPhrase.wrap(yield), label: t("post.section_link")) %>
+  <%= render ArticleToc.new(entries: TableOfContents.entries(body)) %>
+
   <div class="article-content" data-copy="<%= t("code.copy") %>"
     data-copy-copied="<%= t("code.copied") %>" data-copy-failed="<%= t("code.copy_failed") %>">
-    <%= HeadingAnchors.add(OpeningPhrase.wrap(yield), label: t("post.section_link")).html_safe %>
+    <%= body.html_safe %>
   </div>
 
-  <p class="article-filed">
+  <p class="article-filed" data-pagefind-ignore>
     <% tags = ArticleMeta.tags(resource) %>
     <% if tags.any? %>
-      <%= t("post.filed_under") %> <% tags.each_with_index do |tag, index| %><%= ", " if index.positive? %><a href="<%= tag.href %>"><%= tag.name %></a><% end %>
+      <%= t("post.filed_under") %> <% tags.each_with_index do |tag, index| %><%= ", " if index.positive? %><a href="<%= tag.href %>" data-pagefind-filter="tag"><%= tag.name %></a><% end %>
     <% end %>
     <span class="article-share" hidden><span aria-hidden="true"> · </span><button type="button" data-share
         data-share-title="<%= data.title %>" data-share-url="<%= absolute_url resource.relative_url %>"
@@ -29,14 +36,7 @@ layout: default
   <%= render ShareLinks.new(title: data.title, url: absolute_url(resource.relative_url)) %>
 </article>
 
-<nav class="article-nav" aria-label="<%= t("post.more_posts") %>">
-  <%# Lists are newest first, so the next one in this language's list is the older post. %>
-  <% posts = Locales.listed_posts(data.locale) %>
-  <% if (older = posts[posts.index(resource) + 1]) %>
-    <a href="<%= older.relative_url %>" class="article-nav-older"><span aria-hidden="true">←</span> <%= older.data.title %></a>
-  <% end %>
-  <a href="<%= Locales.path("/") %>" class="article-nav-contents"><%= t("post.contents") %></a>
-</nav>
+<%= render ArticleNav.new(post: resource) %>
 
 <% if site.metadata.disqus %>
   <div id="disqus_thread" class="article-comments"

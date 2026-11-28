@@ -1,7 +1,7 @@
-# The header: a line with the reader's preferences (language and theme), then the
-# centered masthead (the name, the byline linking to About, the rolled tagline on the
-# home, a row of dots). Also the outside links the footer shows as icons: `links` is
-# the single source for them.
+# The header: a line with the magnifier leading to search (#159) and the reader's
+# preferences (language and theme), then the centered masthead (the name, the byline
+# linking to About, the rolled tagline on the home, a row of dots). Also the outside links
+# the footer shows as icons: `links` is the single source for them.
 class Navigation < Bridgetown::Component
   Link = Data.define(:icon, :title, :href, :external)
 
@@ -21,12 +21,18 @@ class Navigation < Bridgetown::Component
 
   def about_path = Locales.path("/about")
 
-  def about_page? = !@page.nil? && Locales.unprefixed(Locales.url(@page)) == "/about"
+  def about_page? = current?("/about")
+
+  def search_path = Locales.path("/search")
+
+  def search_page? = current?("/search")
 
   def taglines = Locales.metadata(@metadata, :taglines)
 
   # The name split around its ampersand, which the masthead sets in italic.
   def name_parts = @metadata.title.split(" & ", 2)
+
+  def current?(path) = !@page.nil? && Locales.unprefixed(Locales.url(@page)) == path
 
   def links
     social = @metadata.social

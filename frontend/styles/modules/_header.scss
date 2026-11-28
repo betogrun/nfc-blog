@@ -51,6 +51,20 @@
   }
 }
 
+// The magnifier leading to search (#159), first in the line.
+.search-link {
+  @include touch-target;
+  color: inherit;
+  &:hover,
+  &[aria-current] {
+    color: var(--ink-strong);
+  }
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
 .theme-toggle {
   @include touch-target;
   padding: 0;

@@ -46,7 +46,9 @@ module CheckDeployFixtures
       "/sitemap.xml" => [200, sitemap("/", "/about", "/posts/hello")],
       "/feed.xml" => [200, feed("/posts/hello")],
       "/pt/feed.xml" => [200, feed("/pt/posts/hello", at: "/pt/feed.xml")],
-      "/robots.txt" => [200, "Sitemap: #{SITE}/sitemap.xml"]
+      "/robots.txt" => [200, "Sitemap: #{SITE}/sitemap.xml"],
+      "/search" => [200, "search"], "/pt/search" => [200, "busca"],
+      "/pagefind/pagefind.js" => [200, "export async function search() {}"]
     }
   end
 
@@ -104,6 +106,14 @@ class TestCheckDeploy < Minitest::Test
     pages = healthy_pages.merge("/sitemap.xml" => [200, "<urlset><loc>#{SITE}ing/x</loc><loc>https://other.test/y</loc></urlset>"])
 
     assert_empty problems(pages)
+  end
+
+  # The search pages and Pagefind's script, which the build writes after the site (#159).
+  def test_reports_missing_search_pages_and_index
+    pages = healthy_pages.except("/search", "/pt/search", "/pagefind/pagefind.js")
+
+    assert_equal %w[/search /pt/search /pagefind/pagefind.js].map { "#{it}: status 404, expected 200" },
+                 problems(pages)
   end
 
   def test_reports_missing_sitemap_feed_and_robots
