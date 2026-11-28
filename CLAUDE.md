@@ -66,9 +66,12 @@ https://blog.albertorocha.me.
   under `tag_names` in `pt.yml`.
 - `Locales` (`plugins/locales.rb`) gives a path in a language (`Locales.path("/tags")`), the
   posts in a language and a page's versions; use it for every internal link.
-- Portuguese lists (home, tags, tag pages, older-post link) show every post: the translation
+- Portuguese lists (home, tags, tag pages, the post nav) show every post: the translation
   where there is one, otherwise the English post marked "em inglês" (`Locales.listed_posts`).
   Portuguese tag pages exist only for tags with posts; the Portuguese feed has translations only.
+- A post ends with `ArticleNav` (#153): `← older`, Contents, `newer →`, the neighbours in
+  `Locales.listed_posts`, so a Portuguese page may link to an English post, marked "em inglês".
+  Keep the `.article-nav-older` and `.article-nav-newer` classes: the keyboard shortcuts use them.
 - The header's `EN · PT` selector and the `hreflang` links show only on pages that exist in
   both languages. A script in `<head>` sends a reader whose browser prefers Portuguese to the
   translation, and a language picked in the selector is saved and always wins.
@@ -139,6 +142,11 @@ Work is issue-driven, and Ruby code is written test-first.
   copies is decided in `code_text.js`, a pure module tested with `npm test` (`node --test`). `console` blocks copy only the
   commands after a `$` or `%` prompt; Rouge also marks some output as a prompt (`.gp`).
   `bash`, `shell`, `sh` and `zsh` blocks lose a leading `$ ` on each line and keep every line.
+- Keyboard (#154): a "skip to content" link, the first focusable element on every page, jumps to
+  `<main id="content">`. `←`/`→` follow the page's older/newer link (`.article-nav-*` on posts,
+  `.article-pagination-*` on lists) via `arrow_keys.js`; when a key acts is decided in
+  `arrow_link.js`, tested with `npm test` (no modifiers, not in form controls, buttons or a
+  scrolling code block). `/` is kept for a future search. The interface doesn't list the keys.
 - Icons: `render Icon.new("name")` inlines `frontend/icons/name.svg`.
 - `<head>` metadata (Open Graph, Twitter card, canonical) comes from bridgetown-seo-tag
   via the `seo_metadata` helper (`plugins/builders/seo_metadata.rb`); don't hand-write

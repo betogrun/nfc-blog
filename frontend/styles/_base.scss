@@ -125,3 +125,29 @@ svg {
   color: var(--ink-strong);
   background-color: var(--rule);
 }
+
+// Skip link (#154)
+// =============================================================================
+
+// The first stop for Tab on every page: off-screen until focused, then at the top left,
+// over the header. It moves focus to <main id="content">, which takes focus without
+// drawing a frame around the whole page.
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 6px 12px;
+  font-family: $mono-font-family;
+  font-size: 14px;
+  color: var(--ink-strong);
+  background: var(--page-background);
+  transform: translateY(calc(-100% - 16px));
+  &:focus {
+    transform: none;
+  }
+}
+
+main[tabindex="-1"]:focus {
+  outline: none;
+}
