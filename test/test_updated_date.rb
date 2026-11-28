@@ -61,6 +61,89 @@ class TestPostUpdatedFrontMatter < Minitest::Test
   end
 end
 
+# A post with `updated:` and its translation, rendered by the real site. No post carries the
+# field, so a fresh copy of the site gets two in memory, dated just before today so they lead
+# the feeds; nothing is written to disk.
+class TestPostUpdatedRendering < Minitest::Test
+  # Stands in for the builder that Model::Base.build names the posts' origin after.
+  Fixtures = Struct.new(:site)
+  PUBLISHED = Date.today - 2
+  UPDATED = Date.today - 1
+  SITE = "https://blog.albertorocha.me".freeze
+
+  def self.site = @site ||= build_site
+
+  def self.build_site
+    previous = Bridgetown::Current.site
+    render_with_fixtures(Bridgetown::Site.new(Bridgetown::Current.preloaded_configuration))
+  ensure
+    Bridgetown::Current.site = previous
+    I18n.locale = Locales::DEFAULT
+  end
+
+  # A build without the write: read, add the posts, generate the pages, render.
+  def self.render_with_fixtures(site)
+    site.reset
+    site.read
+    %i[en pt].each { add_post(site, it) }
+    site.collections.posts.sort_resources!
+    site.generate
+    site.render
+    site
+  end
+
+  def self.add_post(site, locale)
+    name = "#{PUBLISHED}-updated-fixture#{".pt" unless locale == :en}.md"
+    data = { title: "Updated fixture", layout: "post", tags: ["ruby"], locale:, updated: UPDATED,
+             date: PUBLISHED.to_time, content: "Some text." }
+    Bridgetown::Model::Base.build(Fixtures.new(site), :posts, "_posts/#{name}", data).as_resource_in_collection
+  end
+
+  def page(url)
+    resources = self.class.site.collections.values.flat_map(&:resources) + self.class.site.generated_pages
+    Nokolexbor::Document.parse(resources.find { it.relative_url.to_s == url }.output)
+  end
+
+  def meta_line(url) = page(url).at_css(".article-header .article-meta").text.split.join(" ")
+
+  def test_shows_the_updated_date_after_the_post_date_in_each_language
+    assert_equal "#{PUBLISHED} · updated #{UPDATED} · 1 min", meta_line("/posts/updated-fixture")
+    assert_equal "#{PUBLISHED.strftime("%d/%m/%Y")} · atualizado em #{UPDATED.strftime("%d/%m/%Y")} · 1 min",
+                 meta_line("/pt/posts/updated-fixture")
+    assert_equal UPDATED.iso8601, page("/pt/posts/updated-fixture").at_css(".article-meta-updated time")[:datetime]
+  end
+
+  def test_leaves_it_out_of_the_lists
+    %w[/ /pt/ /tag/ruby/].each do |url|
+      assert_includes page(url).at_css(".article-list").text, "Updated fixture", url
+      assert_nil page(url).at_css(".article-meta-updated"), url
+    end
+  end
+
+  def test_gives_it_as_the_modified_time_in_the_head
+    %w[/posts/updated-fixture /pt/posts/updated-fixture].each do |url|
+      times = page(url).css("meta[property='article:modified_time']").map { it[:content] }
+
+      assert_equal [UPDATED.to_time.xmlschema], times, url
+    end
+  end
+
+  def test_gives_it_as_the_feed_entries_updated
+    { "/feed.xml" => "/posts/updated-fixture", "/pt/feed.xml" => "/pt/posts/updated-fixture" }.each do |feed, url|
+      entry = page(feed).css("entry").find { it.at_css("link")[:href] == "#{SITE}#{url}" }
+
+      assert_equal [PUBLISHED.to_time.xmlschema, UPDATED.to_time.xmlschema],
+                   [entry.at_css("published").text, entry.at_css("updated").text], feed
+    end
+  end
+
+  def test_gives_it_as_the_sitemap_lastmod
+    url = page("/sitemap.xml").css("url").find { it.at_css("loc").text == "#{SITE}/posts/updated-fixture" }
+
+    assert_equal UPDATED.to_time.xmlschema, url.at_css("lastmod").text
+  end
+end
+
 # What a post without `updated` shows: nothing new.
 class TestPostUpdatedPage < Bridgetown::Test
   GEMS = "/posts/publishing-ruby-gems-with-github-actions".freeze
