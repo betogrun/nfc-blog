@@ -7,17 +7,17 @@ toc: false
 published: false
 ---
 
-Já havia um bom tempo que eu queria atualizar o [meu blog](https://blog.albertorocha.me){:target="_blank"}, mas nunca tinha tempo. Ele era um site Jekyll hospedado no GitHub Pages, com o tema Chalk, e estava parado desde 2024. Nesse meio tempo eu não parei de escrever: comecei a publicar no [Substack](https://albertogr.substack.com){:target="_blank"}, primeiro alguns ensaios sobre IA, depois uma série sobre Ruby que ainda não terminei. Pra só escrever, o Substack já bastava. Então por que voltar a mexer num blog?
+Já havia um bom tempo que eu queria atualizar o [meu blog](https://blog.albertorocha.me){:target="_blank"}, mas nunca tinha tempo. Ele era um site [Jekyll](https://jekyllrb.com){:target="_blank"} hospedado no [GitHub Pages](https://pages.github.com){:target="_blank"}, com o tema [Chalk](https://github.com/nielsenramon/chalk){:target="_blank"}, e estava parado desde 2024. Nesse meio tempo eu não parei de escrever: comecei a publicar no [Substack](https://albertogr.substack.com){:target="_blank"}, primeiro alguns ensaios sobre IA, depois uma série sobre Ruby que ainda não terminei. Pra só escrever, o Substack já bastava. Então por que voltar a mexer num blog?
 
 Neste texto eu não quero falar só das tecnologias que escolhi, e sim de como cheguei nelas. A conversa que tive com a IA no caminho me fez repensar as minhas prioridades, e acho que isso vale pra além de um blog.
 
 Ruby sempre foi a minha linguagem favorita. Mesmo hoje, quando a IA escreve boa parte do código, ela continua muito relevante pra mim pela facilidade de leitura e de expressão. E acredito que também tenha um certo valor sentimental. Então, quando decidi atualizar o blog, a única certeza era essa: seria em Ruby.
 
-A partir daí a tentação apareceu rápido. Por que não fazer um blog do zero? Talvez em Ruby puro, talvez em Rails (o meu levaria mais de 15 minutos pra fazer). Como engenheiro, ter uma aplicação real pra praticar é muito interessante, e eu sempre gostei de pet projects. Ao mesmo tempo que eu teria uma plataforma pra escrever, teria um projeto pra brincar e fazer experimentos. E com IA, construir do zero nunca foi tão barato. Parecia o cenário ideal, não?
+A partir daí a tentação apareceu rápido. Por que não fazer um blog do zero? Talvez em Ruby puro, talvez em [Rails](https://rubyonrails.org){:target="_blank"} (o meu levaria mais de 15 minutos pra fazer). Como engenheiro, ter uma aplicação real pra praticar é muito interessante, e eu sempre gostei de pet projects. Ao mesmo tempo que eu teria uma plataforma pra escrever, teria um projeto pra brincar e fazer experimentos. E com IA, construir do zero nunca foi tão barato. Parecia o cenário ideal, não?
 
 ## A conversa
 
-Levei a dúvida pra IA, e o que aconteceu foi curioso: a cada coisa que eu contava, a recomendação mudava. Quando a pergunta era só se o Jekyll ainda valia a pena, a sugestão foi atualizar e seguir com ele. Quando contei que gostava de Ruby e queria programar o blog em Ruby, a sugestão virou o Bridgetown, um gerador que nasceu como fork do Jekyll e deixa escrever templates, componentes e configuração em Ruby. Quando eu mesmo puxei a conversa pra fazer do zero, porque como engenheiro queria o blog como algo mais que um lugar pra escrever, ela concordou que era a opção mais coerente.
+Levei a dúvida pra IA, e o que aconteceu foi curioso: a cada coisa que eu contava, a recomendação mudava. Quando a pergunta era só se o Jekyll ainda valia a pena, a sugestão foi atualizar e seguir com ele. Quando contei que gostava de Ruby e queria programar o blog em Ruby, a sugestão virou o [Bridgetown](https://www.bridgetownrb.com){:target="_blank"}, um gerador que nasceu como fork do Jekyll e deixa escrever templates, componentes e configuração em Ruby. Quando eu mesmo puxei a conversa pra fazer do zero, porque como engenheiro queria o blog como algo mais que um lugar pra escrever, ela concordou que era a opção mais coerente.
 
 Repare que nenhuma opção nova apareceu nesse meio tempo. Quem estava mudando era eu, conforme explicava melhor o que queria.
 
@@ -33,7 +33,7 @@ Isso também não quer dizer largar o Substack. É lá que estão os leitores e 
 
 A vontade de ter um projeto pra brincar também não era falsa. As duas coisas eram verdade, e a decisão foi a ordem entre elas: primeiro o lugar, e o projeto caseiro fica pra quando fizer sentido.
 
-Com as necessidades claras, as escolhas quase se fizeram sozinhas. Fiquei com o Bridgetown, porque com ele o código do blog é Ruby e eu não preciso manter tudo sozinho, e os posts continuam sendo arquivos Markdown que vão pra qualquer lugar se um dia eu quiser trocar. Mantive o visual do Chalk, porque eu gostava dele, e a regra foi só trocar o site quando o novo estivesse igual ao antigo, com todos os links de anos atrás funcionando. E saí do GitHub Pages pro Cloudflare Workers, que também é gratuito e tem um recurso de preview muito útil pra blogs: cada mudança ganha um link, e com o mesmo link eu vejo o post tanto no desktop quanto no celular antes de publicar.
+Com as necessidades claras, as escolhas quase se fizeram sozinhas. Fiquei com o Bridgetown, porque com ele o código do blog é Ruby e eu não preciso manter tudo sozinho, e os posts continuam sendo arquivos Markdown que vão pra qualquer lugar se um dia eu quiser trocar. Mantive o visual do Chalk, porque eu gostava dele, e a regra foi só trocar o site quando o novo estivesse igual ao antigo, com todos os links de anos atrás funcionando. E saí do GitHub Pages pro [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/){:target="_blank"}, que também é gratuito e tem um recurso de preview muito útil pra blogs: cada mudança ganha um link, e com o mesmo link eu vejo o post tanto no desktop quanto no celular antes de publicar.
 
 Só depois que a base estava de pé é que vieram as novidades: um nome novo, um visual com cara de livro, uma versão em português. Mas isso fica pra outro texto.
 
