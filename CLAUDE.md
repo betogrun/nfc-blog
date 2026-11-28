@@ -41,6 +41,13 @@ https://blog.albertorocha.me.
   display name); a test fails otherwise. Each tag gets a `/tag/<slug>/` page and a line in
   the topic index. The interface calls tags "Topics" ("Assuntos"); URLs keep `tag`.
 - Drafts: `published: false` in front matter; preview with `bin/bt start -U`.
+- Updated date (#162): add `updated: YYYY-MM-DD` to a post's front matter when its content
+  really changes (a correction, a rewritten section, new information), not for typo fixes or
+  formatting. A translation has its own `updated`. The post page shows it after the date
+  ("updated" / "atualizado em"), but lists don't. It becomes the post's `article:modified_time`,
+  its feed entry's `<updated>` and its sitemap `<lastmod>`, through `PostUpdated`
+  (`plugins/post_updated.rb`), which hands it to the plugins as `last_modified_at`. Only a date
+  later than the post's counts. A test fails if `updated` is not a date or comes before the post date.
 - Editor setup (#115): the author writes in LazyVim with the `lang.markdown` extra (config in
   their dotfiles). Two files at the repo root serve it: `.img-clip.lua` makes img-clip.nvim
   (`<leader>ip`) save a pasted image in `src/images/<slug>/` and insert its Markdown, and
