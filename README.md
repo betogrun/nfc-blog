@@ -23,7 +23,7 @@ the migration.
 mise install            # Ruby + Node from mise.toml
 bin/setup               # gems + npm packages
 bin/bt start            # http://localhost:4000 with live reload (-U shows drafts)
-bin/bt new_post "Title" # a dated draft in src/_posts
+bin/bt new_post "Title" # a dated draft in src/_posts, opened in $EDITOR
 bin/ci                  # the same checks GitHub Actions runs
 ```
 

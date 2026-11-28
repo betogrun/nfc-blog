@@ -22,9 +22,9 @@ https://blog.albertorocha.me.
 ## Writing posts
 
 - Start a post with `bin/bt new_post "Title"`: it creates
-  `src/_posts/YYYY-MM-DD-<slug>.md` as a draft. The slug is derived from the title
-  and becomes the permanent URL, so rename the file for a shorter slug before
-  publishing.
+  `src/_posts/YYYY-MM-DD-<slug>.md` as a draft and, from a terminal, opens it in `$EDITOR`.
+  The slug is derived from the title and becomes the permanent URL, so rename the file for a
+  shorter slug before publishing.
 - Posts live in `src/_posts/YYYY-MM-DD-slug.md` and are served at `/posts/slug`.
 - Posts are **plain Markdown**: `src/_posts/_defaults.yml` sets
   `template_engine: none`, so ERB or Liquid in a post renders as text. That keeps
@@ -34,12 +34,18 @@ https://blog.albertorocha.me.
   `$`, with their output) are ```` ```console?prompt=$ ````: the option stops Rouge from
   reading output such as `<file>` or `->` as a prompt, and the class stays `language-console`.
   Images:
-  `![alt](/images/<folder>/<file>.png){: .zooming}` with the file in `src/images/`.
+  `![alt](/images/<folder>/<file>.png){: .zooming}` with the file in `src/images/`; a new
+  post's images go in `src/images/<slug>/`.
   Links opening a new tab: `[text](url){:target="_blank"}`.
 - Every tag in a post's `tags:` needs an entry in `src/_data/tags.yml` (slug →
   display name); a test fails otherwise. Each tag gets a `/tag/<slug>/` page and a line in
   the topic index. The interface calls tags "Topics" ("Assuntos"); URLs keep `tag`.
 - Drafts: `published: false` in front matter; preview with `bin/bt start -U`.
+- Editor setup (#115): the author writes in LazyVim with the `lang.markdown` extra (config in
+  their dotfiles). Two files at the repo root serve it: `.img-clip.lua` makes img-clip.nvim
+  (`<leader>ip`) save a pasted image in `src/images/<slug>/` and insert its Markdown, and
+  `.markdownlint.yaml` turns off the rules that fight these conventions (long lines, `$`
+  without output). Markdown buffers don't spell check or format on save.
 - Translations (#127): a Portuguese version sits next to its original as
   `YYYY-MM-DD-<slug>.pt.md`, with the same slug and tags, and is served at `/pt/posts/<slug>`.
   Code blocks stay as in the original. The author approves every translation.
