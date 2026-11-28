@@ -17,10 +17,10 @@ export function setupZoom() {
   const { zoom: openLabel, zoomClose: closeLabel } = content.dataset
   const dialog = buildDialog(closeLabel)
   const enlarged = dialog.querySelector("img")
-  let opened = null
+  let opener = null
 
   const fit = () => {
-    const natural = { width: opened.image.naturalWidth, height: opened.image.naturalHeight }
+    const natural = { width: enlarged.naturalWidth, height: enlarged.naturalHeight }
     const room = { width: dialog.clientWidth - 2 * MARGIN.x, height: dialog.clientHeight - 2 * MARGIN.y }
     const size = zoomedSize(natural, room)
 
@@ -38,7 +38,7 @@ export function setupZoom() {
     button.append(image)
 
     button.addEventListener("click", () => {
-      opened = { image, button }
+      opener = button
       enlarged.src = image.currentSrc || image.src
       enlarged.alt = image.alt
       dialog.setAttribute("aria-label", image.alt || openLabel)
@@ -48,8 +48,10 @@ export function setupZoom() {
     })
   })
 
+  // A picture already on the page has its size at once; one opened before it loaded gets it here.
+  enlarged.addEventListener("load", () => { if (dialog.open) fit() })
   dialog.addEventListener("click", () => dialog.close())
-  dialog.addEventListener("close", () => opened?.button.focus({ preventScroll: true }))
+  dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }))
   window.addEventListener("resize", () => { if (dialog.open) fit() })
 }
 
