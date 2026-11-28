@@ -15,7 +15,10 @@ class TestLocalizedDates < Bridgetown::Test
 
       html get "/pt/"
 
-      assert_equal "01/09/2024", document.query_selector(".article-list-meta time").text
+      # The newest post, whichever was published last.
+      time = document.query_selector(".article-list-meta time")
+
+      assert_equal Date.iso8601(time[:datetime]).strftime("%d/%m/%Y"), time.text
     end
 
     it "keeps ISO dates in English" do
