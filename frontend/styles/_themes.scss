@@ -18,6 +18,7 @@
   --rule: #c9c4ba;        // borders, never text
   --rule-soft: #e3dfd7;   // the line under each post in lists
   --mark: #f1e3b8;        // behind the matched words in search results, under ink-strong
+  --shadow: rgb(0 0 0 / 18%); // under an enlarged image (#164)
   --code-background: #f3f0e8;
   --code-keyword: #a0432a;
   --code-string: #4d6b2a;
@@ -40,6 +41,7 @@
   --rule: #4a4641;
   --rule-soft: #34312d;
   --mark: #4a3f22;
+  --shadow: rgb(0 0 0 / 50%);
   --code-background: #211f1c;
   --code-keyword: #e08c6e;
   --code-string: #b5c98f;

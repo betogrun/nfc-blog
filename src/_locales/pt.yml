@@ -36,6 +36,9 @@ pt:
     copy: Copiar
     copied: Copiado
     copy_failed: Falha ao copiar
+  zoom:
+    open: Ampliar imagem
+    close: Fechar
   search:
     title: Busca
     open: Buscar

@@ -1,7 +1,8 @@
 // The keyboard (#154, #159). ← and → move between posts and between list pages, following the
 // page's own "older" and "newer" links; a page without one of them ignores that key. / opens
 // search: it focuses the field on the search page and follows the header's magnifier elsewhere.
-// When a key should be left alone is decided in arrow_link.js and search_key.js.
+// When a key should be left alone is decided in arrow_link.js and search_key.js; none of them acts
+// while an enlarged image's dialog (#164) is open.
 import { linkToFollow } from "./arrow_link"
 import { opensSearch } from "./search_key"
 
@@ -47,7 +48,8 @@ function focusOf(element) {
   return {
     tagName: element.tagName,
     isContentEditable: element.isContentEditable,
-    inScrollableCode: inScrollableCode(element)
+    inScrollableCode: inScrollableCode(element),
+    inDialog: Boolean(document.querySelector("dialog[open]"))
   }
 }
 

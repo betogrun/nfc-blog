@@ -1,5 +1,4 @@
 import "$styles/index.scss"
-import Zooming from "zooming"
 
 import { setupThemeToggle } from "./theme"
 import { setupShareButtons } from "./share"
@@ -8,6 +7,7 @@ import { setupDisqus } from "./disqus"
 import { setupLanguageChoice } from "./language"
 import { setupKeyboard } from "./keyboard"
 import { setupSearch } from "./search"
+import { setupZoom } from "./zoom"
 
 setupThemeToggle()
 setupShareButtons()
@@ -16,5 +16,4 @@ setupDisqus()
 setupLanguageChoice()
 setupKeyboard()
 setupSearch()
-
-new Zooming({ customSize: "100%", scaleBase: 0.9, scaleExtra: 0 }).listen(".zooming")
+setupZoom()

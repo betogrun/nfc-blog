@@ -35,7 +35,8 @@ https://blog.albertorocha.me.
   reading output such as `<file>` or `->` as a prompt, and the class stays `language-console`.
   Images:
   `![alt](/images/<folder>/<file>.png){: .zooming}` with the file in `src/images/`; a new
-  post's images go in `src/images/<slug>/`.
+  post's images go in `src/images/<slug>/`. `{: .zooming}` makes the image open larger in a
+  dialog on click (#164); the alt text names it there.
   Links opening a new tab: `[text](url){:target="_blank"}`.
 - Every tag in a post's `tags:` needs an entry in `src/_data/tags.yml` (slug →
   display name); a test fails otherwise. Each tag gets a `/tag/<slug>/` page and a line in
@@ -149,6 +150,12 @@ Work is issue-driven, and Ruby code is written test-first.
   copies is decided in `code_text.js`, a pure module tested with `npm test` (`node --test`). `console` blocks copy only the
   commands after a `$` or `%` prompt; Rouge also marks some output as a prompt (`.gp`).
   `bash`, `shell`, `sh` and `zsh` blocks lose a leading `$ ` on each line and keep every line.
+- Images marked `{: .zooming}` (#164): `zoom.js` wraps each in a `.zoom-open` button (named
+  from `data-zoom*` attributes on `.article-content`) and opens it in a modal `<dialog>` at the
+  largest size that fits the window, up to twice its own (`zoom_size.js`, tested with `npm test`).
+  Esc or a click anywhere in the dialog closes it, and focus returns to the image. The arrow keys
+  and `/` do nothing while it is open; under reduced motion it doesn't fade; on paper the plain
+  image prints. Styles in `modules/_zoom.scss`. The `zooming` library is gone.
 - Keyboard (#154): a "skip to content" link, the first focusable element on every page, jumps to
   `<main id="content">`. `keyboard.js` handles the keys: `←`/`→` follow the page's older/newer
   link (`.article-nav-*` on posts, `.article-pagination-*` on lists), and `/` opens search
