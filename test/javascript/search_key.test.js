@@ -4,7 +4,7 @@ import assert from "node:assert/strict"
 
 import { opensSearch } from "../../frontend/javascript/search_key.js"
 
-const BODY = { tagName: "BODY", isContentEditable: false }
+const BODY = { tagName: "BODY", isContentEditable: false, inDialog: false }
 
 const press = (key, extra = {}) => ({ key, ctrlKey: false, altKey: false, metaKey: false, shiftKey: false,
   defaultPrevented: false, isComposing: false, ...extra })
@@ -43,4 +43,8 @@ test("nothing happens while typing: / is a character in a field", () => {
 test("nothing happens when something else already handled the key, or while composing text", () => {
   assert.equal(opensSearch(press("/", { defaultPrevented: true }), BODY), false)
   assert.equal(opensSearch(press("/", { isComposing: true }), BODY), false)
+})
+
+test("nothing happens while an image is open in its dialog (#164)", () => {
+  assert.equal(opensSearch(press("/"), { ...BODY, inDialog: true }), false)
 })

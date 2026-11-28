@@ -5,7 +5,7 @@ import assert from "node:assert/strict"
 import { linkToFollow } from "../../frontend/javascript/arrow_link.js"
 
 const LINKS = { older: "/posts/older-one", newer: "/posts/newer-one" }
-const BODY = { tagName: "BODY", isContentEditable: false, inScrollableCode: false }
+const BODY = { tagName: "BODY", isContentEditable: false, inScrollableCode: false, inDialog: false }
 
 const press = (key, extra = {}) => ({ key, ctrlKey: false, altKey: false, metaKey: false, shiftKey: false,
   defaultPrevented: false, isComposing: false, ...extra })
@@ -55,4 +55,9 @@ test("nothing happens inside a code block that scrolls sideways: the arrows scro
 test("focus on a link or on the main content still lets the arrows act", () => {
   assert.equal(linkToFollow(press("ArrowLeft"), { ...BODY, tagName: "A" }, LINKS), "/posts/older-one")
   assert.equal(linkToFollow(press("ArrowRight"), { ...BODY, tagName: "MAIN" }, LINKS), "/posts/newer-one")
+})
+
+test("nothing happens while an image is open in its dialog (#164): the page behind it waits", () => {
+  assert.equal(linkToFollow(press("ArrowLeft"), { ...BODY, inDialog: true }, LINKS), null)
+  assert.equal(linkToFollow(press("ArrowRight"), { ...BODY, inDialog: true }, LINKS), null)
 })
