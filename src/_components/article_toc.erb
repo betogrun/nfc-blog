@@ -1,4 +1,4 @@
-<nav class="article-toc" aria-labelledby="<%= self.class::TITLE_ID %>">
+<nav class="article-toc" data-pagefind-ignore aria-labelledby="<%= self.class::TITLE_ID %>">
   <h2 id="<%= self.class::TITLE_ID %>"><%= t("post.on_this_page") %></h2>
   <ol>
     <% @entries.each do |entry| %>

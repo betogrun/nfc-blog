@@ -19,6 +19,12 @@ module Locales
     posts(DEFAULT).map { translation(it, locale) || it }
   end
 
+  # The languages whose lists show a post: an English post until it is translated, and the
+  # translation itself. Search (#159) keeps to the posts listed in the page's language.
+  def self.listed_in(post)
+    I18n.available_locales.select { listed_posts(it).include?(post) }
+  end
+
   # A post's version in a language, if there is one.
   def self.translation(post, locale = I18n.locale)
     post.all_locales.find { it.data.locale == locale.to_sym }

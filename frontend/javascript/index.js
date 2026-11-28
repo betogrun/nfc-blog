@@ -6,13 +6,15 @@ import { setupShareButtons } from "./share"
 import { setupCopyButtons } from "./copy_code"
 import { setupDisqus } from "./disqus"
 import { setupLanguageChoice } from "./language"
-import { setupArrowKeys } from "./arrow_keys"
+import { setupKeyboard } from "./keyboard"
+import { setupSearch } from "./search"
 
 setupThemeToggle()
 setupShareButtons()
 setupCopyButtons()
 setupDisqus()
 setupLanguageChoice()
-setupArrowKeys()
+setupKeyboard()
+setupSearch()
 
 new Zooming({ customSize: "100%", scaleBase: 0.9, scaleExtra: 0 }).listen(".zooming")

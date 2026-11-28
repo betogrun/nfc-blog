@@ -44,6 +44,10 @@ Bridgetown.configure do |_config|
     enabled true
   end
 
+  # The search index (#159) is written to output/pagefind/ after the build; a rebuild by the dev
+  # server keeps it. `bin/bt deploy` starts from a clean output/, so production gets a fresh one.
+  keep_files %w[.git .svn _bridgetown pagefind]
+
   # Posts keep their Jekyll URLs: /posts/:slug (served from posts/:slug.html).
   # https://www.bridgetownrb.com/docs/content/permalinks
   permalink "/:locale/posts/:slug.*"

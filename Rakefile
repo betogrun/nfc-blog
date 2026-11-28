@@ -11,6 +11,7 @@ task default: :deploy
 desc "Build the Bridgetown site for deployment"
 task deploy: [:clean, "frontend:build"] do
   Bridgetown::Commands::Build.start
+  sh "npx pagefind" # the search index, as search:index below
 end
 
 desc "Build the site in a test environment"
@@ -27,6 +28,16 @@ end
 desc "Runs the clean command"
 task :clean do
   Bridgetown::Commands::Clean.start
+end
+
+namespace :search do
+  # Pagefind (#159) reads the built pages in output/ (settings in pagefind.yml) and writes the
+  # index and its script to output/pagefind/. The dev server builds no index: run this
+  # after `bin/bt start` has built the site, or use `bin/bt deploy`.
+  desc "Build the search index from the site in output/"
+  task :index do
+    sh "npx pagefind"
+  end
 end
 
 namespace :frontend do

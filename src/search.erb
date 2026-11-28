@@ -1,0 +1,37 @@
+---
+layout: default
+title: "Search"
+description: "Search the posts"
+locale: multi
+locale_overrides:
+  pt:
+    title: "Busca"
+    description: "Busque nos posts"
+permalink: /:locale/search.*
+sitemap: false
+---
+<%# The search page (#159). The form works without the script (?q=); with it,
+    frontend/javascript/search.js loads Pagefind's index for the page's <html lang> and lists
+    the results here, with the words below. Under /pt/ it also searches the English index
+    (data-search-merge-language), for the posts not translated yet. %>
+<div class="search-page" data-search
+  data-search-date-format="<%= t("date_format") %>"
+  data-search-other-language="<%= t("post.other_language") %>"
+  data-search-count-zero="<%= t("search.count.zero") %>"
+  data-search-count-one="<%= t("search.count.one") %>"
+  data-search-count-other="<%= t("search.count.other") %>"
+  data-search-more="<%= t("search.more") %>"
+  data-search-unavailable="<%= t("search.unavailable") %>"<% unless I18n.locale == Locales::DEFAULT %>
+  data-search-merge-language="<%= Locales::DEFAULT %>"<% end %>>
+  <h1><%= t("search.title") %></h1>
+  <form class="search-form" role="search" action="<%= Locales.path("/search") %>">
+    <label class="visually-hidden" for="search-query"><%= t("search.label") %></label>
+    <%= render Icon.new("search") %>
+    <input id="search-query" type="search" name="q" placeholder="<%= t("search.placeholder") %>"
+      autocomplete="off" spellcheck="false" enterkeyhint="search">
+  </form>
+  <p class="search-status" role="status"></p>
+  <ol class="search-results"></ol>
+  <button type="button" class="search-more" hidden><%= t("search.more") %></button>
+  <noscript><p class="search-noscript"><%= t("search.no_js_html", topics: Locales.path("/tags")) %></p></noscript>
+</div>

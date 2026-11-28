@@ -36,6 +36,19 @@ pt:
     copy: Copiar
     copied: Copiado
     copy_failed: Falha ao copiar
+  search:
+    title: Busca
+    open: Buscar
+    shortcut: Buscar (/)
+    label: Buscar no blog
+    placeholder: Buscar no blog
+    count:
+      zero: Nenhum post com “%{query}”.
+      one: 1 post com “%{query}”
+      other: "%{count} posts com “%{query}”"
+    more: mais resultados
+    unavailable: A busca não está disponível agora.
+    no_js_html: A busca precisa de JavaScript. Você ainda pode navegar pelos <a href="%{topics}">assuntos</a>.
   pagination:
     label: Paginação
     older: Posts mais antigos
