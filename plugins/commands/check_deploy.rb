@@ -5,7 +5,8 @@ require_relative "site_url"
 # `bin/bt check_deploy URL` checks a deployed copy of the site (a Cloudflare preview or
 # production): every legacy URL, sitemap URL (translations included), feed link and the search
 # (its pages and Pagefind's script) answers 200 without redirecting, unknown paths get their
-# language's 404 page with status 404, and no page was rewritten by Cloudflare.
+# language's 404 page with status 404, no page was rewritten by Cloudflare, and the newest post
+# names its Open Graph card (#161), which is served as a PNG.
 # Registered with the CLI in config/custom_commands.rb.
 module Commands
   class CheckDeploy < Bridgetown::Command
@@ -21,6 +22,7 @@ module Commands
       "/pt/check-deploy-missing-page" => 'lang="pt-BR"'
     }.freeze
     NOT_FOUND_MARKER = 'class="notfound-wrapper"'.freeze # from src/404.erb
+    PNG_SIGNATURE = "\x89PNG\r\n\x1A\n".b.freeze
 
     Response = Data.define(:status, :body, :location) do
       def initialize(status:, body:, location: nil) = super
@@ -59,8 +61,40 @@ module Commands
       responses = Hash.new { |cache, path| cache[path] = host.get(path) }
       (legacy_paths + FEEDS + SEARCH).each { responses[it] }
       linked_paths(responses, site_url).each { responses[it] }
+      card = card_problems(responses, site_url)
 
-      responses.flat_map { |path, response| page_problems(path, response) } + missing_page_problems(host)
+      responses.flat_map { page_problems(*it) } + card + missing_page_problems(host)
+    end
+
+    # The newest post must name its own card as og:image, and the card must be a PNG. A missing
+    # card is reported with the other paths, by its status.
+    def self.card_problems(responses, site_url)
+      origin = site_url.chomp("/")
+      post = newest_post(responses, origin)
+      return [] unless post
+
+      image = og_image(responses[post])
+      if image != "#{origin}#{post}.png"
+        return ["#{post}: og:image is #{image || "missing"}, expected its card #{post}.png"]
+      end
+
+      png_problems("#{post}.png", responses["#{post}.png"])
+    end
+
+    # The newest post in /feed.xml, when its page answers.
+    def self.newest_post(responses, origin)
+      post = xml_values(responses["/feed.xml"], "entry link[rel='alternate']").first&.delete_prefix(origin)
+      post if post && responses[post].status == 200
+    end
+
+    def self.og_image(response)
+      Nokolexbor::Document.parse(response.body).at_css("meta[property='og:image']")&.[](:content)
+    end
+
+    def self.png_problems(path, response)
+      return [] if response.status != 200 || response.body.b.start_with?(PNG_SIGNATURE)
+
+      ["#{path}: not a PNG image"]
     end
 
     def self.missing_page_problems(host)
