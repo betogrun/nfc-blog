@@ -74,7 +74,7 @@ $zoom-speed: .18s;
   img {
     max-width: calc(100% - 32px);
     max-height: calc(100% - 128px);
-    box-shadow: 0 6px 28px rgb(0 0 0 / 18%);
+    box-shadow: 0 6px 28px var(--shadow);
     transform: scale(.96);
     transition: transform $zoom-speed ease-out;
   }
