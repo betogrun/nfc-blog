@@ -6,107 +6,36 @@ tags: []
 published: false
 ---
 
-<!--
-ESQUELETO. Cada seção tem:
-- "Do rascunho": as suas frases, copiadas sem mudança, que vão pra essa seção;
-- "Das sessões": fatos das conversas com o Claude Code que podem entrar (tudo opcional);
-- "Imagem": a candidata da seção, se houver.
-O rascunho original está no commit 2ec002d (git show 2ec002d:src/_posts/2026-11-28-atualizacao-do-blog.md).
-Título, descrição e tags são provisórios.
--->
+Já havia um bom tempo que eu queria atualizar este blog, mas nunca tinha tempo. Ele era um site Jekyll hospedado no GitHub Pages, com o tema Chalk, e estava parado desde 2024. Sempre gostei do minimalismo e da simplicidade desse tema, então a ideia nunca foi mudar tudo. O que eu queria mesmo era voltar a escrever.
 
-**[Abertura: sem título de seção]**
+Neste post eu não quero falar só das tecnologias que escolhi, e sim de como cheguei nelas. A conversa que tive com o Claude Code no caminho me fez repensar as minhas prioridades, e acho que isso vale pra além de um blog.
 
-Do rascunho:
+Ruby sempre foi a minha linguagem favorita. Mesmo hoje, quando a IA escreve boa parte do código, ela continua muito relevante pra mim pela facilidade de leitura e de expressão. E acredito que também tenha um certo valor sentimental. Então, quando decidi atualizar o blog, a única certeza era essa: seria em Ruby.
 
-> Já havia um bom tempo que queria ter atualizado esse blog, mas nunca tive tempo
+A partir daí a tentação apareceu rápido. Por que não fazer um blog do zero? Talvez em Ruby puro, talvez em Rails (o meu levaria mais de 15 minutos pra fazer). Como engenheiro, ter uma aplicação real pra praticar é muito interessante, e eu sempre gostei de pet projects. Ao mesmo tempo que eu teria uma plataforma pra escrever, teria um projeto pra brincar e fazer experimentos. E com IA, construir do zero nunca foi tão barato. Parecia o cenário ideal, não?
 
-> Nesse post vou falar sobre essa atualização e como escolhi as novas tecnologias com a ajuda da IA.
+## A conversa
 
-Das sessões:
+Levei a dúvida pro Claude Code, e o que aconteceu foi curioso: a cada coisa que eu contava, a recomendação mudava. Quando a pergunta era só se o Jekyll ainda valia a pena, a sugestão foi atualizar e seguir com ele. Quando contei que gostava de Ruby e queria mexer no blog escrevendo Ruby, a sugestão virou o Bridgetown, um gerador que nasceu como fork do Jekyll e deixa escrever templates, componentes e configuração em Ruby. Quando disse que, como engenheiro, queria o blog como algo mais que um lugar pra escrever, ele concordou que fazer do zero era a opção mais coerente.
 
-- Agora com o nome da ferramenta: Claude Code.
-- Os dois objetivos do seu topo viram a promessa do post: por que o blog foi atualizado e por que não foi feito do zero.
+As opções eram as mesmas desde o começo. O que mudava era o quanto eu deixava claro o que eu queria.
 
-## O blog parado
+No meio disso vieram as perguntas que me fizeram parar. Eu queria um lugar pra escrever ou um playground? O que significava, pra mim, ser "mais que um lugar pra escrever"? E veio também um alerta, que no meu caso fazia todo sentido: o risco de fazer do zero era o blog virar o projeto e os posts pararem de sair. Olhando pro histórico, o último post era de 2024.
 
-Do rascunho:
+## O que eu queria de verdade
 
-> até antes da atualizção ele era basicamente um site jekyll hospedado no github pages, usando o tema Chalk.
-> Sempre gostei desse minimalismo e simplicidade desse tema por isso na atualização eu mantive o mesmo look and fell.
+Foi aí que eu percebi que construir o blog do zero não era o meu objetivo. O que eu realmente queria era voltar a escrever o quanto antes. Já tenho outros projetos pessoais e sobra pouco tempo, e mesmo com a ajuda da IA a gente ainda precisa tomar várias decisões. No caso de um blog do zero, seria escrever tudo o que já existe em outras plataformas: feed, sitemap, paginação, tags, as informações que aparecem quando alguém compartilha um link.
 
-Das sessões:
+Isso não quer dizer que a vontade de ter um projeto pra brincar era falsa. As duas coisas eram verdade, e a decisão foi a ordem entre elas: escrever agora, e o projeto caseiro fica pra quando fizer sentido.
 
-- O último post era de setembro de 2024.
-- O build nem instalava mais: Ruby 2.4.3 (fim de vida em 2020), e o Bundler do lockfile quebrava no Ruby atual. Pra publicar um post, antes era preciso consertar a base.
-- Por que parou: o GitHub Pages nativo ainda roda Jekyll 3.10, então o caminho mais fácil era justamente o caminho velho.
-- Bugs no ar que ninguém tinha percebido: `/feed.xml` dava 404 desde sempre; o sitemap listava cerca de 150 páginas de documentação do npm (`node_modules`), que o Google indexava como conteúdo do blog; a `description` do site era literalmente `"description"`; o Google Analytics estava morto desde 2023.
-- jQuery e mais três scripts pra coisas que o navegador já faz sozinho; três CI configurados e nenhum funcionando.
+Com as necessidades claras, as escolhas quase se fizeram sozinhas. Fiquei com o Bridgetown, porque ele me deixa mexer no blog em Ruby sem precisar manter tudo sozinho. Mantive o visual do Chalk, porque eu gostava dele, e a regra foi só trocar o site quando o novo estivesse igual ao antigo, com todos os links funcionando. E saí do GitHub Pages pro Cloudflare Workers, que também é gratuito e tem um recurso de preview muito útil pra blogs: cada mudança ganha um link, e com o mesmo link eu vejo o post tanto no desktop quanto no celular antes de publicar.
 
-Imagem: o `bundle install` quebrando; o sitemap antigo com as páginas do `node_modules`.
+Só depois que a base estava de pé é que vieram as novidades: um nome novo, um visual com cara de livro, uma versão em português. Mas isso fica pra outro post.
 
-## Por que Ruby
+## Pra além do blog
 
-Do rascunho:
+A lição que fica é que, mesmo em tempos de IA, não vale a pena manter tudo sozinho, nem desconsiderar bibliotecas e frameworks que já existem. Mas acho que tem uma coisa por baixo disso. Com IA, construir ficou barato, e quando construir fica barato a tentação é construir tudo. O que continua caro é saber exatamente do que a gente precisa. A IA responde o que a gente pergunta, e a qualidade da escolha depende de quão bem a necessidade está definida.
 
-> Primeiro eu sempre gostei de ruby, é minha linguagem de programação favorita, mesmo em tempos de IA onde basicamente não escrevemos mais, ruby continua muito relavante pra mim por sua facilidade de leitura e expressão. Acredito que também tenha um certo valor sentimental também.
+E isso não vale só pra um blog. No dia a dia é a mesma coisa: antes de escolher uma tecnologia, vale parar, definir o que se precisa de verdade e deixar isso guiar a escolha. Parece óbvio, mas no meu caso foi preciso uma conversa com uma IA pra eu enxergar.
 
-Das sessões:
-
-- A primeira recomendação do Claude Code foi manter o Jekyll: atualizar pra 4.4 e seguir. Foi o seu lado sentimental que mudou a conversa.
-- A distinção que saiu daí: no Jekyll quase não se escreve Ruby (templates em Liquid, config em YAML). Se a ideia é "meu blog roda em Ruby", o Jekyll resolve; se é "quero mexer no blog escrevendo Ruby", o Bridgetown entrega muito mais (ERB, componentes Ruby, config em Ruby).
-
-## Do zero ou pronto?
-
-Do rascunho:
-
-> Dado que eu queria manter o ruby a decisão inicial ficou entre fazer um blog do zero, talvez usando ruby puro, talvez usando ruby on rails (o meu levaria mais de 15 minutos para fazer), mas seria feito do zero já que como engenheiro seria muito interessante ter uma aplicação para real para praticar e também porque sempre gostei de pet projects. Parecia o cenário ideal não? Ao mesmo tempo que eu teria uma plataforma para blogar eu também teria um projeto para brincar e fazer experimentos. Porém esse não era meu objetivo inicial. O que eu realmente queria era uma plataforma que permitisse voltar a blogar o quanto antes e fora que já tenho outros projetos pessoais no momento e sobra pouco tempo para dedicar em outros projetos, mesmo com ajuda da IA ainda precisamos tomar várias decisões e no caso de um blog do zero, escrever tudo o que já existe em outras plataformas.
-
-> Com isso em mente e a decisão que seria em ruby, pedi para a IA avaliar o que teriamos a nossa disposição para revitalizar o blog. Entre as opções estavam a versão mais nova do próprio jekyll e o bridgetown, um fork recente do jekyll que já conta com diveros plugin e uma comunidade ativa. Availei outras opções mas o bridgetown foi o escolhido.
-
-Das sessões:
-
-- Tabela com as opções avaliadas: Jekyll 4.4 (último release em jan/2025, modo manutenção), Bridgetown 2.x (fork do Jekyll de 2020, releases regulares), Nanoc (ativo, mas "monte você mesmo"), Middleman (vivo, sem tração), Rails com export estático (exagero pra 13 posts), feito em casa.
-- Você: "sou engenheiro, senão eu iria pro Substack". O Claude Code chegou a dizer que a opção caseira era a mais coerente pra um engenheiro (de 400 a 700 linhas de Ruby, com todas as peças vivas: kramdown, rouge, sass), mas alertou: o risco é o blog virar o projeto e os posts pararem de sair.
-- A sua decisão: "eu sempre posso pular para a opção home made quando for conveniente".
-- Ajuste no "diversos plugins e comunidade ativa": o projeto é ativo, mas a comunidade é pequena e quase todo o trabalho vem de três pessoas. O que pesou foi o pior cenário: os posts são Markdown e vão pra qualquer gerador.
-
-## Paridade antes de novidade
-
-Do rascunho: nada ainda; seção nova.
-
-Das sessões:
-
-- A regra: o site novo só iria ao ar quando estivesse visualmente idêntico ao antigo e com todas as URLs respondendo.
-- As 38 URLs antigas viraram um teste, porque estão indexadas e linkadas em outros lugares.
-- O trabalho em fases, uma issue por vez (#83 a #99), com o site trocado em 21/11/2026.
-- As novidades (nome, visual, versão em português) vieram só depois: gancho pro próximo post.
-
-Imagem: o site antigo e o novo lado a lado, idênticos.
-
-## Do GitHub Pages pro Cloudflare
-
-Do rascunho:
-
-> Outra decisão foi sair do github pages para o claudflare worker que também é gratuíto mas conta com uma feature de preview que é muito útil para blogs, pois como o mesmo link consigo ver o preview tanto no desktop quando no mobile.
-
-Das sessões:
-
-- Workers em vez de Pages: as novidades do Cloudflare saem no Workers; o build roda no GitHub Actions, no mesmo ambiente do `bin/ci`, e o deploy só acontece com ele verde.
-- Cada PR ganha um preview com a URL comentada no próprio PR.
-- O seu palpite: "não tenho certeza se o wrangler ainda vai estar ativo". Estava certo: o Cloudflare tinha anunciado o `cf` como sucessor dois meses antes, e o blog já nasceu no `cf`.
-- O Email Obfuscation do Cloudflare reescrevia o `git@github.com` dentro dos blocos de código dos posts.
-
-Imagem: o comentário do preview no PR, com o post aberto no desktop e no celular.
-
-## O que fica
-
-Do rascunho:
-
-> E a lição foi que mesmo em tempos de IA, não vale a pena manter tudo sozinho ou mesmo desconsiderar outras bibliotecas ou frameworks existentes.
-> Claro um dia isso pode mudar, e eu realmente faça minha própria plataforma de blogs.
-
-Das sessões:
-
-- A tese: com IA, escrever código ficou barato; manter e decidir continua custando.
-- A porta aberta pro caseiro, que você mesmo deixou na conversa.
+Claro, um dia isso pode mudar, e eu realmente faça a minha própria plataforma de blogs. A porta continua aberta. Por enquanto, o que importa é que voltei a escrever, e este post é a prova.
