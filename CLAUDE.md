@@ -4,7 +4,7 @@ Guidance for working in this repository.
 
 ## Project
 
-"Notes from a coder", a personal tech blog by Alberto Rocha, served at
+"Reflections & Refactors", a personal tech blog by Alberto Rocha, served at
 https://blog.albertorocha.me.
 
 ## Layout
@@ -17,8 +17,7 @@ https://blog.albertorocha.me.
 - `test/`: Minitest, with `test/fixtures/legacy_urls.txt` as the list of URLs to keep.
 - The blog moved from Jekyll to Bridgetown in 2026; `docs/REVAMP_PLAN.md` records the
   decisions. The old Jekyll build stays in the `gh-pages` branch and the
-  `legacy-jekyll-site` tag. Ideas deferred during the migration are listed at the end of
-  the plan ("After parity").
+  `legacy-jekyll-site` tag. Ideas deferred during the migration are tracked in issue #107.
 
 ## Writing posts
 
@@ -31,12 +30,43 @@ https://blog.albertorocha.me.
   `template_engine: none`, so ERB or Liquid in a post renders as text. That keeps
   code samples (`<%= ... %>`, `${{ secrets.X }}`) safe without escaping. Don't
   add template tags or components to posts.
-- Code: fenced blocks with a language (```` ```ruby ````). Images:
+- Code: fenced blocks with a language (```` ```ruby ````). Shell sessions (commands after a
+  `$`, with their output) are ```` ```console?prompt=$ ````: the option stops Rouge from
+  reading output such as `<file>` or `->` as a prompt, and the class stays `language-console`.
+  Images:
   `![alt](/images/<folder>/<file>.png){: .zooming}` with the file in `src/images/`.
   Links opening a new tab: `[text](url){:target="_blank"}`.
 - Every tag in a post's `tags:` needs an entry in `src/_data/tags.yml` (slug →
-  display name); a test fails otherwise. Each tag gets a `/tag/<slug>/` page.
+  display name); a test fails otherwise. Each tag gets a `/tag/<slug>/` page and a line in
+  the topic index. The interface calls tags "Topics" ("Assuntos"); URLs keep `tag`.
 - Drafts: `published: false` in front matter; preview with `bin/bt start -U`.
+- Translations (#127): a Portuguese version sits next to its original as
+  `YYYY-MM-DD-<slug>.pt.md`, with the same slug and tags, and is served at `/pt/posts/<slug>`.
+  Code blocks stay as in the original. The author approves every translation.
+- Portuguese style: Brazilian, a little informal but correct, no slang or regional
+  expressions. "Você" for the reader ("a gente" now and then); "pra" rather than "para".
+  Keep the English terms Brazilian developers use (commit, branch, merge, pull request,
+  deploy, workflow, job, token, secrets, tag, changelog; "a gem", feminine) and translate
+  the rest (repositório, versão, testes). No enclitic pronouns ("gerá-la"): rephrase
+  instead. Shorter, more direct sentences than the original are fine.
+
+## Portuguese version
+
+- English at the root, Portuguese under `/pt/` with the same paths, through Bridgetown's
+  i18n (`available_locales` in `config/initializers.rb`). Site pages (home, tags, 404,
+  feed) use `locale: multi`; the About page has `about.pt.erb`.
+- Interface strings live in `src/_locales/{en,pt}.yml` and render with `t()` in templates
+  (`I18n.t` in Ruby); don't hardcode interface text. Tag names that differ in Portuguese go
+  under `tag_names` in `pt.yml`.
+- `Locales` (`plugins/locales.rb`) gives a path in a language (`Locales.path("/tags")`), the
+  posts in a language and a page's versions; use it for every internal link.
+- Portuguese lists (home, tags, tag pages, older-post link) show every post: the translation
+  where there is one, otherwise the English post marked "em inglês" (`Locales.listed_posts`).
+  Portuguese tag pages exist only for tags with posts; the Portuguese feed has translations only.
+- The header's `EN · PT` selector and the `hreflang` links show only on pages that exist in
+  both languages. A script in `<head>` sends a reader whose browser prefers Portuguese to the
+  translation, and a language picked in the selector is saved and always wins.
+- `src/feed.erb` renders one Atom feed per language (`/feed.xml`, `/pt/feed.xml`).
 
 ## Language
 
@@ -74,21 +104,48 @@ Work is issue-driven, and Ruby code is written test-first.
 - **Preserve URLs.** Every path in `test/fixtures/legacy_urls.txt` must keep
   resolving: they are indexed by search engines and linked from elsewhere, and a
   broken link loses both. Posts live at `/posts/:slug` (no trailing slash), tags
-  at `/tag/:slug/`, pagination at `/posts/page/:num/`.
+  at `/tag/:slug/`, pagination at `/posts/page/:num/` (8 posts a page; the Jekyll page
+  numbers past the last real page forward to it, see `plugins/builders/legacy_pagination.rb`).
 - **Don't rewrite post prose.** Mechanical conversions (e.g. `{% highlight %}` →
   fenced code) are fine; wording changes need the author's approval.
 
 ## Frontend
 
-- Styles are the Chalk SCSS on Dart Sass with `@use`. Colors that change per theme
-  are CSS custom properties defined in `frontend/styles/_themes.scss`; use
-  `var(--name)` for them and the `$gray-*` variables for fixed colors.
+- Styles keep the Chalk SCSS structure on Dart Sass with `@use`, with a book-page look
+  (#116): EB Garamond for the masthead and titles, Literata for body text, IBM Plex
+  Mono for data and code, self-hosted in `frontend/fonts/`. Every color is a CSS custom
+  property in `frontend/styles/_themes.scss` (paper, ink, meta, rule and the code
+  palette); use `var(--name)`, and keep every text color at 4.5:1 or more on its
+  background in both themes.
+- A post's opening words are set in small caps by `OpeningPhrase`
+  (`plugins/opening_phrase.rb`), called from the post layout.
+- Every h2–h4 in a post links to itself through a `#` that `HeadingAnchors`
+  (`plugins/heading_anchors.rb`) appends in the post layout, using Kramdown's ids. Don't change
+  how ids are generated: shared links point at them.
 - `@include theme(light|dark) { ... }` (in `_mixins.scss`) scopes styles to a theme:
   an explicit `data-theme` on `<html>` wins, otherwise the OS preference applies.
+- Code blocks in posts get a copy button from `frontend/javascript/copy_code.js` (#143), with
+  labels from `data-copy*` attributes on `.article-content`, in a strip above the code. What it
+  copies is decided in `code_text.js`, a pure module tested with `npm test` (`node --test`). `console` blocks copy only the
+  commands after a `$` or `%` prompt; Rouge also marks some output as a prompt (`.gp`).
+  `bash`, `shell`, `sh` and `zsh` blocks lose a leading `$ ` on each line and keep every line.
 - Icons: `render Icon.new("name")` inlines `frontend/icons/name.svg`.
 - `<head>` metadata (Open Graph, Twitter card, canonical) comes from bridgetown-seo-tag
   via the `seo_metadata` helper (`plugins/builders/seo_metadata.rb`); don't hand-write
   those tags. Site-wide values live in `src/_data/site_metadata.yml`.
+- The header has no site links (#141): its top line holds the language selector and the theme
+  toggle, and the masthead signs every page "by Alberto Rocha", linking to About; the footer
+  links to About too. `TopicIndex` (every tag, alphabetical, with its post count) closes every
+  home page and makes up the Topics page at `/tags`.
+- The home's subtitle, in the masthead under the name and the byline, rolls one of `taglines` (in `site_metadata.yml`) per
+  visit; the first is the main subtitle and the site `description`. Keep the count a die
+  size (4, 6, 8, 10, 12 or 20) and each tagline within the length `test/test_taglines.rb`
+  allows. The Portuguese ones sit under `pt:` in the same file, one per English tagline.
+  The Disqus shortname stays `notesfromacoder`, the old name.
+- The share button after "filed under" (#145) opens the system share sheet on phones (Web Share
+  API and a coarse pointer); elsewhere it shows and hides the `ShareLinks` row under it (copy
+  link, LinkedIn, Bluesky, X, Hacker News, Reddit, email), built in Ruby from the post's title
+  and URL. Plain links only: no third-party scripts or tracking parameters.
 - Visual checks: headless Chromium screenshots of `bin/bt start`; simulate the dark
   OS setting with `--blink-settings=preferredColorScheme=0`.
 
@@ -118,6 +175,7 @@ Work is issue-driven, and Ruby code is written test-first.
 | New draft post              | `bin/bt new_post "Title"` |
 | Console                     | `bin/bt console` |
 | Run tests                   | `bin/bt test`    |
+| Run JavaScript tests        | `npm test`       |
 | Lint (autofix: `-a`)        | `bin/rubocop`    |
 | Link check (`--external` adds outside links) | `bin/bt check_links` |
 | Full CI gate                | `bin/ci`         |

@@ -24,8 +24,7 @@ module Commands
       "posts/git-repo-via-cmd.html" => [
         "http://stackoverflow.com/questions/2423777/is-it-possible-to-create-a-remote-repo-on-github-from-the-cli-" \
         "without-opening-br/10325316#10325316 is not an HTTPS link"
-      ],
-      "posts/publishing-ruby-gems-with-github-actions.html" => ["'a' tag is missing a reference"]
+      ]
     }.freeze
 
     CHECKS = %w[Links Images Scripts Favicon OpenGraph].freeze
@@ -73,6 +72,8 @@ module Commands
         checks: CHECKS,
         disable_external: !external,
         swap_urls: { %r{\A#{Regexp.escape(site_url.chomp("/"))}(?:/|\z)} => "/" },
+        # The share row's email link has no recipient: the reader picks one.
+        ignore_empty_mailto: true,
         log_level: :error
       }
     end
