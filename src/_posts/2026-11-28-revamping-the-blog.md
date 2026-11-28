@@ -11,9 +11,9 @@ For a long time I had wanted to update [my blog](https://blog.albertorocha.me){:
 
 In this text I don't want to talk only about the technologies I chose, but about how I got to them. The conversation I had with an AI along the way made me rethink my priorities, and I think that goes beyond a blog.
 
-Ruby has always been my favorite language. Even today, when AI writes a good part of the code, it is still very relevant to me for how easy it is to read and how expressive it is. And I believe it also has some sentimental value. So when I decided to update the blog, the one thing I was sure of was that it would be in Ruby.
+[Ruby](https://www.ruby-lang.org/en/){:target="_blank"} has always been my favorite language. Even today, when AI writes a good part of the code, it is still very relevant to me for how easy it is to read and how expressive it is. And I believe it also has some sentimental value. So when I decided to update the blog, the one thing I was sure of was that it would be in Ruby.
 
-From there the temptation showed up quickly. Why not build a blog from scratch? Maybe in plain Ruby, maybe in [Rails](https://rubyonrails.org){:target="_blank"} (mine would take more than 15 minutes). As an engineer, having a real application to practice on is very appealing, and I have always liked pet projects. I would have a place to write and, at the same time, a project to play with and run experiments on. And with AI, building from scratch has never been so cheap. It seemed like the ideal scenario, didn't it?
+From there the temptation showed up quickly. Why not build a blog from scratch? Maybe in plain Ruby, maybe in [Rails](https://rubyonrails.org){:target="_blank"} (mine would take more than [15 minutes](https://rubyonrails.org/2005/7/8/new-rails-movie-with-sound-and-sugar){:target="_blank"}). As an engineer, having a real application to practice on is very appealing, and I have always liked pet projects. I would have a place to write and, at the same time, a project to play with and run experiments on. And with AI, building from scratch has never been so cheap. It seemed like the ideal scenario, didn't it?
 
 ## The conversation
 

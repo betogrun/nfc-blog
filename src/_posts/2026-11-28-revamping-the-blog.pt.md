@@ -11,9 +11,9 @@ Já havia um bom tempo que eu queria atualizar o [meu blog](https://blog.alberto
 
 Neste texto eu não quero falar só das tecnologias que escolhi, e sim de como cheguei nelas. A conversa que tive com a IA no caminho me fez repensar as minhas prioridades, e acho que isso vale pra além de um blog.
 
-Ruby sempre foi a minha linguagem favorita. Mesmo hoje, quando a IA escreve boa parte do código, ela continua muito relevante pra mim pela facilidade de leitura e de expressão. E acredito que também tenha um certo valor sentimental. Então, quando decidi atualizar o blog, a única certeza era essa: seria em Ruby.
+[Ruby](https://www.ruby-lang.org/pt/){:target="_blank"} sempre foi a minha linguagem favorita. Mesmo hoje, quando a IA escreve boa parte do código, ela continua muito relevante pra mim pela facilidade de leitura e de expressão. E acredito que também tenha um certo valor sentimental. Então, quando decidi atualizar o blog, a única certeza era essa: seria em Ruby.
 
-A partir daí a tentação apareceu rápido. Por que não fazer um blog do zero? Talvez em Ruby puro, talvez em [Rails](https://rubyonrails.org){:target="_blank"} (o meu levaria mais de 15 minutos pra fazer). Como engenheiro, ter uma aplicação real pra praticar é muito interessante, e eu sempre gostei de pet projects. Ao mesmo tempo que eu teria uma plataforma pra escrever, teria um projeto pra brincar e fazer experimentos. E com IA, construir do zero nunca foi tão barato. Parecia o cenário ideal, não?
+A partir daí a tentação apareceu rápido. Por que não fazer um blog do zero? Talvez em Ruby puro, talvez em [Rails](https://rubyonrails.org){:target="_blank"} (o meu levaria mais de [15 minutos](https://rubyonrails.org/2005/7/8/new-rails-movie-with-sound-and-sugar){:target="_blank"} pra fazer). Como engenheiro, ter uma aplicação real pra praticar é muito interessante, e eu sempre gostei de pet projects. Ao mesmo tempo que eu teria uma plataforma pra escrever, teria um projeto pra brincar e fazer experimentos. E com IA, construir do zero nunca foi tão barato. Parecia o cenário ideal, não?
 
 ## A conversa
 
