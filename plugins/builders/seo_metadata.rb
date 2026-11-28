@@ -11,6 +11,7 @@ class Builders::SeoMetadata < SiteBuilder
   }x
   WEBSITE_TAG = '<meta property="og:type" content="website" />'.freeze
   OG_LOCALE = %r{<meta property="og:locale" content="[^"]*" />}
+  PUBLISHED_TIME = %r{<meta property="article:published_time" content="[^"]*" />}
 
   def build
     helper "seo_metadata" do
@@ -18,6 +19,7 @@ class Builders::SeoMetadata < SiteBuilder
       html = helpers.seo(title: false).to_s
       post = page.respond_to?(:collection) && page.collection.label == "posts"
       html = html.sub(ARTICLE_TAGS, WEBSITE_TAG) unless post
+      html = modified_time(html, page) if post
 
       localize(html, page).html_safe
     end
@@ -39,5 +41,14 @@ class Builders::SeoMetadata < SiteBuilder
 
   def escaped_description(locale = Locales::DEFAULT)
     ERB::Util.html_escape(Locales.metadata(site.metadata, :description, locale))
+  end
+
+  # seo-tag's template has no article:modified_time. Add one after the published time for a
+  # post with an `updated:` date (#162), the time its feed entry and sitemap entry carry.
+  def modified_time(html, page)
+    return html unless PostUpdated.date(page)
+
+    tag = %(<meta property="article:modified_time" content="#{PostUpdated.time(page).xmlschema}" />)
+    html.sub(PUBLISHED_TIME) { "#{it}\n#{tag}" }
   end
 end
