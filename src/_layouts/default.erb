@@ -4,8 +4,9 @@
     <%= render "head", metadata: site.metadata %>
   </head>
   <body>
+    <a class="skip-link" href="#content"><%= t("skip_link") %></a>
     <%= render Navigation.new(metadata: site.metadata, tagline: data.tagline, alternates: Locales.alternates(resource), page: resource) %>
-    <main class="page">
+    <main id="content" class="page" tabindex="-1">
       <%= yield %>
     </main>
     <div class="page">

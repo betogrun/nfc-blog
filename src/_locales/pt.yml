@@ -4,6 +4,7 @@ pt:
   og_locale: pt_BR
   language_name: Português
   date_format: "%d/%m/%Y"
+  skip_link: Pular pro conteúdo
   tagline:
     rolled: tirou {roll} num d{sides}
   nav:

@@ -6,6 +6,8 @@ en:
   language_name: English
   # Post dates, as strftime formats.
   date_format: "%Y-%m-%d"
+  # The first link on every page, shown only when focused; it jumps past the header.
+  skip_link: Skip to content
   tagline:
     # The subtitle's tooltip; {roll} and {sides} are filled in by the page's script.
     rolled: rolled a {roll} on a d{sides}
