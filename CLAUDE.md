@@ -41,6 +41,8 @@ https://blog.albertorocha.me.
   display name); a test fails otherwise. Each tag gets a `/tag/<slug>/` page and a line in
   the topic index. The interface calls tags "Topics" ("Assuntos"); URLs keep `tag`.
 - Drafts: `published: false` in front matter; preview with `bin/bt start -U`.
+- A post with three or more sections gets a table of contents; `toc: false` in its front
+  matter turns it off (#167), e.g. for a short essay. A translation sets the key on its own.
 - Editor setup (#115): the author writes in LazyVim with the `lang.markdown` extra (config in
   their dotfiles). Two files at the repo root serve it: `.img-clip.lua` makes img-clip.nvim
   (`<leader>ip`) save a pasted image in `src/images/<slug>/` and insert its Markdown, and
@@ -134,7 +136,9 @@ Work is issue-driven, and Ruby code is written test-first.
 - A post with three or more sections gets a table of contents (#152) between its header and
   its body: `TableOfContents` (`plugins/table_of_contents.rb`) reads the h2–h4 of the rendered
   body, taking the highest level present as the top one and nesting the level below, and
-  `ArticleToc` renders them under "On this page". No JavaScript; hidden on paper.
+  `ArticleToc` renders them under "On this page". No JavaScript; hidden on paper. A post with
+  `toc: false` gets none (#167): `ArticleToc` reads the key from the page it renders on, and the
+  heading anchors stay.
 - `@include theme(light|dark) { ... }` (in `_mixins.scss`) scopes styles to a theme:
   an explicit `data-theme` on `<html>` wins, otherwise the OS preference applies.
 - Code blocks in posts get a copy button from `frontend/javascript/copy_code.js` (#143), with
