@@ -1,0 +1,4 @@
+# Pagefind (#159) indexes the built site: `bin/bt search:index`, run by `bin/bt deploy`.
+# Only posts are indexed (their <article data-pagefind-body>); there is one index per
+# <html lang>, so English and Portuguese posts are searched apart.
+site: output
