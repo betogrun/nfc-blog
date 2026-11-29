@@ -38,11 +38,18 @@ module CheckDeployFixtures
 
   def entry(path) = %(<entry><link href="#{SITE}#{path}" rel="alternate"/></entry>)
 
+  PNG = "\x89PNG\r\n\x1A\n".b.freeze
+
+  # A post page whose <head> names an Open Graph image (#161), its own card by default.
+  def post_page(path, image: "#{SITE}#{path}.png", body: "post")
+    %(<html><head><meta property="og:image" content="#{image}" /></head><body>#{body}</body></html>)
+  end
+
   # A deploy where everything resolves: the legacy paths, sitemap, feed and robots.txt.
   def healthy_pages
     {
-      "/" => [200, "home"], "/about" => [200, "about"], "/posts/hello" => [200, "post"],
-      "/pt/posts/hello" => [200, "post"],
+      "/" => [200, "home"], "/about" => [200, "about"], "/posts/hello" => [200, post_page("/posts/hello")],
+      "/posts/hello.png" => [200, PNG], "/pt/posts/hello" => [200, post_page("/pt/posts/hello")],
       "/sitemap.xml" => [200, sitemap("/", "/about", "/posts/hello")],
       "/feed.xml" => [200, feed("/posts/hello")],
       "/pt/feed.xml" => [200, feed("/pt/posts/hello", at: "/pt/feed.xml")],
@@ -144,7 +151,7 @@ class TestCheckDeploy < Minitest::Test
   # /cdn-cgi/; the build never references it, so the deployed pages must not either.
   def test_reports_pages_rewritten_by_cloudflare
     rewritten = %(<a href="/cdn-cgi/l/email-protection" class="__cf_email__">[email&#160;protected]</a>)
-    pages = healthy_pages.merge("/posts/hello" => [200, rewritten])
+    pages = healthy_pages.merge("/posts/hello" => [200, post_page("/posts/hello", body: rewritten)])
 
     assert_equal ["/posts/hello: rewritten by Cloudflare (references /cdn-cgi/)"], problems(pages)
   end
@@ -195,5 +202,43 @@ class TestCheckDeploy < Minitest::Test
     yield "http://127.0.0.1:#{port}"
   ensure
     server&.stop(true)
+  end
+end
+
+# The newest post in /feed.xml stands for the others: its og:image must be served, and when it
+# is the post's card (#161), as a PNG. A post with an `image:` of its own names that instead.
+class TestCheckDeployCards < Minitest::Test
+  include CheckDeployFixtures
+
+  def with_own_image(image = "#{SITE}/images/mine.jpg")
+    healthy_pages.except("/posts/hello.png").merge("/posts/hello" => [200, post_page("/posts/hello", image:)])
+  end
+
+  def test_accepts_a_post_with_its_own_image
+    assert_empty problems(with_own_image.merge("/images/mine.jpg" => [200, "jpeg"]))
+  end
+
+  def test_reports_a_missing_own_image
+    assert_equal ["/images/mine.jpg: status 404, expected 200"], problems(with_own_image)
+  end
+
+  def test_leaves_an_image_on_another_site_alone
+    assert_empty problems(with_own_image("https://images.example.test/mine.jpg"))
+  end
+
+  def test_reports_a_post_without_og_image
+    pages = healthy_pages.merge("/posts/hello" => [200, "<html><head></head><body>post</body></html>"])
+
+    assert_equal ["/posts/hello: no og:image"], problems(pages)
+  end
+
+  def test_reports_a_missing_card
+    assert_equal ["/posts/hello.png: status 404, expected 200"], problems(healthy_pages.except("/posts/hello.png"))
+  end
+
+  def test_reports_a_card_that_is_not_a_png
+    pages = healthy_pages.merge("/posts/hello.png" => [200, "<html>home</html>"])
+
+    assert_equal ["/posts/hello.png: not a PNG image"], problems(pages)
   end
 end
