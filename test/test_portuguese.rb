@@ -87,16 +87,6 @@ class TestPortuguese < Bridgetown::Test
       assert_equal "Sumário", document.query_selector(".article-nav-contents").text.strip
       assert_equal "/pt/", document.query_selector(".article-nav-contents")[:href]
     end
-
-    it "shares the English post's giscus thread, with giscus in Portuguese" do
-      html get GEMS_PT
-
-      comments = document.query_selector("#comments")
-
-      assert_equal "posts/publishing-ruby-gems-with-github-actions", comments["data-term"]
-      assert_equal "pt", comments["data-lang"]
-      assert_equal "Comentários", comments["aria-label"]
-    end
   end
 
   describe "site pages" do

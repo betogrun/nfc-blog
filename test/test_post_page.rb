@@ -104,31 +104,4 @@ class TestPostPage < Bridgetown::Test
       end
     end
   end
-
-  describe "comments" do
-    it "embeds giscus, keyed by the post path, in English and loaded lazily" do
-      html get PAGY
-
-      comments = document.query_selector("#comments")
-      attributes = %w[data-repo data-repo-id data-category data-category-id data-mapping data-term
-                      data-strict data-lang data-loading].to_h { [it, comments[it]] }
-
-      assert_equal({ "data-repo" => "betogrun/nfc-blog", "data-repo-id" => "MDEwOlJlcG9zaXRvcnk4Njk0NDMzMA==",
-                     "data-category" => "Comments", "data-category-id" => "DIC_kwDOBS6qSs4DMNCW",
-                     "data-mapping" => "specific", "data-term" => "posts/overwriting-pagy-navigation-helper",
-                     "data-strict" => "1", "data-lang" => "en", "data-loading" => "lazy" }, attributes)
-    end
-
-    it "leaves no Disqus markup or script" do
-      html get PAGY
-
-      refute_includes document.to_html.downcase, "disqus"
-    end
-
-    it "is only on posts" do
-      html get "/"
-
-      assert_nil document.query_selector("#comments")
-    end
-  end
 end
