@@ -166,9 +166,10 @@
     }
 
     // An outside link writes out where it goes: "text (https://…)". Links whose text
-    // already is the URL, the "Sources" lists under an h6, don't repeat it; links to
-    // this page (#…) and to the blog's own paths don't start with http.
-    a[href^="http"]:not(h6 + ul a)::after {
+    // already is the URL don't repeat it: `Autolinks` (plugins/autolinks.rb) marks them
+    // with .autolink (#163). Links to this page (#…) and to the blog's own paths don't
+    // start with http.
+    a[href^="http"]:not(.autolink)::after {
       content: " (" attr(href) ")";
       font-family: $mono-font-family;
       font-size: .78em;

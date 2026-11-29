@@ -2,6 +2,7 @@
 layout: post
 title: "Creating a Github repository from CLI"
 description: "How to initialize a github repo using the Github API"
+updated: 2017-06-03
 tags: [git, github]
 ---
 

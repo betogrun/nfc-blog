@@ -35,12 +35,22 @@ https://blog.albertorocha.me.
   reading output such as `<file>` or `->` as a prompt, and the class stays `language-console`.
   Images:
   `![alt](/images/<folder>/<file>.png){: .zooming}` with the file in `src/images/`; a new
-  post's images go in `src/images/<slug>/`.
+  post's images go in `src/images/<slug>/`. `{: .zooming}` makes the image open larger in a
+  dialog on click (#164); the alt text names it there.
   Links opening a new tab: `[text](url){:target="_blank"}`.
 - Every tag in a post's `tags:` needs an entry in `src/_data/tags.yml` (slug →
   display name); a test fails otherwise. Each tag gets a `/tag/<slug>/` page and a line in
   the topic index. The interface calls tags "Topics" ("Assuntos"); URLs keep `tag`.
 - Drafts: `published: false` in front matter; preview with `bin/bt start -U`.
+- A post with three or more sections gets a table of contents; `toc: false` in its front
+  matter turns it off (#167), e.g. for a short essay. A translation sets the key on its own.
+- Updated date (#162): add `updated: YYYY-MM-DD` to a post's front matter when its content
+  really changes (a correction, a rewritten section, new information), not for typo fixes or
+  formatting. A translation has its own `updated`. The post page shows it after the date
+  ("updated" / "atualizado em"), but lists don't. It becomes the post's `article:modified_time`,
+  its feed entry's `<updated>` and its sitemap `<lastmod>`, through `PostUpdated`
+  (`plugins/post_updated.rb`), which hands it to the plugins as `last_modified_at`. Only a date
+  later than the post's counts. A test fails if `updated` is not a date or comes before the post date.
 - Editor setup (#115): the author writes in LazyVim with the `lang.markdown` extra (config in
   their dotfiles). Two files at the repo root serve it: `.img-clip.lua` makes img-clip.nvim
   (`<leader>ip`) save a pasted image in `src/images/<slug>/` and insert its Markdown, and
@@ -131,10 +141,15 @@ Work is issue-driven, and Ruby code is written test-first.
 - Every h2–h4 in a post links to itself through a `#` that `HeadingAnchors`
   (`plugins/heading_anchors.rb`) appends in the post layout, using Kramdown's ids. Don't change
   how ids are generated: shared links point at them.
+- On paper (`frontend/styles/_print.scss`, #147) an outside link prints its URL after its text.
+  A link whose text already is its URL (an autolink, `<https://…>`) gets the `autolink` class
+  from `Autolinks` (`plugins/autolinks.rb`, #163) in the post layout and prints it once.
 - A post with three or more sections gets a table of contents (#152) between its header and
   its body: `TableOfContents` (`plugins/table_of_contents.rb`) reads the h2–h4 of the rendered
   body, taking the highest level present as the top one and nesting the level below, and
-  `ArticleToc` renders them under "On this page". No JavaScript; hidden on paper.
+  `ArticleToc` renders them under "On this page". No JavaScript; hidden on paper. A post with
+  `toc: false` gets none (#167): `ArticleToc` reads the key from the page it renders on, and the
+  heading anchors stay.
 - `@include theme(light|dark) { ... }` (in `_mixins.scss`) scopes styles to a theme:
   an explicit `data-theme` on `<html>` wins, otherwise the OS preference applies.
 - Code blocks in posts get a copy button from `frontend/javascript/copy_code.js` (#143), with
@@ -142,6 +157,12 @@ Work is issue-driven, and Ruby code is written test-first.
   copies is decided in `code_text.js`, a pure module tested with `npm test` (`node --test`). `console` blocks copy only the
   commands after a `$` or `%` prompt; Rouge also marks some output as a prompt (`.gp`).
   `bash`, `shell`, `sh` and `zsh` blocks lose a leading `$ ` on each line and keep every line.
+- Images marked `{: .zooming}` (#164): `zoom.js` wraps each in a `.zoom-open` button (named
+  from `data-zoom*` attributes on `.article-content`) and opens it in a modal `<dialog>` at the
+  largest size that fits the window, up to twice its own (`zoom_size.js`, tested with `npm test`).
+  Esc or a click anywhere in the dialog closes it, and focus returns to the image. The arrow keys
+  and `/` do nothing while it is open; under reduced motion it doesn't fade; on paper the plain
+  image prints. Styles in `modules/_zoom.scss`. The `zooming` library is gone.
 - Keyboard (#154): a "skip to content" link, the first focusable element on every page, jumps to
   `<main id="content">`. `keyboard.js` handles the keys: `←`/`→` follow the page's older/newer
   link (`.article-nav-*` on posts, `.article-pagination-*` on lists), and `/` opens search

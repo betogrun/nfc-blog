@@ -14,11 +14,12 @@ layout: default
     <% end %>
   </header>
 
-  <% body = HeadingAnchors.add(OpeningPhrase.wrap(yield), label: t("post.section_link")) %>
+  <% body = HeadingAnchors.add(OpeningPhrase.wrap(Autolinks.mark(yield)), label: t("post.section_link")) %>
   <%= render ArticleToc.new(entries: TableOfContents.entries(body)) %>
 
   <div class="article-content" data-copy="<%= t("code.copy") %>"
-    data-copy-copied="<%= t("code.copied") %>" data-copy-failed="<%= t("code.copy_failed") %>">
+    data-copy-copied="<%= t("code.copied") %>" data-copy-failed="<%= t("code.copy_failed") %>"
+    data-zoom="<%= t("zoom.open") %>" data-zoom-close="<%= t("zoom.close") %>">
     <%= body.html_safe %>
   </div>
 
