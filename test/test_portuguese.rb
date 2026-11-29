@@ -87,14 +87,6 @@ class TestPortuguese < Bridgetown::Test
       assert_equal "Sumário", document.query_selector(".article-nav-contents").text.strip
       assert_equal "/pt/", document.query_selector(".article-nav-contents")[:href]
     end
-
-    it "has its own comment thread, with Disqus in Portuguese" do
-      html get GEMS_PT
-
-      thread = document.query_selector("#disqus_thread")
-
-      assert_equal [GEMS_PT, "pt_BR"], [thread["data-disqus-identifier"], thread["data-disqus-language"]]
-    end
   end
 
   describe "site pages" do

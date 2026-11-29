@@ -34,7 +34,7 @@ default theme ignored its config, a dead Google Analytics UA was embedded, and t
 | Runtime | **Ruby 4.0 + Node 26 LTS** in `mise.toml` | |
 | Checks | `bin/ci`: RuboCop, production build, html-proofer link check, Minitest | Same script locally and on GitHub Actions. |
 | Hosting | **Cloudflare Workers static assets** | Built on GitHub Actions after `bin/ci`, deployed with the `cf` CLI; preview per PR. |
-| Analytics / comments / share | Decide after parity | Disqus and the Twitter share link kept for now. |
+| Analytics / comments / share | Decide after parity | Disqus and the Twitter share link kept for now; later giscus replaced Disqus (#169) and a share button the Twitter link (#145). |
 
 ## Outcomes
 

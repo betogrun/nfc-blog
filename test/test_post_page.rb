@@ -122,16 +122,4 @@ class TestPostPage < Bridgetown::Test
       end
     end
   end
-
-  describe "comments" do
-    it "keys the Disqus thread by the post path and canonical URL" do
-      html get PAGY
-
-      thread = document.query_selector("#disqus_thread")
-
-      assert_equal "notesfromacoder", thread["data-disqus-shortname"]
-      assert_equal PAGY, thread["data-disqus-identifier"]
-      assert_equal "https://blog.albertorocha.me#{PAGY}", thread["data-disqus-url"]
-    end
-  end
 end
