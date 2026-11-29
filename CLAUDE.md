@@ -162,11 +162,20 @@ Work is issue-driven, and Ruby code is written test-first.
   visit; the first is the main subtitle and the site `description`. Keep the count a die
   size (4, 6, 8, 10, 12 or 20) and each tagline within the length `test/test_taglines.rb`
   allows. The Portuguese ones sit under `pt:` in the same file, one per English tagline.
-  The Disqus shortname stays `notesfromacoder`, the old name.
 - The share button after "filed under" (#145) opens the system share sheet on phones (Web Share
   API and a coarse pointer); elsewhere it shows and hides the `ShareLinks` row under it (copy
   link, LinkedIn, Bluesky, X, Hacker News, Reddit, email), built in Ruby from the post's title
   and URL. Plain links only: no third-party scripts or tracking parameters.
+- Comments (#169) are giscus, in GitHub Discussions on this repository (category "Comments",
+  Announcement type). giscus is the only third-party script on the site, and it loads only on
+  posts: `Comments` (`src/_components/comments.rb`) renders `#comments` after the nav with
+  giscus's `data-*` attributes, from `giscus:` in `site_metadata.yml` (the ids come from
+  `gh api graphql`), and `giscus.js` adds giscus's script when the box nears the viewport.
+  A post and its translation share one discussion: `specific` mapping, strict, with the term
+  `posts/<slug>` (the English path); don't change the term, or threads are orphaned.
+  `data-lang` comes from `comments.lang` in the locales. giscus uses its built-in `light` and
+  `dark` themes, picked as the page's (`giscus_config.js`, tested with `npm test`), and a
+  theme change reaches it through `setConfig`. Hidden on paper.
 - Search (#159) is client-side, with Pagefind (an npm dev dependency, pinned): `bin/bt deploy`
   builds the site, then runs Pagefind over `output/` (settings in `pagefind.yml`), which writes
   the index and its script to `output/pagefind/`. The dev server builds no index: run
@@ -175,7 +184,7 @@ Work is issue-driven, and Ruby code is written test-first.
   - What is indexed: posts only, through `data-pagefind-body` on the post layout's `<article>`
     (title, description, text). Inside it, `data-pagefind-ignore` leaves out the meta line,
     the table of contents, the heading `#` anchors, "filed under" with the share button and the
-    share row; the nav, Disqus and the rest of the page sit outside it. Each post also carries
+    share row; the nav, the comments and the rest of the page sit outside it. Each post also carries
     its date as meta (ISO) and filters: `tag` and `listed` (the languages whose lists show it,
     `Locales.listed_in`, one empty element per language because Pagefind takes one filter
     value per attribute).
