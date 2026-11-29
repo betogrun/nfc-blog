@@ -4,7 +4,7 @@ import Zooming from "zooming"
 import { setupThemeToggle } from "./theme"
 import { setupShareButtons } from "./share"
 import { setupCopyButtons } from "./copy_code"
-import { setupDisqus } from "./disqus"
+import { setupComments } from "./giscus"
 import { setupLanguageChoice } from "./language"
 import { setupKeyboard } from "./keyboard"
 import { setupSearch } from "./search"
@@ -12,7 +12,7 @@ import { setupSearch } from "./search"
 setupThemeToggle()
 setupShareButtons()
 setupCopyButtons()
-setupDisqus()
+setupComments()
 setupLanguageChoice()
 setupKeyboard()
 setupSearch()
