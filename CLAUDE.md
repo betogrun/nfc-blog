@@ -208,8 +208,9 @@ Work is issue-driven, and Ruby code is written test-first.
   A post and its translation share one discussion: `specific` mapping, strict, with the term
   `posts/<slug>` (the English path); don't change the term, or threads are orphaned.
   `data-lang` comes from `comments.lang` in the locales. giscus uses its built-in `light` and
-  `dark` themes, picked as the page's (`giscus_config.js`, tested with `npm test`), and a
-  theme change reaches it through `setConfig`. Hidden on paper.
+  `dark` themes, picked as the page's (`giscus_config.js`), and a theme change reaches it
+  through `setConfig`. `npm test` covers both and when giscus loads, with stand-ins for the
+  page. Hidden on paper.
 - Search (#159) is client-side, with Pagefind (an npm dev dependency, pinned): `bin/bt deploy`
   builds the site, then runs Pagefind over `output/` (settings in `pagefind.yml`), which writes
   the index and its script to `output/pagefind/`. The dev server builds no index: run
