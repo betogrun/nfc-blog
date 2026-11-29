@@ -205,16 +205,31 @@ class TestCheckDeploy < Minitest::Test
   end
 end
 
-# The newest post in /feed.xml stands for the others: its card (#161) must be named in its
-# <head> and served as a PNG.
+# The newest post in /feed.xml stands for the others: its og:image must be served, and when it
+# is the post's card (#161), as a PNG. A post with an `image:` of its own names that instead.
 class TestCheckDeployCards < Minitest::Test
   include CheckDeployFixtures
 
-  def test_reports_a_post_without_its_card_in_its_head
-    pages = healthy_pages.merge("/posts/hello" => [200, post_page("/posts/hello", image: "#{SITE}/images/site.jpg")])
+  def with_own_image(image = "#{SITE}/images/mine.jpg")
+    healthy_pages.except("/posts/hello.png").merge("/posts/hello" => [200, post_page("/posts/hello", image:)])
+  end
 
-    assert_equal ["/posts/hello: og:image is #{SITE}/images/site.jpg, expected its card /posts/hello.png"],
-                 problems(pages)
+  def test_accepts_a_post_with_its_own_image
+    assert_empty problems(with_own_image.merge("/images/mine.jpg" => [200, "jpeg"]))
+  end
+
+  def test_reports_a_missing_own_image
+    assert_equal ["/images/mine.jpg: status 404, expected 200"], problems(with_own_image)
+  end
+
+  def test_leaves_an_image_on_another_site_alone
+    assert_empty problems(with_own_image("https://images.example.test/mine.jpg"))
+  end
+
+  def test_reports_a_post_without_og_image
+    pages = healthy_pages.merge("/posts/hello" => [200, "<html><head></head><body>post</body></html>"])
+
+    assert_equal ["/posts/hello: no og:image"], problems(pages)
   end
 
   def test_reports_a_missing_card

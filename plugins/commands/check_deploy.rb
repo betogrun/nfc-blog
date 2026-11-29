@@ -5,8 +5,8 @@ require_relative "site_url"
 # `bin/bt check_deploy URL` checks a deployed copy of the site (a Cloudflare preview or
 # production): every legacy URL, sitemap URL (translations included), feed link and the search
 # (its pages and Pagefind's script) answers 200 without redirecting, unknown paths get their
-# language's 404 page with status 404, no page was rewritten by Cloudflare, and the newest post
-# names its Open Graph card (#161), which is served as a PNG.
+# language's 404 page with status 404, no page was rewritten by Cloudflare, and the newest post's
+# Open Graph image is served: its card (#161) as a PNG, or the image its front matter names.
 # Registered with the CLI in config/custom_commands.rb.
 module Commands
   class CheckDeploy < Bridgetown::Command
@@ -66,19 +66,21 @@ module Commands
       responses.flat_map { page_problems(*it) } + card + missing_page_problems(host)
     end
 
-    # The newest post must name its own card as og:image, and the card must be a PNG. A missing
-    # card is reported with the other paths, by its status.
+    # The newest post's og:image must be served (its status is reported with the other paths),
+    # and when it is the post's card (#161), as a PNG. A post with an `image:` of its own names
+    # that image instead; one on another site is left alone.
     def self.card_problems(responses, site_url)
       origin = site_url.chomp("/")
       post = newest_post(responses, origin)
       return [] unless post
 
       image = og_image(responses[post])
-      if image != "#{origin}#{post}.png"
-        return ["#{post}: og:image is #{image || "missing"}, expected its card #{post}.png"]
-      end
+      return ["#{post}: no og:image"] unless image
+      return [] unless image.start_with?("#{origin}/")
 
-      png_problems("#{post}.png", responses["#{post}.png"])
+      path = image.delete_prefix(origin)
+      response = responses[path] # requested now, so its status is checked with the other paths
+      path == "#{post}.png" ? png_problems(path, response) : []
     end
 
     # The newest post in /feed.xml, when its page answers.
