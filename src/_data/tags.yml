@@ -1,8 +1,12 @@
 # Display names for post tags (slug => name), formerly the _my_tags collection.
+ai:
+  name: AI
 asdf:
   name: ASDF
 automation:
   name: Automation
+bridgetown:
+  name: Bridgetown
 daisyui:
   name: Daisy UI
 design:

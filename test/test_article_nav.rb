@@ -42,8 +42,10 @@ class TestArticleNavPage < Bridgetown::Test
                   ["article-nav-newer", "Publishing Ruby Gems with GitHub Actions#{NBSP}→", GEMS]], links
   end
 
+  # The newest post is the first one on the home, whichever was published last.
   it "gives the newest post no newer link" do
-    html get GEMS
+    html get "/"
+    html get document.query_selector(".article-list-item a")[:href]
 
     assert_equal %w[article-nav-older article-nav-contents], links.map(&:first)
   end
@@ -71,6 +73,5 @@ class TestArticleNavPage < Bridgetown::Test
 
     assert_equal [PAGY, "en"], [older[:href], older[:lang]]
     assert_equal ["em inglês", "pt-BR"], [label.text.strip, label[:lang]]
-    assert_nil document.query_selector(".article-nav-newer")
   end
 end

@@ -74,4 +74,5 @@ pt:
     back_html: Vamos voltar pra <a href="%{home}">página inicial</a>!
   # Tag names that differ from src/_data/tags.yml.
   tag_names:
+    ai: IA
     automation: Automação
