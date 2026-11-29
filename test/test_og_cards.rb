@@ -47,6 +47,18 @@ class TestOgCards < Minitest::Test
     changed.each { refute_equal digest, renderer.digest(it), it.inspect }
   end
 
+  # The builder makes a renderer for every build, so the dev server sees an edited renderer or font.
+  def test_reads_the_renderer_again_for_each_build
+    Dir.mktmpdir do |dir|
+      source = File.join(dir, "card.js")
+      File.write(source, "one")
+      before = OgCards::Renderer.new(dir, site: "R", host: "h", sources: [source]).digest(card)
+      File.write(source, "two")
+
+      refute_equal before, OgCards::Renderer.new(dir, site: "R", host: "h", sources: [source]).digest(card)
+    end
+  end
+
   def test_changes_the_digest_with_the_site_name
     refute_equal renderer.digest(card), renderer(site: "Another blog").digest(card)
   end

@@ -35,16 +35,18 @@ module OgCards
 
   # Draws the cards into a cache, one directory per card named after a digest of what it
   # shows, so a card is drawn again only when its text or the renderer changes. Directories
-  # no card uses any more are removed.
+  # no card uses any more are removed. The builder makes one per build, which reads the
+  # renderer's files once, so the dev server picks up an edited renderer or font.
   class Renderer
-    def initialize(cache, site:, host:)
+    def initialize(cache, site:, host:, sources: SOURCES)
       @cache = cache
       @site = site
       @host = host
+      @sources = sources
     end
 
     def digest(card)
-      Digest::SHA256.hexdigest(JSON.generate([self.class.sources_digest, @site, @host, card.to_h]))[0, 16]
+      Digest::SHA256.hexdigest(JSON.generate([sources_digest, @site, @host, card.to_h]))[0, 16]
     end
 
     # The cache directory of each card, which holds the PNG at its URL's path.
@@ -56,11 +58,11 @@ module OgCards
       bases
     end
 
-    def self.sources_digest
-      @sources_digest ||= Digest::SHA256.hexdigest(SOURCES.map { Digest::SHA256.file(it).hexdigest }.join)
-    end
-
     private
+
+    def sources_digest
+      @sources_digest ||= Digest::SHA256.hexdigest(@sources.map { Digest::SHA256.file(it).hexdigest }.join)
+    end
 
     def file(base, card) = File.join(base, card.url)
 
