@@ -4,9 +4,14 @@ author: Alberto Rocha
 # The main subtitle: search results and share cards use it, and it is the first tagline.
 description: An adventure log on software, craft and AI.
 email: hello@alberto.dev
-# The old name stays as the Disqus shortname: readers never see it, and changing it means
-# migrating the threads.
-disqus: notesfromacoder
+# Comments (#169): giscus, in GitHub Discussions on this repository, in the "Comments"
+# category (Announcement type, so only giscus and the maintainers start discussions). The
+# ids come from `gh api graphql` (repository id and discussionCategories).
+giscus:
+  repo: betogrun/nfc-blog
+  repo_id: MDEwOlJlcG9zaXRvcnk4Njk0NDMzMA==
+  category: Comments
+  category_id: DIC_kwDOBS6qSs4DMNCW
 # The subtitle under the masthead. The page carries the first one; a script rolls one per
 # visit. Keep the count a die size (4, 6, 8, 10, 12 or 20); test/test_taglines.rb checks it.
 taglines:

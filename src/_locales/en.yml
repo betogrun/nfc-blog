@@ -61,6 +61,10 @@ en:
     # When the index can't be loaded (the dev server builds none).
     unavailable: Search isn't available right now.
     no_js_html: Search needs JavaScript. You can still browse the <a href="%{topics}">topics</a>.
+  # The comments under a post (#169): the box's accessible name, and giscus's language code.
+  comments:
+    label: Comments
+    lang: en
   pagination:
     label: Pagination
     older: Older posts

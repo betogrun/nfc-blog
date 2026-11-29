@@ -1,0 +1,5 @@
+<section id="comments" class="article-comments" aria-label="<%= t("comments.label") %>"
+  <% attributes.each do |name, value| %> <%= name %>="<%= value %>"<% end %>>
+  <div class="giscus"></div>
+  <noscript><%= t("post.enable_javascript") %></noscript>
+</section>

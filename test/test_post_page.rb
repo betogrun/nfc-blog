@@ -106,14 +106,29 @@ class TestPostPage < Bridgetown::Test
   end
 
   describe "comments" do
-    it "keys the Disqus thread by the post path and canonical URL" do
+    it "embeds giscus, keyed by the post path, in English and loaded lazily" do
       html get PAGY
 
-      thread = document.query_selector("#disqus_thread")
+      comments = document.query_selector("#comments")
+      attributes = %w[data-repo data-repo-id data-category data-category-id data-mapping data-term
+                      data-strict data-lang data-loading].to_h { [it, comments[it]] }
 
-      assert_equal "notesfromacoder", thread["data-disqus-shortname"]
-      assert_equal PAGY, thread["data-disqus-identifier"]
-      assert_equal "https://blog.albertorocha.me#{PAGY}", thread["data-disqus-url"]
+      assert_equal({ "data-repo" => "betogrun/nfc-blog", "data-repo-id" => "MDEwOlJlcG9zaXRvcnk4Njk0NDMzMA==",
+                     "data-category" => "Comments", "data-category-id" => "DIC_kwDOBS6qSs4DMNCW",
+                     "data-mapping" => "specific", "data-term" => "posts/overwriting-pagy-navigation-helper",
+                     "data-strict" => "1", "data-lang" => "en", "data-loading" => "lazy" }, attributes)
+    end
+
+    it "leaves no Disqus markup or script" do
+      html get PAGY
+
+      refute_includes document.to_html.downcase, "disqus"
+    end
+
+    it "is only on posts" do
+      html get "/"
+
+      assert_nil document.query_selector("#comments")
     end
   end
 end

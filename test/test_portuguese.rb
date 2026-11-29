@@ -88,12 +88,14 @@ class TestPortuguese < Bridgetown::Test
       assert_equal "/pt/", document.query_selector(".article-nav-contents")[:href]
     end
 
-    it "has its own comment thread, with Disqus in Portuguese" do
+    it "shares the English post's giscus thread, with giscus in Portuguese" do
       html get GEMS_PT
 
-      thread = document.query_selector("#disqus_thread")
+      comments = document.query_selector("#comments")
 
-      assert_equal [GEMS_PT, "pt_BR"], [thread["data-disqus-identifier"], thread["data-disqus-language"]]
+      assert_equal "posts/publishing-ruby-gems-with-github-actions", comments["data-term"]
+      assert_equal "pt", comments["data-lang"]
+      assert_equal "Comentários", comments["aria-label"]
     end
   end
 

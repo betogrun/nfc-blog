@@ -38,11 +38,4 @@ layout: default
 
 <%= render ArticleNav.new(post: resource) %>
 
-<% if site.metadata.disqus %>
-  <div id="disqus_thread" class="article-comments"
-    data-disqus-shortname="<%= site.metadata.disqus %>"
-    data-disqus-identifier="<%= resource.relative_url %>"
-    data-disqus-url="<%= absolute_url resource.relative_url %>"
-    data-disqus-language="<%= t("lang").tr("-", "_") %>"></div>
-  <noscript><%= t("post.enable_javascript") %></noscript>
-<% end %>
+<%= render Comments.new(post: resource, config: site.metadata.giscus) %>
