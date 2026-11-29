@@ -1,5 +1,7 @@
 require "minitest_helper"
 require_relative "../plugins/table_of_contents"
+# Tests serve the built site and never boot its autoloader, so load the component directly.
+require_relative "../src/_components/article_toc"
 
 # The entries of a long post's table of contents (#152), read from its rendered body.
 class TestTableOfContents < Minitest::Test
@@ -108,5 +110,36 @@ class TestTableOfContentsInPosts < Bridgetown::Test
 
     assert_equal "Nesta página", title
     assert_equal ["#conclusão", "Conclusão"], top_links[-2]
+  end
+end
+
+# A post turns its contents off with `toc: false` in its front matter (#167); the component
+# reads it from the page it renders on.
+class TestArticleToc < Minitest::Test
+  SECTIONS = %w[One Two Three].map { TableOfContents::Entry.new(it.downcase, it, []) }.freeze
+  View = Data.define(:resource, :site)
+  Post = Data.define(:data)
+  Site = Data.define(:config)
+
+  def shown?(entries, front_matter) = ArticleToc.shown?(entries, HashWithDotAccess::Hash.new(front_matter))
+
+  def test_shows_the_contents_of_a_post_with_three_sections_without_the_toc_key_or_with_toc_true
+    assert shown?(SECTIONS, {})
+    assert shown?(SECTIONS, { toc: true })
+  end
+
+  def test_shows_no_contents_on_a_post_with_toc_false_whatever_its_sections
+    refute shown?(SECTIONS, { toc: false })
+  end
+
+  def test_shows_no_contents_on_a_post_with_fewer_than_three_sections
+    refute shown?([], {})
+  end
+
+  def test_renders_nothing_on_a_page_with_toc_false
+    page = Post.new(HashWithDotAccess::Hash.new(toc: false))
+    view = View.new(page, Site.new(HashWithDotAccess::Hash.new))
+
+    assert_empty ArticleToc.new(entries: SECTIONS).render_in(view)
   end
 end

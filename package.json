@@ -21,8 +21,5 @@
     "postcss-preset-env": "^11.6.3",
     "read-cache": "^1.0.0",
     "sass": "^1.93.2"
-  },
-  "dependencies": {
-    "zooming": "^2.1.1"
   }
 }

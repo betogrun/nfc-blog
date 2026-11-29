@@ -3,7 +3,8 @@
 //
 // `event` is the keydown event (or an object with its fields). `focus` describes where focus
 // is: the focused element's `tagName` and `isContentEditable`, and `inScrollableCode`, set when
-// it sits in a code block that scrolls sideways. `links` holds the page's `older` and `newer`
+// it sits in a code block that scrolls sideways, and `inDialog`, set while a modal dialog (an
+// enlarged image, #164) covers the page. `links` holds the page's `older` and `newer`
 // hrefs, null where the page has none. Returns the href to follow, or null.
 
 // ← goes back in time and → forward, matching the arrows printed next to the links.
@@ -16,7 +17,7 @@ export function linkToFollow(event, focus, links) {
   const direction = DIRECTIONS[event.key]
   if (!direction) return null
   if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return null
-  if (event.defaultPrevented || event.isComposing) return null
+  if (event.defaultPrevented || event.isComposing || focus.inDialog) return null
   if (OWN_ARROWS.has(focus.tagName) || focus.isContentEditable || focus.inScrollableCode) return null
 
   return links[direction] || null
