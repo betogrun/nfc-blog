@@ -53,6 +53,9 @@ pt:
     more: mais resultados
     unavailable: A busca não está disponível agora.
     no_js_html: A busca precisa de JavaScript. Você ainda pode navegar pelos <a href="%{topics}">assuntos</a>.
+  comments:
+    label: Comentários
+    lang: pt
   pagination:
     label: Paginação
     older: Posts mais antigos
