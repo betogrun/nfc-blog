@@ -24,6 +24,10 @@ module Commands
       "posts/git-repo-via-cmd.html" => [
         "http://stackoverflow.com/questions/2423777/is-it-possible-to-create-a-remote-repo-on-github-from-the-cli-" \
         "without-opening-br/10325316#10325316 is not an HTTPS link"
+      ],
+      "pt/posts/git-repo-via-cmd.html" => [
+        "http://stackoverflow.com/questions/2423777/is-it-possible-to-create-a-remote-repo-on-github-from-the-cli-" \
+        "without-opening-br/10325316#10325316 is not an HTTPS link"
       ]
     }.freeze
 
