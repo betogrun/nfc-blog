@@ -10,9 +10,10 @@
 @use "../mixins" as *;
 
 $zoom-speed: .18s;
-// The morph's timing and easing, those of the zooming library the blog used before #164.
+// The morph's timing: CSS's `ease`, which gets moving on the first frame and never covers more
+// than a tenth of the way in one (zooming's cubic-bezier(.4, 0, 0, 1) stalled, then leapt).
 $zoom-morph-speed: .4s;
-$zoom-morph-easing: cubic-bezier(.4, 0, 0, 1);
+$zoom-morph-easing: cubic-bezier(.25, .1, .25, 1);
 $zoom-backdrop: color-mix(in srgb, var(--page-background) 96%, transparent);
 
 // The button around the image looks like the image alone.
