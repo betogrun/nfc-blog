@@ -27,7 +27,7 @@ $ git push origin new_feature
 ```
 
 ### Operações no GitHub
-1. Acesse [https://github.com/your_repository/your_project/branches](https://github.com/your_repository/your_project/branches) e clique no botão "New Pull Request".
+1. Acesse `https://github.com/your_repository/your_project/branches` e clique no botão "New Pull Request".
 ![Novo pull request](/images/post_1/branches_new_pr.png){: .zooming}
 
 2. Crie um novo pull request.
