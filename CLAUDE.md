@@ -164,14 +164,18 @@ Work is issue-driven, and Ruby code is written test-first.
   and `/` do nothing while it is open; on paper the plain image prints. Styles in
   `modules/_zoom.scss`. The `zooming` library is gone.
   - Motion (#198): with the View Transitions API, the image grows from its place to the centre and
-    shrinks back on close, in `zooming`'s timing (.4s, `cubic-bezier(.4, 0, 0, 1)`).
-    `zoom_motion.js` (tested with `npm test`) moves the `view-transition-name` `zoom` from the
-    picture on the page to the enlarged one and back, one at a time, sizing the enlarged one
-    (`fit()`) before the new state is captured, and queues a request made while a transition runs.
-    The dialog, marked `.zoom-morph`, paints the paper itself as `zoom-backdrop`, so it fades
-    rather than morphs (a `::backdrop` can't be named); the picture on the page hides while it is
-    open, and the root cross-fade is off. Without `startViewTransition` the dialog fades in as
-    before; under reduced motion it opens and closes at once.
+    shrinks back on close, in .4s with CSS's `ease` (`zooming`'s `cubic-bezier(.4, 0, 0, 1)`
+    stalled, then leapt). `zoom_motion.js` (tested with `npm test`) moves the
+    `view-transition-name` `zoom` from the picture on the page to the enlarged one and back, one at
+    a time, sizing the enlarged one (`fit()`) before the new state is captured, and queues a
+    request made while a transition runs. While it runs, `<html data-zoom-morph="open|close">`
+    lets the styles draw only the sharp enlarged picture, both ways, instead of the default
+    cross-fade with the small one scaled up. The dialog, marked `.zoom-morph`, paints the paper
+    itself as `zoom-backdrop`, so it fades rather than morphs (a `::backdrop` can't be named); the
+    picture on the page hides while it is open; the root doesn't cross-fade and its old snapshot
+    isn't drawn. A page with a scrollbar keeps its gutter while open (`.zoom-scrollbar`), so the
+    post doesn't shift. Without `startViewTransition` the dialog fades in as before; under reduced
+    motion it opens and closes at once.
 - Keyboard (#154): a "skip to content" link, the first focusable element on every page, jumps to
   `<main id="content">`. `keyboard.js` handles the keys: `←`/`→` follow the page's older/newer
   link (`.article-nav-*` on posts, `.article-pagination-*` on lists), and `/` opens search
