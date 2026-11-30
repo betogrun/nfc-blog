@@ -98,4 +98,4 @@ The full code is available [here](https://github.com/betogrun/esaj).
 
 ###### Sources
  - <https://www.rubydoc.info/gems/nokogiri/Nokogiri/HTML4.fragment>
- - <https://relishapp.com/rspec/rspec-core/v/3-8/docs/helper-methods/define-helper-methods-in-a-module>
+ - <https://web.archive.org/web/20190921091359/https://relishapp.com/rspec/rspec-core/v/3-8/docs/helper-methods/define-helper-methods-in-a-module>
