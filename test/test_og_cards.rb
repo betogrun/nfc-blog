@@ -174,13 +174,40 @@ class TestOgCardsPage < Bridgetown::Test
     assert_equal ["Publicando gems Ruby com GitHub Actions"], meta("og:image:alt")
   end
 
-  it "keeps the site image on pages that aren't posts" do
-    %w[/ /pt/ /tags /tag/git/ /about /search].each do |path|
-      html get path
+  # Every page that isn't a post (#181): the home and its pages, Topics, the tag pages, search,
+  # the 404 and About, each in its language.
+  PAGES = %w[/ /posts/page/2/ /tags /tag/git/ /search /404.html /about].freeze
 
-      assert_equal ["#{SITE}/images/og-image-2026.jpg"], meta("og:image"), path
-      assert_equal %w[summary], meta("twitter:card"), path
-      assert_empty meta("og:image:width"), path
+  it "points every page that isn't a post at the site card in its language" do
+    PAGES.flat_map { [it, "/pt#{it}"] }.each do |path|
+      html get path
+      card = path.start_with?("/pt/") ? "#{SITE}/pt/site-card.png" : "#{SITE}/site-card.png"
+
+      assert_equal [card], meta("og:image"), path
+      assert_equal [card], meta("twitter:image"), path
+      assert_equal %w[1200], meta("og:image:width"), path
+      assert_equal %w[630], meta("og:image:height"), path
+      assert_equal %w[summary_large_image], meta("twitter:card"), path
     end
+  end
+
+  it "serves the site cards" do
+    %w[/site-card.png /pt/site-card.png].each do |path|
+      card = get path
+
+      assert_predicate card, :ok?, path
+      assert_equal [1200, 630], png_size(card.body), path
+    end
+  end
+
+  it "describes the site card with the masthead, in the page's language" do
+    html get "/"
+
+    assert_equal ["Reflections & Refactors, by Alberto Rocha. An adventure log on software, craft and AI."],
+                 meta("og:image:alt")
+    html get "/pt/about"
+
+    assert_equal ["Reflections & Refactors, por Alberto Rocha. Um diário de aventuras sobre software, ofício e IA."],
+                 meta("og:image:alt")
   end
 end

@@ -27,10 +27,11 @@ social:
   x: betogrun
   github: betogrun
   linkedin: betogrun
-# Twitter card settings for bridgetown-seo-tag (the card type the Jekyll site used).
+# Twitter card settings for bridgetown-seo-tag. Every page has a 1200×630 card: a post its
+# own (#161), the other pages the site card (#181).
 twitter:
   username: betogrun
-  card: summary
+  card: summary_large_image
 # The Portuguese description and taglines, for the pages under /pt/. Same rules as above.
 pt:
   description: Um diário de aventuras sobre software, ofício e IA.

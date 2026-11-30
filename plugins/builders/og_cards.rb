@@ -1,7 +1,7 @@
 # Gives every post its Open Graph card (#161, see OgCards): draws the missing ones into
 # tmp/og_cards/, adds them to the site as static files and makes each the post's image, which
 # bridgetown-seo-tag turns into og:image and twitter:image. A post with an `image:` in its
-# front matter keeps it; pages that aren't posts keep the site image (src/_defaults.yml).
+# front matter keeps it; pages that aren't posts get the site card (Builders::SiteCards).
 class Builders::OgCards < SiteBuilder
   CACHE = "tmp/og_cards".freeze
 
