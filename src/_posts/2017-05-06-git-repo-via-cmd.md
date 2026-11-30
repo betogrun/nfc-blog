@@ -71,4 +71,4 @@ There are some gems out there that not only make it easy to create repository bu
 
 ###### Sources
  - <https://robinwinslow.uk/2013/06/07/create-github-repositories-from-the-command-line/>
- - <http://stackoverflow.com/questions/2423777/is-it-possible-to-create-a-remote-repo-on-github-from-the-cli-without-opening-br/10325316#10325316>
+ - <https://stackoverflow.com/questions/2423777/is-it-possible-to-create-a-remote-repo-on-github-from-the-cli-without-opening-br/10325316#10325316>
