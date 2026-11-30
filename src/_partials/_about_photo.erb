@@ -1,7 +1,12 @@
 <%# The About photo, in both languages. The dark theme shows the photo with a light T-shirt.
-    The source follows the OS setting, so the browser fetches only that photo; theme.js points
-    it at a saved or toggled choice instead. %>
+    The dark sources follow the OS setting, so the browser fetches only that photo; theme.js
+    points them at a saved or toggled choice instead. AVIF and WebP are twice the display size;
+    the PNGs are the fallback. %>
 <picture>
+  <source srcset="/images/myself-dark-theme.avif" type="image/avif" media="(prefers-color-scheme: dark)" data-theme-source>
+  <source srcset="/images/myself-dark-theme.webp" type="image/webp" media="(prefers-color-scheme: dark)" data-theme-source>
   <source srcset="/images/myself-dark-theme.png" media="(prefers-color-scheme: dark)" data-theme-source>
+  <source srcset="/images/myself.avif" type="image/avif">
+  <source srcset="/images/myself.webp" type="image/webp">
   <img class="about-photo" src="/images/myself.png" alt="Alberto Rocha" width="190" height="286" />
 </picture>
