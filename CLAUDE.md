@@ -195,8 +195,8 @@ Work is issue-driven, and Ruby code is written test-first.
   off. Vim extensions (Vimium and the like) cancel the keys they use in the capture phase, so
   theirs win while they're on; don't detect them.
   - Help (#203): the keys are listed in one place only, a modal `<dialog id="shortcuts">` that `?`
-    opens (`help_key.js`: guarded like `/`, Shift and AltGr allowed), and so does the footer's
-    "Keyboard shortcuts" button, after About. The magnifier's tooltip still names `/`. The list is
+    opens (`help_key.js`: guarded like `/`, Shift and AltGr allowed), and so does the keyboard
+    icon in the header, right after the magnifier. The list is
     `src/_data/shortcuts.json` (each shortcut's `event.key` values, or a `sequence`, and what it
     `does`), rendered on every page by `KeyboardShortcuts` with its words under `shortcuts` in the
     locales; `test/javascript/shortcuts.test.js` checks it against the key modules both ways, so a
@@ -206,16 +206,19 @@ Work is issue-driven, and Ruby code is written test-first.
     scroll (`.shortcuts-scrollbar` keeps its gutter); the list fits the window less 12px and the
     safe areas, scrolls inside with its title and close button held at the top, and fades unless
     motion is reduced. Hidden on paper.
-  - The footer button is a `<button>` the script unhides, and shows only with
-    `(any-pointer: fine)`: a touch-only phone has no use for it, while `?` from a hardware
-    keyboard works anywhere.
+  - The keyboard icon (`.shortcuts-link`, `frontend/icons/keyboard.svg`, an outline drawn with the
+    magnifier's stroke) is an icon-only `<button>` sized and colored like the magnifier, named and
+    titled "Keyboard shortcuts (?)" / "Atalhos de teclado (?)" (`shortcuts.open`), as the magnifier
+    names `/`. The script unhides it, and it shows only with `(any-pointer: fine)`: a touch-only
+    phone has no use for it, while `?` from a hardware keyboard works anywhere. The footer has no
+    link to the list.
   - Single-key switch (WCAG 2.1.4): the list's first control, a `<button aria-pressed>`, turns
     the character-key shortcuts (`h`/`l`, `j`/`k`, `gg`/`G`, `/`, `?`) off; `←`/`→` and Esc keep
     working. On by default, saved in `localStorage` (`single-key-shortcuts`: `on`/`off`, read and
     written in `single_keys.js`). `keyboard.js` passes it as `singleKeysOff`, and
     `handledElsewhere` in `key_guards.js` leaves every key that types a character alone while it's
     set, so a new character-key shortcut respects it for free. While off, `<html
-    data-single-keys="off">` shows the footer button on any device: it's the way back to the
+    data-single-keys="off">` shows the header's icon on any device: it's the way back to the
     switch.
 - Icons: `render Icon.new("name")` inlines `frontend/icons/name.svg`.
 - `<head>` metadata (Open Graph, Twitter card, canonical) comes from bridgetown-seo-tag
@@ -245,7 +248,7 @@ Work is issue-driven, and Ruby code is written test-first.
     on what a card shows and on the renderer's files, fonts and `package-lock.json`, so a card is
     drawn again only when one of them changes; the build adds them as static files.
 - The header has no site links (#141): its top line holds the search magnifier (#159), the
-  language selector and the theme toggle, and the masthead signs every page "by Alberto Rocha", linking to About; the footer
+  keyboard shortcuts' icon (#203), the language selector and the theme toggle, and the masthead signs every page "by Alberto Rocha", linking to About; the footer
   links to About too. `TopicIndex` (every tag, alphabetical, with its post count) closes every
   home page and makes up the Topics page at `/tags`.
 - The home's subtitle, in the masthead under the name and the byline, rolls one of `taglines` (in `site_metadata.yml`) per
