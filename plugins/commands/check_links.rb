@@ -13,27 +13,10 @@ module Commands
       def to_s = "#{[path, line].compact.join(":")}: #{description}#{" (status #{status})" if status}"
     end
 
-    # Problems in post content, left as they are on the live site because posts aren't
-    # edited without the author's approval. Remove an entry once its post is fixed (the
+    # Problems in post content that stay until the author approves a change to the post, as
+    # { "posts/slug.html" => [description] }. Remove an entry once its post is fixed (the
     # check fails while a listed problem is gone).
-    KNOWN_FAILURES = {
-      "posts/docker-rails-vue.html" => ["http://localhost:5000 is not an HTTPS link"],
-      "pt/posts/docker-rails-vue.html" => ["http://localhost:5000 is not an HTTPS link"],
-      "posts/git-pre-push-hook.html" => [
-        "http://gmodarelli.com/2015/01/code_reviews_rubocop_pre_commit/ is not an HTTPS link"
-      ],
-      "pt/posts/git-pre-push-hook.html" => [
-        "http://gmodarelli.com/2015/01/code_reviews_rubocop_pre_commit/ is not an HTTPS link"
-      ],
-      "posts/git-repo-via-cmd.html" => [
-        "http://stackoverflow.com/questions/2423777/is-it-possible-to-create-a-remote-repo-on-github-from-the-cli-" \
-        "without-opening-br/10325316#10325316 is not an HTTPS link"
-      ],
-      "pt/posts/git-repo-via-cmd.html" => [
-        "http://stackoverflow.com/questions/2423777/is-it-possible-to-create-a-remote-repo-on-github-from-the-cli-" \
-        "without-opening-br/10325316#10325316 is not an HTTPS link"
-      ]
-    }.freeze
+    KNOWN_FAILURES = {}.freeze
 
     CHECKS = %w[Links Images Scripts Favicon OpenGraph].freeze
 

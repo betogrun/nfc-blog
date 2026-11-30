@@ -64,4 +64,4 @@ To git@github.com:hacker-sessions/remember-the-bills.git
 ###### Fontes
  - <https://git-scm.com/book/uz/v2/Customizing-Git-Git-Hooks>
  - <https://youtu.be/BZbW8FAvf00?t=23m34s>
- - <http://gmodarelli.com/2015/01/code_reviews_rubocop_pre_commit/>
+ - <https://web.archive.org/web/20180514190539/https://gmodarelli.com/2015/01/code_reviews_rubocop_pre_commit/>

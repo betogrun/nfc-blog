@@ -5,7 +5,7 @@ description: "Como resolver o erro 'No version set for command bundle' do asdf"
 tags: [ruby, rails, asdf]
 ---
 
-O [asdf](https://github.com/asdf-vm/asdf) é um gerenciador de versões muito interessante, com suporte a várias linguagens de programação por meio de [plugins](https://asdf-vm.com/#/plugins-all).
+O [asdf](https://github.com/asdf-vm/asdf) é um gerenciador de versões muito interessante, com suporte a várias linguagens de programação por meio de [plugins](https://github.com/asdf-vm/asdf-plugins).
 
 Este post mostra um comportamento estranho que encontrei ao tentar usar uma versão antiga do Ruby numa aplicação Ruby on Rails.
 

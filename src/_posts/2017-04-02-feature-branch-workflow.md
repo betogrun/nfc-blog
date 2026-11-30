@@ -27,7 +27,7 @@ $ git push origin new_feature
 ```
 
 ### Operations on Github
-1. Go to [https://github.com/your_repository/your_project/branches](https://github.com/your_repository/your_project/branches) and click in "New Pull Request button".
+1. Go to `https://github.com/your_repository/your_project/branches` and click in "New Pull Request button".
 ![New PR](/images/post_1/branches_new_pr.png){: .zooming}
 
 2. Create a new Pull Request.
