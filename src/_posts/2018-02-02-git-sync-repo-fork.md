@@ -3,6 +3,7 @@ layout: post
 title: "Syncing a fork"
 description: "Updating a local repository with upstream changes"
 tags: [git, github]
+toc: false
 ---
 
 Atention: Make sure you have a configured remote pointing to the remote upstream.

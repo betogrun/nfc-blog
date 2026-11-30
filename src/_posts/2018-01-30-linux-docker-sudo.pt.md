@@ -3,6 +3,7 @@ layout: post
 title: "Rodando comandos do docker sem sudo"
 description: "Passos pra rodar comandos do docker sem sudo no Linux"
 tags: [docker, linux]
+toc: false
 ---
 
 #### 1. Crie um grupo docker, se ele ainda não existir

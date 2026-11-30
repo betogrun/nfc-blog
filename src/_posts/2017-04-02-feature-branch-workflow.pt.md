@@ -4,6 +4,7 @@ title: "Trabalhando com o feature branch workflow"
 description: "Como usar o feature branch workflow com um exemplo simples"
 updated: 2017-04-04
 tags: [git]
+toc: false
 ---
 
 Vamos considerar que o projeto já foi inicializado e está integrado a um repositório remoto. Os comandos a seguir mostram os passos necessários pra usar o feature branch workflow.

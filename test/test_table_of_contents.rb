@@ -58,8 +58,9 @@ end
 
 # The contents on post pages, between the header and the body.
 class TestTableOfContentsInPosts < Bridgetown::Test
-  LONG_POSTS = %w[feature-branch-workflow linux-docker-sudo git-sync-repo-fork rename-git-master-to-main
-                  overwriting-pagy-navigation-helper publishing-ruby-gems-with-github-actions].freeze
+  LONG_POSTS = %w[rename-git-master-to-main overwriting-pagy-navigation-helper
+                  publishing-ruby-gems-with-github-actions].freeze
+  STEP_BY_STEP_POSTS = %w[feature-branch-workflow linux-docker-sudo git-sync-repo-fork].freeze
 
   def toc = document.query_selector(".article-header + nav.article-toc")
 
@@ -93,9 +94,9 @@ class TestTableOfContentsInPosts < Bridgetown::Test
   end
 
   it "leaves the anchor's # out of the entries" do
-    html get "/posts/git-sync-repo-fork"
+    html get "/posts/overwriting-pagy-navigation-helper"
 
-    assert_equal "3. Merge changes from upstream/master to local master", top_links.last.last
+    assert_equal "Conclusion", top_links.last.last
     refute_includes toc.text, "#"
   end
 
@@ -103,6 +104,17 @@ class TestTableOfContentsInPosts < Bridgetown::Test
     html get "/posts/git-pre-push-hook"
 
     assert_empty document.query_selector_all(".article-toc")
+  end
+
+  STEP_BY_STEP_POSTS.each do |slug|
+    it "shows no contents on #{slug}, in either language, and keeps its heading anchors" do
+      ["/posts/#{slug}", "/pt/posts/#{slug}"].each do |path|
+        html get path
+
+        assert_empty document.query_selector_all(".article-toc"), path
+        refute_empty document.query_selector_all(".article-content .heading-anchor"), path
+      end
+    end
   end
 
   it "lists a translation's own headings, titled in Portuguese" do
