@@ -2,17 +2,17 @@
 // by the KeyboardShortcuts component from src/_data/shortcuts.json. ? opens it (keyboard.js, as
 // help_key.js decides), and so does the keyboard icon in the header, which this script shows:
 // without JavaScript there are no shortcuts to list. Esc, the close button or a click outside the
-// list closes it, and focus goes back to what had it, the icon or a link in the page.
+// list closes it, and focus goes back to what had it, the icon or a link in the page (modal.js).
 //
 // Its first control switches the single-key shortcuts (h, l, j, k, gg, G, / and ?) off and on
 // (WCAG 2.1.4); keyboard.js asks singleKeysOff() on each press, and key_guards.js leaves those
 // keys alone while they are off. While they are, <html data-single-keys="off"> keeps the header's
 // icon in view on any device, since ? no longer opens the list to turn them back on.
+import { setupModal, showModal } from "./modal"
 import { saveSingleKeys, singleKeysOn } from "./single_keys"
 
 const DIALOG = "dialog#shortcuts"
 
-let opener = null
 let singleKeys = singleKeysOn(storage())
 
 export const singleKeysOff = () => !singleKeys
@@ -42,19 +42,7 @@ export function setupShortcuts() {
   })
   show()
 
-  // A click lands on the dialog itself only outside the list, on its backdrop. A press that
-  // starts inside, selecting text, and lets go outside isn't one.
-  let pressedOutside = false
-  dialog.addEventListener("pointerdown", (event) => { pressedOutside = event.target === dialog })
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog && pressedOutside) dialog.close()
-  })
-
-  dialog.addEventListener("close", () => {
-    document.documentElement.classList.remove("shortcuts-scrollbar")
-    if (opener?.isConnected) opener.focus({ preventScroll: true })
-    opener = null
-  })
+  setupModal(dialog)
 }
 
 // Opens the list, unless it is already open or the page has none; returns whether it opened.
@@ -62,12 +50,7 @@ export function openShortcuts() {
   const dialog = document.querySelector(DIALOG)
   if (!dialog || dialog.open) return false
 
-  const root = document.documentElement
-  const focused = document.activeElement
-  opener = focused && focused !== document.body ? focused : null
-  // A page with a scrollbar keeps its room while it can't scroll, so it doesn't shift.
-  root.classList.toggle("shortcuts-scrollbar", window.innerWidth > root.clientWidth)
-  dialog.showModal()
+  showModal(dialog)
   dialog.scrollTop = 0
   dialog.focus({ preventScroll: true })
   return true

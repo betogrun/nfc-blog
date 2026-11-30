@@ -81,9 +81,9 @@ en:
       help: Show these shortcuts
   search:
     title: Search
-    # The magnifier in the header: its name, and the tooltip naming its / shortcut.
+    # The magnifier in the header: its name, and the tooltip naming its shortcuts, / and Ctrl+K (#208).
     open: Search
-    shortcut: Search (/)
+    shortcut: Search (/ or Ctrl+K)
     label: Search the blog
     placeholder: Search the blog
     # The line above the results; the page's script fills in %{count} and %{query}.
@@ -95,6 +95,12 @@ en:
     # When the index can't be loaded (the dev server builds none).
     unavailable: Search isn't available right now.
     no_js_html: Search needs JavaScript. You can still browse the <a href="%{topics}">topics</a>.
+    # The search dialog (#208): its close button, and the keys it lists at its foot.
+    close: Close search
+    hints:
+      move: choose
+      open: open
+      close: close
   # The comments under a post (#169): the box's accessible name, and giscus's language code.
   comments:
     label: Comments

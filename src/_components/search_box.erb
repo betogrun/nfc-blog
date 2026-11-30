@@ -1,0 +1,22 @@
+<div class="search-box" data-search="<%= kind %>"
+  data-search-date-format="<%= t("date_format") %>"
+  data-search-other-language="<%= t("post.other_language") %>"
+  data-search-count-zero="<%= t("search.count.zero") %>"
+  data-search-count-one="<%= t("search.count.one") %>"
+  data-search-count-other="<%= t("search.count.other") %>"
+  data-search-more="<%= t("search.more") %>"
+  data-search-unavailable="<%= t("search.unavailable") %>"<% if merge_language %>
+  data-search-merge-language="<%= merge_language %>"<% end %>>
+  <form class="search-form" role="search" action="<%= action %>">
+    <label class="visually-hidden" for="<%= field_id %>"><%= t("search.label") %></label>
+    <%= render Icon.new("search") %>
+    <input id="<%= field_id %>" type="search" name="q" placeholder="<%= t("search.placeholder") %>"
+      autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <% if dialog? %>
+      <button type="button" class="search-close" aria-label="<%= t("search.close") %>"><kbd>Esc</kbd></button>
+    <% end %>
+  </form>
+  <p class="search-status" role="status"></p>
+  <ol class="search-results"></ol>
+  <button type="button" class="search-more" hidden><%= t("search.more") %></button>
+</div>

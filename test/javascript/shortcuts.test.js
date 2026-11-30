@@ -16,9 +16,15 @@ const SHORTCUTS = GROUPS.flatMap((group) => group.shortcuts)
 const BODY = { tagName: "BODY", isContentEditable: false, inScrollableCode: false, inDialog: false, singleKeysOff: false }
 const LINKS = { older: "/older", newer: "/newer" }
 
-// A key as a keyboard types it: Shift for a capital and for the symbols above the digits.
-const press = (key, timeStamp = 1000) => ({ key, ctrlKey: false, altKey: false, metaKey: false,
-  shiftKey: /^[A-Z?!@#$%^&*()_+{}|:"<>~]$/.test(key), defaultPrevented: false, isComposing: false, timeStamp })
+// A key as a keyboard types it: Shift for a capital and for the symbols above the digits. A key
+// held with Ctrl or Cmd is written as the list writes it, "Control+k" or "Meta+k" (#208).
+const MODIFIERS = ["Control", "Meta"]
+
+function press(written, timeStamp = 1000) {
+  const [, modifier, key] = written.match(/^(?:(Control|Meta)\+)?(.+)$/)
+  return { key, ctrlKey: modifier === "Control", altKey: false, metaKey: modifier === "Meta",
+    shiftKey: /^[A-Z?!@#$%^&*()_+{}|:"<>~]$/.test(key), defaultPrevented: false, isComposing: false, timeStamp }
+}
 
 // What a key does on its own, in the words of the list, or null.
 function action(key, focus = BODY) {
@@ -69,7 +75,9 @@ test("no key does anything the list leaves out", () => {
   const named = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Enter", "Escape", "Tab", "Backspace",
     "Home", "End", "PageUp", "PageDown", "F1"]
 
-  const acting = [...printable, ...named].filter((key) => action(key) !== null)
+  const held = MODIFIERS.flatMap((modifier) => printable.map((key) => `${modifier}+${key}`))
+
+  const acting = [...printable, ...named, ...held].filter((key) => action(key) !== null)
 
   assert.deepEqual(new Set(acting), new Set([...listed].filter((key) => !BROWSER.has(key))))
 })
@@ -88,5 +96,5 @@ test("with the single-key shortcuts off, only the listed keys that aren't charac
   const keys = SHORTCUTS.flatMap((shortcut) => shortcut.keys || []).filter((key) => !BROWSER.has(key))
   const acting = keys.filter((key) => action(key, off) !== null)
 
-  assert.deepEqual(acting, ["ArrowLeft", "ArrowRight"])
+  assert.deepEqual(acting, ["ArrowLeft", "ArrowRight", "Control+k", "Meta+k"])
 })

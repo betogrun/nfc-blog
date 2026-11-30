@@ -25,18 +25,18 @@ class TestSearchLink < Bridgetown::Test
     assert_equal "language-nav", search_link.next_element.next_element[:class]
   end
 
-  # Hovering the magnifier names its shortcut, as the keyboard icon names ?.
-  it "is named for screen readers and shows its / shortcut on hover" do
+  # Hovering the magnifier names its shortcuts, / and Ctrl+K (#208), as the keyboard icon names ?.
+  it "is named for screen readers and shows its shortcuts on hover" do
     html get "/"
 
     assert_equal "Search", search_link["aria-label"]
-    assert_equal "Search (/)", search_link[:title]
-    assert_equal "/", search_link["aria-keyshortcuts"]
+    assert_equal "Search (/ or Ctrl+K)", search_link[:title]
+    assert_equal "/ Control+K Meta+K", search_link["aria-keyshortcuts"]
 
     html get "/pt/"
 
     assert_equal "Buscar", search_link["aria-label"]
-    assert_equal "Buscar (/)", search_link[:title]
+    assert_equal "Buscar (/ ou Ctrl+K)", search_link[:title]
   end
 
   it "is marked as the current page on the search page" do

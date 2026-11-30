@@ -37,7 +37,7 @@ class TestKeyboardShortcuts < Bridgetown::Test
     assert_equal [["← or h", "Older post or page"], ["→ or l", "Newer post or page"],
                   ["j", "Next post in a list"], ["k", "Previous post in a list"],
                   ["g g", "Top of the page"], ["G", "End of the page"],
-                  ["/", "Search the blog"], ["Esc", "Close an enlarged image"],
+                  ["/ or Ctrl+K or Cmd+K", "Search the blog"], ["Esc", "Close an enlarged image"],
                   ["?", "Show these shortcuts"]], rows
   end
 
@@ -57,6 +57,15 @@ class TestKeyboardShortcuts < Bridgetown::Test
 
     assert_equal ["←", "h"], first.query_selector_all("kbd").map(&:text)
     assert_equal "or", first.query_selector(".shortcuts-or").text
+  end
+
+  # A key held with Ctrl or Cmd (#208) is written as the list writes it, Control+k or Meta+k.
+  it "prints a key held with Ctrl or Cmd as the keycaps read, in one kbd" do
+    html get "/"
+
+    search = dialog.query_selector_all("dl > div dt")[6]
+
+    assert_equal ["/", "Ctrl+K", "Cmd+K"], search.query_selector_all("kbd").map(&:text)
   end
 
   it "has a close button named in the page's language" do
