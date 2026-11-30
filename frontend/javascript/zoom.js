@@ -22,6 +22,7 @@ export function setupZoom() {
   const { zoom: openLabel, zoomClose: closeLabel } = content.dataset
   const dialog = buildDialog(closeLabel)
   const enlarged = dialog.querySelector("img")
+  const root = document.documentElement
   const motion = createZoomMotion({ document, matchMedia: (query) => window.matchMedia(query) })
   let opener = null
 
@@ -54,6 +55,8 @@ export function setupZoom() {
         enlarged.src = image.currentSrc || image.src
         enlarged.alt = image.alt
         dialog.setAttribute("aria-label", image.alt || openLabel)
+        // A page with a scrollbar keeps its room while it can't scroll, so the post doesn't shift.
+        root.classList.toggle("zoom-scrollbar", window.innerWidth > root.clientWidth)
         dialog.showModal()
         dialog.focus()
         fit() // after showModal, once the dialog has its size, and before the browser paints

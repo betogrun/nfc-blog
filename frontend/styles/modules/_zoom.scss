@@ -172,9 +172,14 @@ $zoom-backdrop: color-mix(in srgb, var(--page-background) 96%, transparent);
   animation: none;
 }
 
-// The page behind doesn't scroll while an image is open.
+// The page behind doesn't scroll while an image is open. If it had a scrollbar (zoom.js marks it),
+// its room stays, so the post doesn't shift sideways as the image opens and closes.
 :root:has(.zoom[open]) {
   overflow: hidden;
+
+  &.zoom-scrollbar {
+    scrollbar-gutter: stable;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
