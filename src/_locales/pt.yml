@@ -42,7 +42,7 @@ pt:
     close: Fechar
   shortcuts:
     title: Atalhos de teclado
-    open: Atalhos de teclado
+    open: Atalhos de teclado (?)
     close: Fechar
     or: ou
     single_keys: Atalhos de uma tecla

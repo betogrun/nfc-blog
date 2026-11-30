@@ -1,15 +1,11 @@
 <% navigation = Navigation.new(metadata:, page:) %>
 <footer class="site-footer">
   <div class="site-dinkus" aria-hidden="true">· · ·</div>
-  <div class="site-footer-links">
-    <% if navigation.about_page? %>
-      <span class="site-footer-about" aria-current="page"><%= t("nav.about") %></span>
-    <% else %>
-      <a class="site-footer-about" href="<%= navigation.about_path %>"><%= t("nav.about") %></a>
-    <% end %>
-    <%# Shown by frontend/javascript/shortcuts.js, and only where a keyboard is likely (#203). %>
-    <button type="button" class="site-footer-keys" aria-haspopup="dialog" aria-controls="<%= KeyboardShortcuts.id %>" aria-keyshortcuts="?" hidden><%= t("shortcuts.open") %></button>
-  </div>
+  <% if navigation.about_page? %>
+    <span class="site-footer-about" aria-current="page"><%= t("nav.about") %></span>
+  <% else %>
+    <a class="site-footer-about" href="<%= navigation.about_path %>"><%= t("nav.about") %></a>
+  <% end %>
   <nav aria-label="<%= t("footer.elsewhere") %>">
     <% navigation.links.each do |link| %>
       <a href="<%= link.href %>" aria-label="<%= link.title %>"<% if link.external %> rel="noreferrer noopener" target="_blank"<% end %>>

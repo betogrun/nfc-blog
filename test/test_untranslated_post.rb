@@ -58,7 +58,7 @@ class TestUntranslatedPost < Minitest::Test
     document = page(POST)
 
     assert_nil document.at_css(".site-bar .language-nav")
-    assert_equal "theme-toggle", document.at_css(".site-bar .search-link").next_element[:class]
+    assert_equal "theme-toggle", document.at_css(".site-bar .shortcuts-link").next_element[:class]
     assert_empty document.css("link[rel='alternate'][hreflang]")
     assert_nil document.at_css("head script[data-language-redirect]")
   end

@@ -1,7 +1,8 @@
-# The header: a line with the magnifier leading to search (#159) and the reader's
-# preferences (language and theme), then the centered masthead (the name, the byline
-# linking to About, the rolled tagline on the home, a row of dots). Also the outside links
-# the footer shows as icons: `links` is the single source for them.
+# The header: a line with the magnifier leading to search (#159), the keyboard icon opening the
+# list of shortcuts (#203) and the reader's preferences (language and theme), then the centered
+# masthead (the name, the byline linking to About, the rolled tagline on the home, a row of
+# dots). Also the outside links the footer shows as icons: `links` is the single source for
+# them.
 class Navigation < Bridgetown::Component
   Link = Data.define(:icon, :title, :href, :external)
 

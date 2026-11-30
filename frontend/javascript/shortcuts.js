@@ -1,13 +1,13 @@
 // The keyboard shortcuts' help (#203): a modal <dialog> listing the keys, rendered on every page
 // by the KeyboardShortcuts component from src/_data/shortcuts.json. ? opens it (keyboard.js, as
-// help_key.js decides), and so does the footer's button, which this script shows: without
-// JavaScript there are no shortcuts to list. Esc, the close button or a click outside the list
-// closes it, and focus goes back to what had it, the footer's button or a link in the page.
+// help_key.js decides), and so does the keyboard icon in the header, which this script shows:
+// without JavaScript there are no shortcuts to list. Esc, the close button or a click outside the
+// list closes it, and focus goes back to what had it, the icon or a link in the page.
 //
 // Its first control switches the single-key shortcuts (h, l, j, k, gg, G, / and ?) off and on
 // (WCAG 2.1.4); keyboard.js asks singleKeysOff() on each press, and key_guards.js leaves those
-// keys alone while they are off. While they are, <html data-single-keys="off"> keeps the footer's
-// button in view on any device, since ? no longer opens the list to turn them back on.
+// keys alone while they are off. While they are, <html data-single-keys="off"> keeps the header's
+// icon in view on any device, since ? no longer opens the list to turn them back on.
 import { saveSingleKeys, singleKeysOn } from "./single_keys"
 
 const DIALOG = "dialog#shortcuts"
@@ -21,7 +21,7 @@ export function setupShortcuts() {
   const dialog = document.querySelector(DIALOG)
   if (!dialog) return
 
-  const button = document.querySelector(".site-footer-keys")
+  const button = document.querySelector(".shortcuts-link")
   if (button) {
     button.hidden = false
     button.addEventListener("click", () => openShortcuts())

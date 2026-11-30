@@ -1,6 +1,6 @@
 require "minitest_helper"
 
-# The keyboard shortcuts' help (#203): ? or the footer's button opens a dialog listing the keys,
+# The keyboard shortcuts' help (#203): ? or the header's keyboard icon opens a dialog listing the keys,
 # rendered on every page from src/_data/shortcuts.json, the list test/javascript/shortcuts.test.js
 # checks against the code that handles them.
 class TestKeyboardShortcuts < Bridgetown::Test
@@ -107,33 +107,6 @@ class TestKeyboardShortcuts < Bridgetown::Test
           refute_nil words["does"][shortcut["does"]], "#{locale} #{shortcut["does"]}"
         end
       end
-    end
-  end
-
-  describe "the footer's button" do
-    def button = document.query_selector(".site-footer button.site-footer-keys")
-
-    it "opens the dialog, and is hidden until the script shows it" do
-      PAGES.each do |path|
-        html get path
-
-        refute_nil button, path
-        assert_equal "", button[:hidden], path
-        assert_equal "button", button[:type], path
-        assert_equal "dialog", button["aria-haspopup"], path
-        assert_equal "shortcuts", button["aria-controls"], path
-        assert_equal "?", button["aria-keyshortcuts"], path
-      end
-    end
-
-    it "reads in the page's language" do
-      html get "/"
-
-      assert_equal "Keyboard shortcuts", button.text.strip
-
-      html get "/pt/"
-
-      assert_equal "Atalhos de teclado", button.text.strip
     end
   end
 end

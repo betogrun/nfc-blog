@@ -56,7 +56,8 @@ en:
   # src/_data/shortcuts.json. `or` stands between two keys that do the same.
   shortcuts:
     title: Keyboard shortcuts
-    open: Keyboard shortcuts
+    # The header's keyboard icon: its name and tooltip, naming its ? shortcut.
+    open: Keyboard shortcuts (?)
     close: Close
     or: or
     # The switch for the keys that type a character (WCAG 2.1.4), and its two states.
