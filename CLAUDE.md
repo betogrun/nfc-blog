@@ -161,8 +161,17 @@ Work is issue-driven, and Ruby code is written test-first.
   from `data-zoom*` attributes on `.article-content`) and opens it in a modal `<dialog>` at the
   largest size that fits the window, up to twice its own (`zoom_size.js`, tested with `npm test`).
   Esc or a click anywhere in the dialog closes it, and focus returns to the image. The arrow keys
-  and `/` do nothing while it is open; under reduced motion it doesn't fade; on paper the plain
-  image prints. Styles in `modules/_zoom.scss`. The `zooming` library is gone.
+  and `/` do nothing while it is open; on paper the plain image prints. Styles in
+  `modules/_zoom.scss`. The `zooming` library is gone.
+  - Motion (#198): with the View Transitions API, the image grows from its place to the centre and
+    shrinks back on close, in `zooming`'s timing (.4s, `cubic-bezier(.4, 0, 0, 1)`).
+    `zoom_motion.js` (tested with `npm test`) moves the `view-transition-name` `zoom` from the
+    picture on the page to the enlarged one and back, one at a time, sizing the enlarged one
+    (`fit()`) before the new state is captured, and queues a request made while a transition runs.
+    The dialog, marked `.zoom-morph`, paints the paper itself as `zoom-backdrop`, so it fades
+    rather than morphs (a `::backdrop` can't be named); the picture on the page hides while it is
+    open, and the root cross-fade is off. Without `startViewTransition` the dialog fades in as
+    before; under reduced motion it opens and closes at once.
 - Keyboard (#154): a "skip to content" link, the first focusable element on every page, jumps to
   `<main id="content">`. `keyboard.js` handles the keys: `←`/`→` follow the page's older/newer
   link (`.article-nav-*` on posts, `.article-pagination-*` on lists), and `/` opens search
