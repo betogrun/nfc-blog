@@ -13,7 +13,7 @@ import { vimMove } from "../../frontend/javascript/vim_keys.js"
 const GROUPS = JSON.parse(readFileSync(new URL("../../src/_data/shortcuts.json", import.meta.url)))
 const SHORTCUTS = GROUPS.flatMap((group) => group.shortcuts)
 
-const BODY = { tagName: "BODY", isContentEditable: false, inScrollableCode: false, inDialog: false }
+const BODY = { tagName: "BODY", isContentEditable: false, inScrollableCode: false, inDialog: false, singleKeysOff: false }
 const LINKS = { older: "/older", newer: "/newer" }
 
 // A key as a keyboard types it: Shift for a capital and for the symbols above the digits.
@@ -21,13 +21,13 @@ const press = (key, timeStamp = 1000) => ({ key, ctrlKey: false, altKey: false, 
   shiftKey: /^[A-Z?!@#$%^&*()_+{}|:"<>~]$/.test(key), defaultPrevented: false, isComposing: false, timeStamp })
 
 // What a key does on its own, in the words of the list, or null.
-function action(key, pending = null) {
-  const event = press(key, pending === null ? 1000 : pending + 100)
-  const link = linkToFollow(event, BODY, LINKS)
+function action(key, focus = BODY) {
+  const event = press(key)
+  const link = linkToFollow(event, focus, LINKS)
   if (link) return link.slice(1)
-  if (opensSearch(event, BODY)) return "search"
-  if (opensHelp(event, BODY)) return "help"
-  return { next: "next", previous: "previous", top: "top", end: "end" }[vimMove(event, BODY, pending).move] || null
+  if (opensSearch(event, focus)) return "search"
+  if (opensHelp(event, focus)) return "help"
+  return vimMove(event, focus, null).move
 }
 
 // The keys a sequence (gg) types, one after the other, the last one's action.
@@ -80,4 +80,13 @@ test("a sequence starts with a key that waits for the next", () => {
     assert.equal(action(first), null, first)
     assert.notEqual(vimMove(press(first), BODY, null).pending, null, first)
   }
+})
+
+// The switch in the list (#203, WCAG 2.1.4) turns off the keys that type a character.
+test("with the single-key shortcuts off, only the listed keys that aren't characters act", () => {
+  const off = { ...BODY, singleKeysOff: true }
+  const keys = SHORTCUTS.flatMap((shortcut) => shortcut.keys || []).filter((key) => !BROWSER.has(key))
+  const acting = keys.filter((key) => action(key, off) !== null)
+
+  assert.deepEqual(acting, ["ArrowLeft", "ArrowRight"])
 })

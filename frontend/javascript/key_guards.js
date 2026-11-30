@@ -4,17 +4,25 @@
 //
 // `event` is the keydown event (or an object with its fields). `focus` describes where focus
 // is: the focused element's `tagName` and `isContentEditable`, `inScrollableCode`, set when it
-// sits in a code block that scrolls sideways, and `inDialog`, set while a modal dialog (an
-// enlarged image, #164, or the keyboard shortcuts, #203) covers the page.
+// sits in a code block that scrolls sideways, `inDialog`, set while a modal dialog (an
+// enlarged image, #164, or the keyboard shortcuts, #203) covers the page, and `singleKeysOff`,
+// set when the reader turned the single-key shortcuts off in that list (#203, single_keys.js).
 
 // Where a key types a character or moves a text cursor or a choice.
 const TYPING = new Set(["INPUT", "TEXTAREA", "SELECT"])
 
 // The key belongs to someone else: it was already handled (a Vim extension such as Vimium
-// cancels the keys it uses), it is part of text an input method is composing, or a dialog
-// covers the page and the page behind it waits.
+// cancels the keys it uses), it is part of text an input method is composing, a dialog covers
+// the page and the page behind it waits, or it is a character key and the reader turned those
+// off (WCAG 2.1.4: speech input and stray presses type them by accident).
 export function handledElsewhere(event, focus) {
-  return event.defaultPrevented || event.isComposing || focus.inDialog
+  return event.defaultPrevented || event.isComposing || focus.inDialog ||
+    Boolean(focus.singleKeysOff && characterKey(event))
+}
+
+// A key that types a character (h, G, /, ?), as against a named key such as ArrowLeft or Escape.
+export function characterKey(event) {
+  return [...event.key].length === 1
 }
 
 export function typing(focus) {
