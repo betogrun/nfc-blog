@@ -97,5 +97,5 @@ end
 O código completo está disponível [aqui](https://github.com/betogrun/esaj).
 
 ###### Fontes
- - <https://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri%2FHTML.fragment>
+ - <https://www.rubydoc.info/gems/nokogiri/Nokogiri/HTML4.fragment>
  - <https://relishapp.com/rspec/rspec-core/v/3-8/docs/helper-methods/define-helper-methods-in-a-module>
