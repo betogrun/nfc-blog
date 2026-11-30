@@ -5,8 +5,9 @@ require "minitest_helper"
 class TestLegacyPagination < Bridgetown::Test
   SITE = "https://blog.albertorocha.me".freeze
   LAST_LEGACY_PAGE = 4
+  # The English pages list the originals only: a translation (`<slug>.pt.md`) is not counted.
   POST_COUNT = Dir[File.expand_path("../src/_posts/*.md", __dir__)].count do |path|
-    !File.read(path).match?(/^published: false$/)
+    !path.match?(/\.[a-z]{2}\.md\z/) && !File.read(path).match?(/^published: false$/)
   end
   LAST_PAGE = (POST_COUNT / 8.0).ceil
   TARGET = LAST_PAGE == 1 ? "/" : "/posts/page/#{LAST_PAGE}/"
