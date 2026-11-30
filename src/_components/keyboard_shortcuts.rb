@@ -6,12 +6,23 @@
 class KeyboardShortcuts < Bridgetown::Component
   ID = "shortcuts".freeze
 
-  # How a key is printed, where its `event.key` isn't what's on the keycap.
+  # How a key is printed, where its `event.key` isn't what's on the keycap. A key held with Ctrl
+  # or Cmd (#208) is written `Control+k` or `Meta+k`, and printed as the keycaps read, `Ctrl+K`.
   LABELS = { "ArrowLeft" => "←", "ArrowRight" => "→", "Escape" => "Esc" }.freeze
+  MODIFIERS = { "Control" => "Ctrl", "Meta" => "Cmd" }.freeze
 
   Group = Data.define(:name, :shortcuts)
   Shortcut = Data.define(:keys, :sequence, :does) do
-    def labels = keys.map { LABELS.fetch(it, it) }
+    def labels = keys.map { label(it) }
+
+    private
+
+    def label(key)
+      modifier, held = key.split("+", 2)
+      return LABELS.fetch(key, key) unless held && MODIFIERS.key?(modifier)
+
+      "#{MODIFIERS[modifier]}+#{held.upcase}"
+    end
   end
 
   def self.id = ID

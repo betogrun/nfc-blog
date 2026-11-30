@@ -66,7 +66,7 @@ pt:
   search:
     title: Busca
     open: Buscar
-    shortcut: Buscar (/)
+    shortcut: Buscar (/ ou Ctrl+K)
     label: Buscar no blog
     placeholder: Buscar no blog
     count:
