@@ -85,7 +85,7 @@ pagy_url_for(pagy, 3) #=> "/items?page=3"
 
 ### Overwriting the Pagy navigation helper
 
-The pagy documentation provides a static [example](https://ddnexus.github.io/pagy/docs/how-to/#using-your-pagination-templates){:target="_blank"} of the pagination component that complies with the [ARIA standard](https://www.w2.org/WAI/standards-guidelines/aria/){:target="_blank"}.
+The pagy documentation provides a static [example](https://ddnexus.github.io/pagy/guides/how-to/#use-your-own-pagination-templates){:target="_blank"} of the pagination component that complies with the [ARIA standard](https://www.w3.org/WAI/standards-guidelines/aria/){:target="_blank"}.
 
 We will use this as a reference to build our custom pagination helper.
 
