@@ -1,4 +1,4 @@
-// Which link ← and → follow (#154). Run with `npm test`.
+// Which link ← and → follow (#154), and h and l with them (#199). Run with `npm test`.
 import { test } from "node:test"
 import assert from "node:assert/strict"
 
@@ -20,8 +20,26 @@ test("a missing link does nothing: the newest post has no newer one, the oldest 
   assert.equal(linkToFollow(press("ArrowLeft"), BODY, { older: null, newer: "/posts/newer-one" }), null)
 })
 
+test("h and l do what ← and → do, as in Vim (#199)", () => {
+  assert.equal(linkToFollow(press("h"), BODY, LINKS), "/posts/older-one")
+  assert.equal(linkToFollow(press("l"), BODY, LINKS), "/posts/newer-one")
+  assert.equal(linkToFollow(press("l"), BODY, { older: "/posts/older-one", newer: null }), null)
+})
+
+test("h and l keep the arrows' guards", () => {
+  for (const modifier of ["ctrlKey", "altKey", "metaKey"]) {
+    assert.equal(linkToFollow(press("h", { [modifier]: true }), BODY, LINKS), null, modifier)
+  }
+  assert.equal(linkToFollow(press("H", { shiftKey: true }), BODY, LINKS), null)
+  assert.equal(linkToFollow(press("L", { shiftKey: true }), BODY, LINKS), null)
+  assert.equal(linkToFollow(press("l", { defaultPrevented: true }), BODY, LINKS), null)
+  assert.equal(linkToFollow(press("l"), { ...BODY, tagName: "INPUT" }, LINKS), null)
+  assert.equal(linkToFollow(press("h"), { ...BODY, inScrollableCode: true }, LINKS), null)
+  assert.equal(linkToFollow(press("h"), { ...BODY, inDialog: true }, LINKS), null)
+})
+
 test("other keys do nothing, and / stays free for search", () => {
-  for (const key of ["ArrowUp", "ArrowDown", "/", "j", "k", "Enter", " "]) {
+  for (const key of ["ArrowUp", "ArrowDown", "/", "j", "k", "g", "G", "Enter", " "]) {
     assert.equal(linkToFollow(press(key), BODY, LINKS), null, key)
   }
 })

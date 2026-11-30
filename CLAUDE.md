@@ -180,10 +180,20 @@ Work is issue-driven, and Ruby code is written test-first.
   `<main id="content">`. `keyboard.js` handles the keys: `←`/`→` follow the page's older/newer
   link (`.article-nav-*` on posts, `.article-pagination-*` on lists), and `/` opens search
   (#159): it focuses the field on the search page and follows the header's magnifier elsewhere.
-  When a key acts is decided in `arrow_link.js` (no modifiers, not in form controls, buttons or
-  a scrolling code block) and `search_key.js` (not while typing in a field; Shift and AltGr
-  allowed, since some layouts need them for `/`), both tested with `npm test`. The interface
-  doesn't list the keys; only the magnifier's tooltip names `/`.
+  Vim keys (#199): `h`/`l` do what `←`/`→` do; in a list of posts (the home and its pages, tag
+  pages, search results) `j`/`k` focus the next/previous post's link (`.article-list-item > a`,
+  `.search-result > a`) with its focus ring, scrolled into view, and Enter opens it (from no post
+  in focus, `j` takes the first; neither wraps); `gg`/`G` go to the top/end of any page, `gg`
+  being two `g` within a second with no key between. Under reduced motion they jump instead of
+  scrolling smoothly. When a key acts is decided in pure modules tested with `npm test`:
+  `arrow_link.js` (arrows, `h`, `l`; no modifiers, not in form controls, buttons or a scrolling
+  code block), `search_key.js` (not while typing in a field; Shift and AltGr allowed, since some
+  layouts need them for `/`) and `vim_keys.js` (no Ctrl, Alt or Meta, Shift only for `G`; not in
+  form controls or a scrolling code block). The guards they share live in `key_guards.js`: none
+  acts on a key already `defaultPrevented`, while an input method composes, or while the zoom
+  dialog is open. Vim extensions (Vimium and the like) cancel the keys they use in the capture
+  phase, so theirs win while they're on; don't detect them. The interface doesn't list the keys;
+  only the magnifier's tooltip names `/`.
 - Icons: `render Icon.new("name")` inlines `frontend/icons/name.svg`.
 - `<head>` metadata (Open Graph, Twitter card, canonical) comes from bridgetown-seo-tag
   via the `seo_metadata` helper (`plugins/builders/seo_metadata.rb`); don't hand-write
