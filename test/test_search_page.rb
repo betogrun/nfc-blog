@@ -63,6 +63,14 @@ class TestSearchPage < Bridgetown::Test
     assert_nil search["data-search-merge-language"]
   end
 
+  # The same SearchBox as the dialog (#208), marked as the page's.
+  it "tells the script it is the search page" do
+    html get "/search"
+
+    assert_equal "page", search["data-search"]
+    assert_nil search.query_selector("button.search-close")
+  end
+
   it "is kept out of the sitemap" do
     get "/sitemap.xml"
 
