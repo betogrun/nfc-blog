@@ -44,6 +44,12 @@ Bridgetown.configure do |_config|
     enabled true
   end
 
+  # Bridgetown turns on Kramdown's mark_highlighting, which reads `::text::` as <mark>text</mark>
+  # and mangles Ruby constant paths in prose (`Nokogiri::HTML::fragment`, #193). Jekyll had it off.
+  kramdown do
+    mark_highlighting false
+  end
+
   # The search index (#159) is written to output/pagefind/ after the build; a rebuild by the dev
   # server keeps it. `bin/bt deploy` starts from a clean output/, so production gets a fresh one.
   keep_files %w[.git .svn _bridgetown pagefind]
