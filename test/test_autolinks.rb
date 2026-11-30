@@ -42,8 +42,9 @@ class TestAutolinksInPosts < Bridgetown::Test
 
       marked = document.query_selector_all(".article-content a.autolink").map { it[:href] }
 
-      assert_equal %w[http://localhost:5000 https://github.com/hacker-sessions/mySelfie
-                      https://tackeyy.com/blog/posts/run-rails-and-vuejs-on-docker-container], marked
+      assert_equal %w[https://github.com/hacker-sessions/mySelfie
+                      https://web.archive.org/web/20190824181257/https://tackeyy.com/blog/posts/run-rails-and-vuejs-on-docker-container],
+                   marked
     end
   end
 end

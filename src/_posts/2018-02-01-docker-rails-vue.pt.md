@@ -84,9 +84,9 @@ $ docker-compose run --rm web bin/setup
 $ docker-compose up
 ```
 
-Acesse: <http://localhost:5000>
+Acesse: `http://localhost:5000`
 
 Aplicação usada neste exemplo: <https://github.com/hacker-sessions/mySelfie>
 
 ###### Fonte
- - <https://tackeyy.com/blog/posts/run-rails-and-vuejs-on-docker-container>
+ - <https://web.archive.org/web/20190824181257/https://tackeyy.com/blog/posts/run-rails-and-vuejs-on-docker-container>
