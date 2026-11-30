@@ -15,14 +15,18 @@ function fakePage({ transitions = true, reducedMotion = false } = {}) {
   const captures = []
   const running = []
 
-  const document = {}
+  const document = { documentElement: { dataset: {} } }
+  const direction = () => document.documentElement.dataset.zoomMorph
   if (transitions) {
     document.startViewTransition = (update) => {
-      const capture = { old: named() }
+      const capture = { old: named(), direction: direction() }
       captures.push(capture)
       let finish
       const finished = new Promise((resolve) => { finish = resolve })
-      const done = Promise.resolve().then(update).then(() => { capture.new = named() })
+      const done = Promise.resolve().then(update).then(() => {
+        capture.new = named()
+        if (direction() !== capture.direction) capture.direction = "changed"
+      })
       running.push(() => done.then(finish))
       return { finished }
     }
@@ -34,6 +38,7 @@ function fakePage({ transitions = true, reducedMotion = false } = {}) {
     picture: elements[0],
     enlarged: elements[1],
     named,
+    direction,
     captures,
     finishAll: async () => { while (running.length) await running.shift()() }
   }
@@ -67,12 +72,12 @@ test("the name moves from the picture to the enlarged image, one element at a ti
   const motion = createZoomMotion(page)
   const calls = []
 
-  const done = motion.run(() => ({ from: page.picture, to: page.enlarged, update: (morphing) => calls.push(morphing) }))
+  const done = motion.run(() => ({ kind: "open", from: page.picture, to: page.enlarged, update: (morphing) => calls.push(morphing) }))
   await page.finishAll()
   await done
 
   assert.deepEqual(calls, [true])
-  assert.deepEqual(page.captures, [{ old: ["picture"], new: ["enlarged"] }])
+  assert.deepEqual(page.captures, [{ old: ["picture"], new: ["enlarged"], direction: "open" }])
   assert.deepEqual(page.named(), [])
 })
 
@@ -80,12 +85,35 @@ test("and back for the close", async () => {
   const page = fakePage()
   const motion = createZoomMotion(page)
 
-  const done = motion.run(() => ({ from: page.enlarged, to: page.picture, update: () => {} }))
+  const done = motion.run(() => ({ kind: "close", from: page.enlarged, to: page.picture, update: () => {} }))
   await page.finishAll()
   await done
 
-  assert.deepEqual(page.captures, [{ old: ["enlarged"], new: ["picture"] }])
+  assert.deepEqual(page.captures, [{ old: ["enlarged"], new: ["picture"], direction: "close" }])
   assert.deepEqual(page.named(), [])
+})
+
+test("the page says which way the image is going only while it morphs", async () => {
+  const page = fakePage()
+  const motion = createZoomMotion(page)
+
+  const done = motion.run(() => ({ kind: "open", from: page.picture, to: page.enlarged, update: () => {} }))
+  assert.equal(page.direction(), "open")
+  await page.finishAll()
+  await done
+
+  assert.equal(page.direction(), undefined)
+})
+
+test("without a transition the page doesn't say which way", () => {
+  const page = fakePage({ reducedMotion: true })
+  const motion = createZoomMotion(page)
+  let seen
+
+  motion.run(() => ({ kind: "open", from: page.picture, to: page.enlarged, update: () => { seen = page.direction() } }))
+
+  assert.equal(seen, undefined)
+  assert.equal(page.direction(), undefined)
 })
 
 test("the new state waits for an update that takes time, like an image decoding", async () => {
@@ -94,6 +122,7 @@ test("the new state waits for an update that takes time, like an image decoding"
   let sized = false
 
   const done = motion.run(() => ({
+    kind: "open",
     from: page.picture,
     to: page.enlarged,
     update: async () => { await new Promise((resolve) => setTimeout(resolve, 5)); sized = true }
@@ -111,10 +140,10 @@ test("a request made while a transition runs waits for it, and is read only then
   const order = []
   let open = false
 
-  const opening = motion.run(() => ({ from: page.picture, to: page.enlarged, update: () => { open = true; order.push("open") } }))
+  const opening = motion.run(() => ({ kind: "open", from: page.picture, to: page.enlarged, update: () => { open = true; order.push("open") } }))
   const closing = motion.run(() => {
     order.push(`close planned, open: ${open}`)
-    return { from: page.enlarged, to: page.picture, update: () => { open = false; order.push("close") } }
+    return { kind: "close", from: page.enlarged, to: page.picture, update: () => { open = false; order.push("close") } }
   })
   const again = motion.run(() => {
     if (!open) order.push("nothing to close")
@@ -130,7 +159,10 @@ test("a request made while a transition runs waits for it, and is read only then
   await again
 
   assert.deepEqual(order, ["open", "close planned, open: true", "close", "nothing to close"])
-  assert.deepEqual(page.captures, [{ old: ["picture"], new: ["enlarged"] }, { old: ["enlarged"], new: ["picture"] }])
+  assert.deepEqual(page.captures, [
+    { old: ["picture"], new: ["enlarged"], direction: "open" },
+    { old: ["enlarged"], new: ["picture"], direction: "close" }
+  ])
   assert.deepEqual(page.named(), [])
 })
 

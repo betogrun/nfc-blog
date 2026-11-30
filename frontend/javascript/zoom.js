@@ -44,6 +44,7 @@ export function setupZoom() {
     if (dialog.open) return null
 
     return {
+      kind: "open",
       from: image,
       to: enlarged,
       update(morphing) {
@@ -66,6 +67,7 @@ export function setupZoom() {
 
     const button = opener
     return {
+      kind: "close",
       from: enlarged,
       to: button.querySelector("img"),
       update(morphing) {
