@@ -178,38 +178,42 @@ Work is issue-driven, and Ruby code is written test-first.
     motion it opens and closes at once.
 - Keyboard (#154, #203): a "skip to content" link, the first focusable element on every page, jumps to
   `<main id="content">`. `keyboard.js` handles the keys: `←`/`→` follow the page's older/newer
-  link (`.article-nav-*` on posts, `.article-pagination-*` on lists), and `/` opens search
-  (#159): it focuses the field on the search page and follows the header's magnifier elsewhere.
+  link (`.article-nav-*` on posts, `.article-pagination-*` on lists), and `/` or Ctrl/Cmd+K open
+  search (#159, #208): they focus the field on the search page, open the search dialog on a larger
+  screen and follow the header's magnifier to the search page elsewhere.
   Vim keys (#199): `h`/`l` do what `←`/`→` do; in a list of posts (the home and its pages, tag
-  pages, search results) `j`/`k` focus the next/previous post's link (`.article-list-item > a`,
-  `.search-result > a`) with its focus ring, scrolled into view, and Enter opens it (from no post
+  pages, the search page's results) `j`/`k` focus the next/previous post's link
+  (`.article-list-item > a`, `.search-result > a`) with its focus ring, scrolled into view, and Enter opens it (from no post
   in focus, `j` takes the first; neither wraps); `gg`/`G` go to the top/end of any page, `gg`
   being two `g` within a second with no key between. Under reduced motion they jump instead of
   scrolling smoothly. When a key acts is decided in pure modules tested with `npm test`:
   `arrow_link.js` (arrows, `h`, `l`; no modifiers, not in form controls, buttons or a scrolling
   code block), `search_key.js` (not while typing in a field; Shift and AltGr allowed, since some
-  layouts need them for `/`) and `vim_keys.js` (no Ctrl, Alt or Meta, Shift only for `G`; not in
+  layouts need them for `/`; Ctrl+K or Cmd+K alone, which types no character and so stays on with
+  the single-key shortcuts off) and `vim_keys.js` (no Ctrl, Alt or Meta, Shift only for `G`; not in
   form controls or a scrolling code block). The guards they share live in `key_guards.js`: none
   acts on a key already `defaultPrevented`, while an input method composes, while a dialog (the
-  zoom or the shortcuts) is open, or, for a character key, while the single-key shortcuts are
-  off. Vim extensions (Vimium and the like) cancel the keys they use in the capture phase, so
+  zoom, the shortcuts or search) is open, or, for a key that types a character, while the
+  single-key shortcuts are off. Vim extensions (Vimium and the like) cancel the keys they use in the capture phase, so
   theirs win while they're on; don't detect them.
   - Help (#203): the keys are listed in one place only, a modal `<dialog id="shortcuts">` that `?`
     opens (`help_key.js`: guarded like `/`, Shift and AltGr allowed), and so does the keyboard
     icon in the header, right after the magnifier. The list is
     `src/_data/shortcuts.json` (each shortcut's `event.key` values, or a `sequence`, and what it
-    `does`), rendered on every page by `KeyboardShortcuts` with its words under `shortcuts` in the
+    `does`; a key held with Ctrl or Cmd is written `Control+k` or `Meta+k` and printed `Ctrl+K`,
+    `Cmd+K`), rendered on every page by `KeyboardShortcuts` with its words under `shortcuts` in the
     locales; `test/javascript/shortcuts.test.js` checks it against the key modules both ways, so a
     key added to the code without the list (or the reverse) fails `npm test`. `shortcuts.js` opens
     and closes it: Esc, the close button or a click or tap outside the list (a press that began
     inside doesn't count) close it, and focus goes back to what had it. The page behind doesn't
-    scroll (`.shortcuts-scrollbar` keeps its gutter); the list fits the window less 12px and the
+    scroll (`.modal-scrollbar` keeps its gutter). That much is `modal.js` and the `modal-fade`
+    mixin, shared with the search dialog; the list fits the window less 12px and the
     safe areas, scrolls inside with its title and close button held at the top, and fades unless
     motion is reduced. Hidden on paper.
   - The keyboard icon (`.shortcuts-link`, `frontend/icons/keyboard.svg`, an outline drawn with the
     magnifier's stroke) is an icon-only `<button>` sized and colored like the magnifier, named and
     titled "Keyboard shortcuts (?)" / "Atalhos de teclado (?)" (`shortcuts.open`), as the magnifier
-    names `/`. The script unhides it, and it shows only with `(any-pointer: fine)`: a touch-only
+    names `/` and Ctrl+K. The script unhides it, and it shows only with `(any-pointer: fine)`: a touch-only
     phone has no use for it, while `?` from a hardware keyboard works anywhere. The footer has no
     link to the list.
   - Single-key switch (WCAG 2.1.4): the list's first control, a `<button aria-pressed>`, turns
@@ -247,7 +251,8 @@ Work is issue-driven, and Ruby code is written test-first.
     site cards in `tmp/site_cards/`, since each cache drops what its own builder doesn't use), keyed
     on what a card shows and on the renderer's files, fonts and `package-lock.json`, so a card is
     drawn again only when one of them changes; the build adds them as static files.
-- The header has no site links (#141): its top line holds the search magnifier (#159), the
+- The header has no site links (#141): its top line holds the search magnifier (#159, a dialog on
+  larger screens since #208), the
   keyboard shortcuts' icon (#203), the language selector and the theme toggle, and the masthead signs every page "by Alberto Rocha", linking to About; the footer
   links to About too. `TopicIndex` (every tag, alphabetical, with its post count) closes every
   home page and makes up the Topics page at `/tags`.
@@ -296,12 +301,28 @@ Work is issue-driven, and Ruby code is written test-first.
     merged in (`mergeIndex`, from a full URL, since Pagefind skips its own bundle's path) and
     the search keeps to `listed: pt`, so the English posts not translated yet show up marked
     "em inglês", as in the lists.
-  - The page: `search.js` loads `/pagefind/pagefind.js` on that page only and renders our own
+  - The box: the field and the results are the `SearchBox` component, on the search page
+    (`data-search="page"`) and in the dialog (`data-search="dialog"`), and the `SearchBox` class in
+    `search.js` runs both (timing tested in `search_page.test.js`). It loads
+    `/pagefind/pagefind.js` on the search page, or when the dialog first opens, and renders our own
     markup (title, excerpt with the matched words in `<mark>` on `--mark`, date in the page's
     format); what a result shows is decided in `search_view.js`, tested with `npm test`. Its
     words come from `data-search-*` attributes (`search:` in the locales). The form works
-    without the script through `?q=`, which the script keeps in the address; without
-    JavaScript the page says that search needs it. `Esc` clears the field.
+    without the script through `?q=`.
+  - The page: the script keeps `?q=` in the address, and `Esc` clears the field; without
+    JavaScript the page says that search needs it. It's where a phone searches, and where a
+    Ctrl/Cmd+click or a middle click on the magnifier goes: the magnifier stays an `<a href>`.
+  - The dialog (#208): with `(any-pointer: fine) and (min-width: 768px)`, the magnifier (a plain
+    click), `/` and Ctrl/Cmd+K open `<dialog id="search">` (`SearchDialog`, on every page but the
+    search page; `search_dialog.js`), and the magnifier gets `aria-haspopup="dialog"`. It sits near
+    the top of the window, the field and its Esc button held at the top and the keys it takes
+    listed at the foot. `↓`/`↑` move focus from the field through the results and back without
+    wrapping, a key that types on a result goes back to the field, Enter opens the focused result
+    or, from the field, the first of the query's results (`search_dialog_keys.js`, tested with
+    `npm test`, which also decides which clicks open it). Esc (not the field's own clearing), the
+    Esc button or a click outside close it and focus goes back (`modal.js`); the query and results
+    stay for the next opening on that page, selected. The page doesn't leave its address, doesn't
+    scroll behind it, and its other keys wait. It fades unless motion is reduced; hidden on paper.
 - Visual checks: headless Chromium screenshots of `bin/bt start`; simulate the dark
   OS setting with `--blink-settings=preferredColorScheme=0`.
 

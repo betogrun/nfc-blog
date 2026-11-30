@@ -31,32 +31,7 @@ $shortcuts-edge: 12px;
   border: 1px solid var(--rule);
   box-shadow: 0 6px 28px var(--shadow);
   outline: none; // it takes the focus itself when it opens, and is plainly the thing in front
-  opacity: 0;
-  transition: opacity $shortcuts-speed ease-out, overlay $shortcuts-speed allow-discrete,
-    display $shortcuts-speed allow-discrete;
-
-  &[open] {
-    opacity: 1;
-
-    @starting-style {
-      opacity: 0;
-    }
-  }
-
-  &::backdrop {
-    background-color: color-mix(in srgb, var(--page-background) 86%, transparent);
-    opacity: 0;
-    transition: opacity $shortcuts-speed ease-out, overlay $shortcuts-speed allow-discrete,
-      display $shortcuts-speed allow-discrete;
-  }
-
-  &[open]::backdrop {
-    opacity: 1;
-
-    @starting-style {
-      opacity: 0;
-    }
-  }
+  @include modal-fade($shortcuts-speed);
 
   h2 {
     margin: 0;
@@ -92,8 +67,9 @@ $shortcuts-edge: 12px;
     }
   }
 
+  // Keys wrap between them, never inside one: / or Ctrl+K or Cmd+K takes two lines.
   dt {
-    white-space: nowrap;
+    line-height: 1.7;
   }
 
   dd {
@@ -105,6 +81,7 @@ $shortcuts-edge: 12px;
   kbd {
     display: inline-block;
     min-width: 1.1em;
+    white-space: nowrap;
     padding: 0 6px;
     font-family: $mono-font-family;
     font-size: 13px;
@@ -237,23 +214,6 @@ $shortcuts-edge: 12px;
     dd {
       font-size: 15px;
     }
-  }
-}
-
-// The page behind doesn't scroll while the list is open. If it had a scrollbar (shortcuts.js
-// marks it), its room stays, so the page doesn't shift sideways as the list opens and closes.
-:root:has(.shortcuts[open]) {
-  overflow: hidden;
-
-  &.shortcuts-scrollbar {
-    scrollbar-gutter: stable;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .shortcuts,
-  .shortcuts::backdrop {
-    transition: none;
   }
 }
 

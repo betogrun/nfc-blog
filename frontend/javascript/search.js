@@ -1,23 +1,30 @@
-// The search page (#159): src/search.erb. Pagefind's script is loaded here, on that page only,
-// and searches the index for the page's <html lang>. Under /pt/ the English index is merged in
-// and the search keeps to the posts the Portuguese lists show (the listed filter): the
-// translations and the English posts not translated yet. The words come from the page's
-// data-search-* attributes; what a result shows is decided in search_view.js.
+// Search (#159, #208), on its page (src/search.erb) and in the dialog that opens over any page on
+// a larger screen (search_dialog.js): both render the SearchBox component and run this class.
+// Pagefind's script is loaded on the search page, or when the dialog first opens, and searches
+// the index for the page's <html lang>. Under /pt/ the English index is merged in and the search
+// keeps to the posts the Portuguese lists show (the listed filter): the translations and the
+// English posts not translated yet. The words come from the box's data-search-* attributes; what
+// a result shows is decided in search_view.js.
 import { countText, resultEntry } from "./search_view.js"
 
 const PAGEFIND = "/pagefind/pagefind.js"
 const PAGE_SIZE = 10
 
 export function setupSearch() {
-  const root = document.querySelector("[data-search]")
-  if (root) new SearchPage(root).start()
+  const root = document.querySelector("[data-search='page']")
+  if (root) new SearchBox(root).start()
 }
 
-// Exported, with the loader as an option, for test/javascript/search_page.test.js.
-export class SearchPage {
-  constructor(root, { load = loadPagefind } = {}) {
+// Exported, with the loader and the navigation as options, for test/javascript/search_page.test.js.
+// On the page the query lives in the address (?q=) and Esc clears it. In the dialog (`dialog`)
+// the address is the page's behind it, Esc closes the dialog with the query kept for the next
+// opening, and Enter opens the first result.
+export class SearchBox {
+  constructor(root, { dialog = false, load = loadPagefind, open = (href) => window.location.assign(href) } = {}) {
     this.root = root
+    this.dialog = dialog
     this.load = load
+    this.open = open
     this.words = root.dataset
     this.form = root.querySelector("form")
     this.input = root.querySelector("input[type='search']")
@@ -26,12 +33,21 @@ export class SearchPage {
     this.more = root.querySelector(".search-more")
     this.results = []
     this.shown = 0
+    this.shownQuery = null
   }
 
-  async start() {
-    const query = new URLSearchParams(window.location.search).get("q") || ""
-    this.input.value = query
-    if (!query) this.input.focus()
+  // Loads the index the first time; later calls wait for that one.
+  start() {
+    this.started ??= this.begin()
+    return this.started
+  }
+
+  async begin() {
+    if (!this.dialog) {
+      const query = new URLSearchParams(window.location.search).get("q") || ""
+      this.input.value = query
+      if (!query) this.input.focus()
+    }
 
     try {
       this.pagefind = await this.load(this.words.searchMergeLanguage)
@@ -42,21 +58,31 @@ export class SearchPage {
 
     this.form.addEventListener("submit", (event) => {
       event.preventDefault()
-      this.search(this.input.value, 0)
+      this.submit()
     })
     this.input.addEventListener("input", () => this.search(this.input.value))
-    this.input.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape" || !this.input.value) return
+    if (!this.dialog) {
+      this.input.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || !this.input.value) return
 
-      event.preventDefault()
-      this.input.value = ""
-      this.search("", 0)
-    })
+        event.preventDefault()
+        this.input.value = ""
+        this.search("", 0)
+      })
+    }
     this.more.addEventListener("click", () => this.showMoreOnce())
 
     // Whatever is in the field once the index has loaded: the ?q= query, or what the reader
     // typed while it loaded.
     if (this.input.value) this.search(this.input.value, 0)
+  }
+
+  // Enter searches at once. In the dialog, once the results shown are the field's, it opens the
+  // first of them.
+  submit() {
+    const first = this.dialog && this.shownQuery === this.input.value && this.list.querySelector("a[href]")
+    if (first) this.open(first.href)
+    else this.search(this.input.value, 0)
   }
 
   // A second click while a page of results loads would add that page twice.
@@ -73,12 +99,13 @@ export class SearchPage {
 
   // Waits for a pause in typing (ms); a search started before it finishes is dropped.
   async search(query, pause = 250) {
-    keepInAddress(query)
+    if (!this.dialog) keepInAddress(query)
 
     const search = query.trim() ? await this.pagefind.debouncedSearch(query, this.filters(), pause) : { results: [] }
     if (search === null || query !== this.input.value) return
 
     this.results = search.results
+    this.shownQuery = query
     this.shown = 0
     this.list.replaceChildren()
     this.status.textContent = query.trim() ? countText(this.counts(), this.results.length, query) : ""

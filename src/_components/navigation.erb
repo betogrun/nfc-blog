@@ -2,7 +2,7 @@
   <div class="site-bar">
     <div class="site-prefs">
       <a class="search-link" href="<%= search_path %>" aria-label="<%= t("search.open") %>"
-        title="<%= t("search.shortcut") %>" aria-keyshortcuts="/"<% if search_page? %> aria-current="page"<% end %>>
+        title="<%= t("search.shortcut") %>" aria-keyshortcuts="/ Control+K Meta+K"<% if search_page? %> aria-current="page"<% end %>>
         <%= render Icon.new("search") %>
       </a>
       <%# The keyboard shortcuts' list (#203): frontend/javascript/shortcuts.js shows it, and only

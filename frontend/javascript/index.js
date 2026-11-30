@@ -7,6 +7,7 @@ import { setupComments } from "./giscus"
 import { setupLanguageChoice } from "./language"
 import { setupKeyboard } from "./keyboard"
 import { setupSearch } from "./search"
+import { setupSearchDialog } from "./search_dialog"
 import { setupShortcuts } from "./shortcuts"
 import { setupZoom } from "./zoom"
 
@@ -17,5 +18,6 @@ setupComments()
 setupLanguageChoice()
 setupKeyboard()
 setupSearch()
+setupSearchDialog()
 setupShortcuts()
 setupZoom()

@@ -1,7 +1,8 @@
-// The keyboard (#154, #159, #199, #203). ← and → (or h and l) move between posts and between list
-// pages, following the page's own "older" and "newer" links; a page without one of them ignores
-// that key. / opens search: it focuses the field on the search page and follows the header's
-// magnifier elsewhere. In a list of posts (the home and its pages, a tag page, the search
+// The keyboard (#154, #159, #199, #203, #208). ← and → (or h and l) move between posts and between
+// list pages, following the page's own "older" and "newer" links; a page without one of them
+// ignores that key. / and Ctrl+K (or Cmd+K) open search: they focus the field on the search page,
+// open the search dialog on a larger screen (search_dialog.js) and follow the header's magnifier
+// to the search page elsewhere. In a list of posts (the home and its pages, a tag page, the search
 // results), j and k focus the next and previous post's link, and Enter opens it; gg and G go to
 // the top and the end of any page. ? opens the list of these keys (shortcuts.js). When a key
 // should be left alone is decided in arrow_link.js, search_key.js, vim_keys.js and help_key.js,
@@ -13,14 +14,15 @@ import { linkToFollow } from "./arrow_link"
 import { opensSearch } from "./search_key"
 import { opensHelp } from "./help_key"
 import { openShortcuts, singleKeysOff } from "./shortcuts"
+import { openSearchDialog } from "./search_dialog"
 import { linkIndex, vimMove } from "./vim_keys"
 
 const OLDER = "a.article-nav-older[href], a.article-pagination-older[href]"
 const NEWER = "a.article-nav-newer[href], a.article-pagination-newer[href]"
-const SEARCH_FIELD = "[data-search] input[type='search']"
+const SEARCH_FIELD = "[data-search='page'] input[type='search']"
 const SEARCH_LINK = "a.search-link[href]"
-// Read on each press: the search results come and go.
-const LIST_LINKS = ".article-list-item > a[href], .search-result > a[href]"
+// Read on each press: the search results come and go. The dialog's have keys of their own.
+const LIST_LINKS = ".article-list-item > a[href], [data-search='page'] .search-result > a[href]"
 
 export function setupKeyboard() {
   const older = document.querySelector(OLDER)
@@ -39,7 +41,7 @@ export function setupKeyboard() {
     }
 
     if (opensSearch(event, focus)) {
-      event.preventDefault() // Firefox's quick find also listens for /
+      event.preventDefault() // Firefox's quick find also listens for /, browsers for Ctrl+K
       openSearch()
       return
     }
@@ -86,7 +88,7 @@ function openSearch() {
   if (field) {
     field.focus()
     field.select()
-  } else {
+  } else if (!openSearchDialog()) {
     const link = document.querySelector(SEARCH_LINK)
     if (link) window.location.assign(link.href)
   }

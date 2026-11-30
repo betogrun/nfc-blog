@@ -13,14 +13,16 @@ const TYPING = new Set(["INPUT", "TEXTAREA", "SELECT"])
 
 // The key belongs to someone else: it was already handled (a Vim extension such as Vimium
 // cancels the keys it uses), it is part of text an input method is composing, a dialog covers
-// the page and the page behind it waits, or it is a character key and the reader turned those
-// off (WCAG 2.1.4: speech input and stray presses type them by accident).
+// the page and the page behind it waits, or it types a character and the reader turned those
+// keys off (WCAG 2.1.4: speech input and stray presses type them by accident). Ctrl+K (#208)
+// types none, so it stays on.
 export function handledElsewhere(event, focus) {
   return event.defaultPrevented || event.isComposing || focus.inDialog ||
-    Boolean(focus.singleKeysOff && characterKey(event))
+    Boolean(focus.singleKeysOff && characterKey(event) && !systemShortcut(event))
 }
 
 // A key that types a character (h, G, /, ?), as against a named key such as ArrowLeft or Escape.
+// With Ctrl, Alt or Cmd alone (systemShortcut) it makes a shortcut instead.
 export function characterKey(event) {
   return [...event.key].length === 1
 }
