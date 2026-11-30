@@ -1,4 +1,5 @@
 require "minitest_helper"
+require_relative "fixture_site"
 require_relative "../plugins/post_updated"
 
 # A post's "updated on" date (#162): the optional `updated: YYYY-MM-DD` in its front matter.
@@ -65,44 +66,17 @@ end
 # field, so a fresh copy of the site gets two in memory, dated just before today so they lead
 # the feeds; nothing is written to disk.
 class TestPostUpdatedRendering < Minitest::Test
-  # Stands in for the builder that Model::Base.build names the posts' origin after.
-  Fixtures = Struct.new(:site)
   PUBLISHED = Date.today - 2
   UPDATED = Date.today - 1
   SITE = "https://blog.albertorocha.me".freeze
 
-  def self.site = @site ||= build_site
+  FixtureSite.add(%i[en pt].to_h do |locale|
+    ["#{PUBLISHED}-updated-fixture#{".pt" unless locale == :en}.md",
+     { title: "Updated fixture", layout: "post", tags: ["ruby"], locale:, updated: UPDATED,
+       date: PUBLISHED.to_time, content: "Some text." }]
+  end)
 
-  def self.build_site
-    previous = Bridgetown::Current.site
-    render_with_fixtures(Bridgetown::Site.new(Bridgetown::Current.preloaded_configuration))
-  ensure
-    Bridgetown::Current.site = previous
-    I18n.locale = Locales::DEFAULT
-  end
-
-  # A build without the write: read, add the posts, generate the pages, render.
-  def self.render_with_fixtures(site)
-    site.reset
-    site.read
-    %i[en pt].each { add_post(site, it) }
-    site.collections.posts.sort_resources!
-    site.generate
-    site.render
-    site
-  end
-
-  def self.add_post(site, locale)
-    name = "#{PUBLISHED}-updated-fixture#{".pt" unless locale == :en}.md"
-    data = { title: "Updated fixture", layout: "post", tags: ["ruby"], locale:, updated: UPDATED,
-             date: PUBLISHED.to_time, content: "Some text." }
-    Bridgetown::Model::Base.build(Fixtures.new(site), :posts, "_posts/#{name}", data).as_resource_in_collection
-  end
-
-  def page(url)
-    resources = self.class.site.collections.values.flat_map(&:resources) + self.class.site.generated_pages
-    Nokolexbor::Document.parse(resources.find { it.relative_url.to_s == url }.output)
-  end
+  def page(url) = FixtureSite.page(url)
 
   def meta_line(url) = page(url).at_css(".article-header .article-meta").text.split.join(" ")
 

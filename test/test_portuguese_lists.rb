@@ -1,12 +1,13 @@
 require "minitest_helper"
 
-# Until every post is translated, the Portuguese lists show every post: the translation
-# where there is one, the English post otherwise, marked as English (#127).
+# The Portuguese lists show every post: the translation where there is one, the English post
+# otherwise, marked as English (#127). Every post has a translation now, so the untranslated
+# case is tested on a fixture post, in test_untranslated_post.rb.
 class TestPortugueseLists < Bridgetown::Test
   GEMS = "/posts/publishing-ruby-gems-with-github-actions".freeze
   GEMS_PT = "/pt#{GEMS}".freeze
-  # The next post, with no translation yet.
-  PAGY = "/posts/overwriting-pagy-navigation-helper".freeze
+  # The next post in the list.
+  PAGY_PT = "/pt/posts/overwriting-pagy-navigation-helper".freeze
 
   def items = document.query_selector_all(".article-list-item")
 
@@ -21,20 +22,7 @@ class TestPortugueseLists < Bridgetown::Test
 
       assert_equal count, items.size
       refute_nil item(GEMS_PT)
-      refute_nil item(PAGY)
       assert_nil item(GEMS)
-    end
-
-    it "marks an untranslated post as English" do
-      html get "/pt/"
-
-      english = item(PAGY)
-      label = english.query_selector(".article-list-language")
-
-      assert_equal "en", english[:lang]
-      assert_equal ["em inglês", "pt-BR"], [label.text.strip, label[:lang]]
-      assert_nil item(GEMS_PT)[:lang]
-      assert_nil item(GEMS_PT).query_selector(".article-list-language")
     end
 
     it "paginates like the English home" do
@@ -48,12 +36,6 @@ class TestPortugueseLists < Bridgetown::Test
   end
 
   describe "tag pages" do
-    it "list untranslated posts too" do
-      html get "/pt/tag/rails/"
-
-      refute_nil item(PAGY)
-    end
-
     it "exist in Portuguese only for tags with posts" do
       assert_predicate get("/tag/design/"), :ok?
       refute_predicate get("/pt/tag/design/"), :ok?
@@ -64,7 +46,7 @@ class TestPortugueseLists < Bridgetown::Test
     it "points the older-post link at the next post in the Portuguese list" do
       html get GEMS_PT
 
-      assert_equal PAGY, document.query_selector(".article-nav-older")[:href]
+      assert_equal PAGY_PT, document.query_selector(".article-nav-older")[:href]
     end
   end
 end
