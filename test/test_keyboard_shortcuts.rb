@@ -96,13 +96,15 @@ class TestKeyboardShortcuts < Bridgetown::Test
     end
   end
 
+  # Read from the locale files, so it doesn't depend on a page having loaded the translations.
   it "has words for every group and every shortcut in both languages" do
-    I18n.available_locales.each do |locale|
+    %w[en pt].each do |locale|
+      words = YAML.load_file(File.expand_path("../src/_locales/#{locale}.yml", __dir__))[locale]["shortcuts"]
+
       SHORTCUTS.each do |group|
-        refute_nil I18n.t("shortcuts.groups.#{group["group"]}", locale:, default: nil), "#{locale} #{group["group"]}"
+        refute_nil words["groups"][group["group"]], "#{locale} #{group["group"]}"
         group["shortcuts"].each do |shortcut|
-          refute_nil I18n.t("shortcuts.does.#{shortcut["does"]}", locale:, default: nil),
-                     "#{locale} #{shortcut["does"]}"
+          refute_nil words["does"][shortcut["does"]], "#{locale} #{shortcut["does"]}"
         end
       end
     end
