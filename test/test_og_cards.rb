@@ -85,6 +85,43 @@ class TestOgCards < Minitest::Test
     end
   end
 
+  TAGLINE = "An adventure log on software, craft and AI.".freeze
+
+  def site_card(tagline = TAGLINE, byline: "by Alberto Rocha", url: "/site-card.png")
+    OgCards::SiteCard.new(name: "Reflections & Refactors", byline:, tagline:, url:)
+  end
+
+  def test_describes_the_site_card_with_the_masthead
+    assert_equal({ "path" => "/site-card.png", "width" => 1200, "height" => 630,
+                   "alt" => "Reflections & Refactors, by Alberto Rocha. An adventure log on software, craft and AI." },
+                 site_card.image)
+  end
+
+  def test_changes_the_site_cards_digest_with_what_it_shows
+    digest = renderer.digest(site_card)
+    changed = [site_card("Another tagline."), site_card(byline: "por Alberto Rocha")]
+
+    changed.each { refute_equal digest, renderer.digest(it), it.inspect }
+  end
+
+  def test_draws_the_site_card
+    Dir.mktmpdir do |cache|
+      pt = site_card("Um diário de aventuras sobre software, ofício e IA.",
+                     byline: "por Alberto Rocha", url: "/pt/site-card.png")
+      bases = renderer(cache).render([site_card, pt])
+
+      assert_equal [1200, 630], png_size(File.binread(File.join(bases[site_card], "site-card.png")))
+      assert_equal [1200, 630], png_size(File.binread(File.join(bases[pt], "pt/site-card.png")))
+    end
+  end
+
+  # Only HTML pages with no image of their own: posts have theirs by then (Builders::OgCards).
+  def test_gives_the_site_card_to_html_pages_without_an_image
+    assert OgCards.site_card?({ "title" => "Topics" }, ".html")
+    refute OgCards.site_card?({ "title" => "Topics", "image" => "/images/mine.png" }, ".html")
+    refute OgCards.site_card?({ "title" => "Feed" }, ".xml")
+  end
+
   def test_removes_the_cards_no_post_uses
     Dir.mktmpdir do |cache|
       old = renderer(cache).render([card("An old title")]).values.first

@@ -9,7 +9,7 @@ class Builders::OgCards < SiteBuilder
     generator do
       cards = posts.to_h { [it, card(it)] }
 
-      renderer.render(cards.values).each { |card, base| add_file(card, base) }
+      renderer.render(cards.values).each { |card, base| site.static_files << OgCards.static_file(site, card, base) }
       cards.each { |post, card| give_image(post, card) }
     end
   end
@@ -17,11 +17,6 @@ class Builders::OgCards < SiteBuilder
   private
 
   def posts = site.collections.posts.resources.select { OgCards.card?(it.model.data_attributes) }
-
-  def add_file(card, base)
-    dir = File.dirname(card.url).delete_prefix("/")
-    site.static_files << Bridgetown::StaticFile.new(site, base, dir, File.basename(card.url))
-  end
 
   def renderer
     OgCards::Renderer.new(File.join(site.root_dir, CACHE), site: site.metadata.title, host: URI(site.config.url).host)
