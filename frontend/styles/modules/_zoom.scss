@@ -140,6 +140,22 @@ $zoom-backdrop: color-mix(in srgb, var(--page-background) 96%, transparent);
   animation-timing-function: $zoom-morph-easing;
 }
 
+// Only the sharp, enlarged picture moves, both ways: it grows out of the picture's box on the way
+// out and shrinks into it on the way back, stretched to the group so it lands exactly on it. The
+// browser's default would cross-fade it with the small picture scaled up, which blurs.
+// zoom_motion.js sets data-zoom-morph on <html> while it runs.
+:root[data-zoom-morph="open"]::view-transition-old(zoom),
+:root[data-zoom-morph="close"]::view-transition-new(zoom) {
+  display: none;
+}
+
+:root[data-zoom-morph="open"]::view-transition-new(zoom),
+:root[data-zoom-morph="close"]::view-transition-old(zoom) {
+  height: 100%;
+  object-fit: fill;
+  animation: none;
+}
+
 // The image above the backdrop, whichever the browser captured first.
 ::view-transition-group(zoom) {
   z-index: 1;
