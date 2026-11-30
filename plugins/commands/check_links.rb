@@ -22,6 +22,9 @@ module Commands
       "posts/git-pre-push-hook.html" => [
         "http://gmodarelli.com/2015/01/code_reviews_rubocop_pre_commit/ is not an HTTPS link"
       ],
+      "pt/posts/git-pre-push-hook.html" => [
+        "http://gmodarelli.com/2015/01/code_reviews_rubocop_pre_commit/ is not an HTTPS link"
+      ],
       "posts/git-repo-via-cmd.html" => [
         "http://stackoverflow.com/questions/2423777/is-it-possible-to-create-a-remote-repo-on-github-from-the-cli-" \
         "without-opening-br/10325316#10325316 is not an HTTPS link"
