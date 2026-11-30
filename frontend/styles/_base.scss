@@ -158,6 +158,17 @@ svg {
   white-space: nowrap;
 }
 
+// The page behind a modal dialog, the keyboard shortcuts (#203) or search (#208), doesn't scroll.
+// If it had a scrollbar (modal.js marks it), its room stays, so the page doesn't shift sideways
+// as the dialog opens and closes.
+:root:has(dialog.shortcuts[open], dialog.search-dialog[open]) {
+  overflow: hidden;
+
+  &.modal-scrollbar {
+    scrollbar-gutter: stable;
+  }
+}
+
 main[tabindex="-1"]:focus {
   outline: none;
 }
