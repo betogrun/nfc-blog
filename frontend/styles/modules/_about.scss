@@ -44,7 +44,14 @@
   margin: 4px 0 12px 28px;
   mask-image: linear-gradient(to bottom, #000 72%, transparent);
   shape-margin: 12px;
+  // The shape comes from the photo's alpha. image-set() picks the format the <picture>
+  // picked, so the browser reuses that file instead of fetching the PNG.
   shape-outside: url("/images/myself.png");
+  shape-outside: image-set(
+    url("/images/myself.avif") type("image/avif"),
+    url("/images/myself.webp") type("image/webp"),
+    url("/images/myself.png") type("image/png")
+  );
 }
 
 // The <picture> only picks the file: the photo floats and centers as if it stood alone.
@@ -57,6 +64,11 @@
   .about-photo {
     filter: drop-shadow(0 0 1px rgb(255 255 255 / 28%));
     shape-outside: url("/images/myself-dark-theme.png");
+    shape-outside: image-set(
+      url("/images/myself-dark-theme.avif") type("image/avif"),
+      url("/images/myself-dark-theme.webp") type("image/webp"),
+      url("/images/myself-dark-theme.png") type("image/png")
+    );
   }
 }
 
