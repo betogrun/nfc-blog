@@ -12,5 +12,6 @@
     <div class="page">
       <%= render "footer", metadata: site.metadata, page: resource %>
     </div>
+    <%= render KeyboardShortcuts.new(shortcuts: site.data.shortcuts) %>
   </body>
 </html>

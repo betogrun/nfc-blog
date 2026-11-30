@@ -5,6 +5,12 @@
         title="<%= t("search.shortcut") %>" aria-keyshortcuts="/"<% if search_page? %> aria-current="page"<% end %>>
         <%= render Icon.new("search") %>
       </a>
+      <%# The keyboard shortcuts' list (#203): frontend/javascript/shortcuts.js shows it, and only
+          where a keyboard is likely, or while the single-key shortcuts are off. %>
+      <button type="button" class="shortcuts-link" aria-label="<%= t("shortcuts.open") %>" title="<%= t("shortcuts.open") %>"
+        aria-haspopup="dialog" aria-controls="<%= KeyboardShortcuts.id %>" aria-keyshortcuts="?" hidden>
+        <%= render Icon.new("keyboard") %>
+      </button>
       <% if @alternates.any? %>
         <nav class="language-nav" aria-label="<%= t("nav.language") %>">
           <% @alternates.each_with_index do |(locale, href), index| %>

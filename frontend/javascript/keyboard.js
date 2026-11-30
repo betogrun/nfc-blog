@@ -1,14 +1,18 @@
-// The keyboard (#154, #159, #199). ← and → (or h and l) move between posts and between list
+// The keyboard (#154, #159, #199, #203). ← and → (or h and l) move between posts and between list
 // pages, following the page's own "older" and "newer" links; a page without one of them ignores
 // that key. / opens search: it focuses the field on the search page and follows the header's
 // magnifier elsewhere. In a list of posts (the home and its pages, a tag page, the search
 // results), j and k focus the next and previous post's link, and Enter opens it; gg and G go to
-// the top and the end of any page. When a key should be left alone is decided in arrow_link.js,
-// search_key.js and vim_keys.js, with the guards they share in key_guards.js; none of them acts
-// while an enlarged image's dialog (#164) is open. A Vim extension (Vimium and the like) cancels
-// the keys it uses before they get here, so its keys win while it is on.
+// the top and the end of any page. ? opens the list of these keys (shortcuts.js). When a key
+// should be left alone is decided in arrow_link.js, search_key.js, vim_keys.js and help_key.js,
+// with the guards they share in key_guards.js; none of them acts while a dialog (an enlarged
+// image, #164, or the list of keys) is open. A Vim extension (Vimium and the like) cancels the
+// keys it uses before they get here, so its keys win while it is on. The list has a switch that
+// turns the keys typing a character off (WCAG 2.1.4); ← → keep working.
 import { linkToFollow } from "./arrow_link"
 import { opensSearch } from "./search_key"
+import { opensHelp } from "./help_key"
+import { openShortcuts, singleKeysOff } from "./shortcuts"
 import { linkIndex, vimMove } from "./vim_keys"
 
 const OLDER = "a.article-nav-older[href], a.article-pagination-older[href]"
@@ -28,6 +32,11 @@ export function setupKeyboard() {
     const focus = focusOf(event.target)
     const vim = vimMove(event, focus, pendingG)
     pendingG = vim.pending
+
+    if (opensHelp(event, focus)) {
+      if (openShortcuts()) event.preventDefault()
+      return
+    }
 
     if (opensSearch(event, focus)) {
       event.preventDefault() // Firefox's quick find also listens for /
@@ -88,7 +97,8 @@ function focusOf(element) {
     tagName: element.tagName,
     isContentEditable: element.isContentEditable,
     inScrollableCode: inScrollableCode(element),
-    inDialog: Boolean(document.querySelector("dialog[open]"))
+    inDialog: Boolean(document.querySelector("dialog[open]")),
+    singleKeysOff: singleKeysOff()
   }
 }
 

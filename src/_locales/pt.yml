@@ -40,6 +40,29 @@ pt:
   zoom:
     open: Ampliar imagem
     close: Fechar
+  shortcuts:
+    title: Atalhos de teclado
+    open: Atalhos de teclado (?)
+    close: Fechar
+    or: ou
+    single_keys: Atalhos de uma tecla
+    single_keys_on: Ligados
+    single_keys_off: Desligados
+    groups:
+      move: Navegação
+      search: Busca
+      images: Imagens
+      help: Ajuda
+    does:
+      older: Post ou página anterior
+      newer: Próximo post ou página
+      next: Próximo post da lista
+      previous: Post anterior da lista
+      top: Topo da página
+      end: Fim da página
+      search: Buscar no blog
+      close_image: Fechar uma imagem ampliada
+      help: Mostrar estes atalhos
   search:
     title: Busca
     open: Buscar

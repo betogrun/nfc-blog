@@ -24,7 +24,8 @@
   color: var(--meta);
 }
 
-// Reader preferences: the language selector, then the theme toggle.
+// The magnifier, the keyboard icon, then the reader's preferences: the language selector and the
+// theme toggle.
 .site-prefs {
   display: flex;
   gap: 10px;
@@ -62,6 +63,34 @@
   svg {
     width: 18px;
     height: 18px;
+  }
+}
+
+// The keyboard icon opening the list of shortcuts (#203), beside the magnifier and drawn like it.
+// The script shows it, and only where a keyboard is likely: a phone or tablet with touch alone
+// has no use for the list. Unless the reader turned the single-key shortcuts off: then ? no
+// longer opens the list, and this is the way back to the switch, on any device.
+.shortcuts-link {
+  @include touch-target;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  &:hover {
+    color: var(--ink-strong);
+  }
+  &[hidden] {
+    display: none;
+  }
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+  @media not (any-pointer: fine) {
+    :root:not([data-single-keys="off"]) & {
+      display: none;
+    }
   }
 }
 

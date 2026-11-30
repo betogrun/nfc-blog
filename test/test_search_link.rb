@@ -16,14 +16,16 @@ class TestSearchLink < Bridgetown::Test
     end
   end
 
-  # Where there is no translation, the theme toggle follows it: test_untranslated_post.rb.
-  it "sits first in the line, before the language selector" do
+  # Where there is no translation, the theme toggle follows the keyboard icon:
+  # test_untranslated_post.rb.
+  it "sits first in the line, then the keyboard shortcuts' icon (#203), then the language selector" do
     html get GEMS
 
-    assert_equal "language-nav", search_link.next_element[:class]
+    assert_equal "shortcuts-link", search_link.next_element[:class]
+    assert_equal "language-nav", search_link.next_element.next_element[:class]
   end
 
-  # The interface doesn't list the keys; hovering the magnifier names its shortcut.
+  # Hovering the magnifier names its shortcut, as the keyboard icon names ?.
   it "is named for screen readers and shows its / shortcut on hover" do
     html get "/"
 

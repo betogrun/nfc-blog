@@ -1,0 +1,264 @@
+// =============================================================================
+// Keyboard shortcuts (#203)
+// =============================================================================
+
+// The list of keys that ? or the footer's button opens (frontend/javascript/shortcuts.js): a
+// page of the book on the paper, over the page dimmed behind it. It fits any window, a phone's
+// included, and scrolls inside when it is taller, with its title and close button held at the
+// top; a tap or click outside it closes it.
+
+@use "../variables" as *;
+@use "../mixins" as *;
+
+$shortcuts-speed: .18s;
+// The room kept between the list and the window's edges, past any notch or rounded corner.
+$shortcuts-edge: 12px;
+
+.shortcuts {
+  box-sizing: border-box;
+  width: min(34rem, 100% - 2 * $shortcuts-edge - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  max-width: none;
+  max-height: calc(100dvh - 2 * $shortcuts-edge - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  padding: 0;
+  // Centred in the window less its edges and safe areas, which may differ top and bottom.
+  inset: calc(#{$shortcuts-edge} + env(safe-area-inset-top, 0px)) calc(#{$shortcuts-edge} + env(safe-area-inset-right, 0px))
+    calc(#{$shortcuts-edge} + env(safe-area-inset-bottom, 0px)) calc(#{$shortcuts-edge} + env(safe-area-inset-left, 0px));
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain; // scrolling past its end doesn't scroll the page
+  color: var(--ink);
+  background: var(--page-background);
+  border: 1px solid var(--rule);
+  box-shadow: 0 6px 28px var(--shadow);
+  outline: none; // it takes the focus itself when it opens, and is plainly the thing in front
+  opacity: 0;
+  transition: opacity $shortcuts-speed ease-out, overlay $shortcuts-speed allow-discrete,
+    display $shortcuts-speed allow-discrete;
+
+  &[open] {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  &::backdrop {
+    background-color: color-mix(in srgb, var(--page-background) 86%, transparent);
+    opacity: 0;
+    transition: opacity $shortcuts-speed ease-out, overlay $shortcuts-speed allow-discrete,
+      display $shortcuts-speed allow-discrete;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  h2 {
+    margin: 0;
+    font-family: $display-font-family;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink-strong);
+  }
+
+  h3 {
+    @include spaced-caps($caps-letter-spacing);
+    margin-top: 20px;
+    margin-bottom: 8px;
+    font-family: $display-font-family;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--meta);
+  }
+
+  // The keys in one column, what they do in the other, lined up across the groups.
+  dl {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 7px 16px;
+    margin: 0;
+
+    > div {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 1 / -1;
+      align-items: baseline;
+    }
+  }
+
+  dt {
+    white-space: nowrap;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  kbd {
+    display: inline-block;
+    min-width: 1.1em;
+    padding: 0 6px;
+    font-family: $mono-font-family;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--ink-strong);
+    text-align: center;
+    background: var(--code-background);
+    border: 1px solid var(--rule);
+    border-bottom-width: 2px;
+    border-radius: 3px;
+  }
+}
+
+.shortcuts-body {
+  padding: 0 32px 28px;
+}
+
+// The title and the close button stay in view while the list scrolls under them.
+.shortcuts-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0 2px;
+  margin-right: -24px; // the close button's padding reaches toward the corner
+  background: var(--page-background);
+}
+
+.shortcuts-close {
+  @include touch-target;
+  flex: none;
+  padding: 0;
+  font-family: $display-font-family;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--ink-strong);
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+// The switch for the single-key shortcuts (WCAG 2.1.4): a row as wide as the list, its name on
+// the left and, on the right, the state in words and a small track whose knob sits left (off) or
+// right (on). aria-pressed carries the state; the words are drawn from data-on and data-off.
+.shortcuts-switch {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: $touch-target;
+  padding: 6px 0;
+  margin-top: 8px;
+  font-family: $body-font-family;
+  font-size: 16px;
+  color: var(--ink-strong);
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.shortcuts-switch-state {
+  display: inline-flex;
+  flex: none;
+  gap: 10px;
+  align-items: center;
+  font-family: $mono-font-family;
+  font-size: 12px;
+  color: var(--meta);
+
+  &::before {
+    content: attr(data-off);
+  }
+
+  // The track and its knob, both drawn in colors that keep 3:1 against the paper.
+  &::after {
+    box-sizing: border-box;
+    width: 38px;
+    height: 22px;
+    content: "";
+    background: radial-gradient(circle at 10px 50%, var(--meta) 6px, transparent 6.5px), var(--code-background);
+    border: 1px solid var(--meta);
+    border-radius: 11px;
+  }
+
+  [aria-pressed="true"] > & {
+    color: var(--ink-strong);
+
+    &::before {
+      content: attr(data-on);
+    }
+
+    &::after {
+      background: radial-gradient(circle at calc(100% - 10px) 50%, var(--page-background) 6px, transparent 6.5px),
+        var(--ink-strong);
+      border-color: var(--ink-strong);
+    }
+  }
+}
+
+.shortcuts-or {
+  margin: 0 2px;
+  font-family: $mono-font-family;
+  font-size: 12px;
+  color: var(--meta);
+}
+
+@include breakpoint(extra-small) {
+  .shortcuts-body {
+    padding: 0 20px 24px;
+  }
+
+  .shortcuts-header {
+    padding-top: 10px;
+    margin-right: -12px;
+  }
+
+  .shortcuts {
+    dl {
+      grid-template-columns: 5.5rem 1fr;
+      gap: 8px 12px;
+    }
+
+    dd {
+      font-size: 15px;
+    }
+  }
+}
+
+// The page behind doesn't scroll while the list is open. If it had a scrollbar (shortcuts.js
+// marks it), its room stays, so the page doesn't shift sideways as the list opens and closes.
+:root:has(.shortcuts[open]) {
+  overflow: hidden;
+
+  &.shortcuts-scrollbar {
+    scrollbar-gutter: stable;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shortcuts,
+  .shortcuts::backdrop {
+    transition: none;
+  }
+}
+
+@media print {
+  .shortcuts {
+    display: none !important;
+  }
+}
