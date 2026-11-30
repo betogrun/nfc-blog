@@ -1,4 +1,4 @@
-// Which link ← or → follows (#154), kept apart from the DOM so
+// Which link ← or → follows (#154), and h or l with them (#199), kept apart from the DOM so
 // test/javascript/arrow_link.test.js can run it under `node --test`.
 //
 // `event` is the keydown event (or an object with its fields). `focus` describes where focus
@@ -9,8 +9,9 @@
 // shares with the other keys are in key_guards.js.
 import { handledElsewhere, typing } from "./key_guards.js"
 
-// ← goes back in time and → forward, matching the arrows printed next to the links.
-const DIRECTIONS = { ArrowLeft: "older", ArrowRight: "newer" }
+// ← goes back in time and → forward, matching the arrows printed next to the links; h and l
+// are Vim's left and right.
+const DIRECTIONS = { ArrowLeft: "older", ArrowRight: "newer", h: "older", l: "newer" }
 
 export function linkToFollow(event, focus, links) {
   const direction = DIRECTIONS[event.key]
