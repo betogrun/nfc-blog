@@ -1,0 +1,31 @@
+[
+  {
+    "group": "move",
+    "shortcuts": [
+      { "keys": ["ArrowLeft", "h"], "does": "older" },
+      { "keys": ["ArrowRight", "l"], "does": "newer" },
+      { "keys": ["j"], "does": "next" },
+      { "keys": ["k"], "does": "previous" },
+      { "sequence": ["g", "g"], "does": "top" },
+      { "keys": ["G"], "does": "end" }
+    ]
+  },
+  {
+    "group": "search",
+    "shortcuts": [
+      { "keys": ["/"], "does": "search" }
+    ]
+  },
+  {
+    "group": "images",
+    "shortcuts": [
+      { "keys": ["Escape"], "does": "close_image" }
+    ]
+  },
+  {
+    "group": "help",
+    "shortcuts": [
+      { "keys": ["?"], "does": "help" }
+    ]
+  }
+]

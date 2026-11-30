@@ -52,6 +52,28 @@ en:
     # and the button that closes the dialog showing it larger.
     open: Enlarge image
     close: Close
+  # The keyboard shortcuts' help (#203), opened with ? or the footer's button; the list itself is
+  # src/_data/shortcuts.json. `or` stands between two keys that do the same.
+  shortcuts:
+    title: Keyboard shortcuts
+    open: Keyboard shortcuts
+    close: Close
+    or: or
+    groups:
+      move: Moving around
+      search: Search
+      images: Images
+      help: Help
+    does:
+      older: Older post or page
+      newer: Newer post or page
+      next: Next post in a list
+      previous: Previous post in a list
+      top: Top of the page
+      end: End of the page
+      search: Search the blog
+      close_image: Close an enlarged image
+      help: Show these shortcuts
   search:
     title: Search
     # The magnifier in the header: its name, and the tooltip naming its / shortcut.

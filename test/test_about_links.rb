@@ -30,10 +30,10 @@ class TestAboutLinks < Bridgetown::Test
     it "links to About between the row of dots and the icons" do
       html get "/"
 
-      about = document.query_selector(".site-footer > .site-dinkus + a.site-footer-about")
+      about = document.query_selector(".site-footer > .site-dinkus + .site-footer-links > a.site-footer-about")
 
       assert_equal ["/about", "About"], [about[:href], about.text.strip]
-      assert_equal "nav", about.next_element.name
+      assert_equal "nav", about.parent.next_element.name
     end
 
     it "marks About as the current page on the About page" do

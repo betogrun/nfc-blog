@@ -1,0 +1,17 @@
+<dialog id="<%= self.class.id %>" class="shortcuts" aria-labelledby="shortcuts-title" tabindex="-1">
+  <div class="shortcuts-body">
+    <button type="button" class="shortcuts-close" aria-label="<%= t("shortcuts.close") %>"><span aria-hidden="true">×</span></button>
+    <h2 id="shortcuts-title"><%= t("shortcuts.title") %></h2>
+    <% groups.each do |group| %>
+      <h3><%= t("shortcuts.groups.#{group.name}") %></h3>
+      <dl>
+        <% group.shortcuts.each do |shortcut| %>
+          <div>
+            <dt><% shortcut.labels.each_with_index do |label, index| %><% if index.positive? %> <% unless shortcut.sequence %><span class="shortcuts-or"><%= t("shortcuts.or") %></span> <% end %><% end %><kbd><%= label %></kbd><% end %></dt>
+            <dd><%= t("shortcuts.does.#{shortcut.does}") %></dd>
+          </div>
+        <% end %>
+      </dl>
+    <% end %>
+  </div>
+</dialog>
