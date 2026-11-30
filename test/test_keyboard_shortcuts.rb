@@ -69,6 +69,33 @@ class TestKeyboardShortcuts < Bridgetown::Test
     assert_equal "Fechar", dialog.query_selector("button.shortcuts-close")["aria-label"]
   end
 
+  # WCAG 2.1.4: single-character shortcuts can be turned off. The script reads the saved choice
+  # and sets aria-pressed; the page says on, as the default.
+  describe "the switch for the single-key shortcuts" do
+    def switch = dialog.query_selector("button.shortcuts-switch")
+
+    it "comes first, under the title, as a toggle button that starts on" do
+      html get "/"
+
+      assert_equal "button", switch[:type]
+      assert_equal "true", switch["aria-pressed"]
+      assert_equal "shortcuts-header", switch.previous_element[:class]
+    end
+
+    it "is named, with its state words beside the name, in the page's language" do
+      { "/" => ["Single-key shortcuts", "On", "Off"],
+        "/pt/" => ["Atalhos de uma tecla", "Ligados", "Desligados"] }.each do |path, (name, on, off)|
+        html get path
+
+        assert_equal name, switch.query_selector(".shortcuts-switch-name").text.strip, path
+        state = switch.query_selector(".shortcuts-switch-state")
+
+        assert_equal "true", state["aria-hidden"], path
+        assert_equal [on, off], [state["data-on"], state["data-off"]], path
+      end
+    end
+  end
+
   it "has words for every group and every shortcut in both languages" do
     I18n.available_locales.each do |locale|
       SHORTCUTS.each do |group|

@@ -59,6 +59,10 @@ en:
     open: Keyboard shortcuts
     close: Close
     or: or
+    # The switch for the keys that type a character (WCAG 2.1.4), and its two states.
+    single_keys: Single-key shortcuts
+    single_keys_on: "On"
+    single_keys_off: "Off"
     groups:
       move: Moving around
       search: Search

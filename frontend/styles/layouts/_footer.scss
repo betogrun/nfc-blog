@@ -54,6 +54,45 @@
   span.site-footer-about {
     color: var(--ink-strong);
   }
+  // About and the keyboard shortcuts' button (#203) share a line.
+  .site-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    align-items: center;
+    justify-content: center;
+  }
+  // A button set like the About link beside it, after a dot. The script shows it, and only where
+  // a keyboard is likely: a phone or tablet with touch alone has no use for the list.
+  .site-footer-keys {
+    @include touch-target;
+    @include spaced-caps($caps-letter-spacing);
+    padding: 0;
+    font-family: $display-font-family;
+    font-size: 13px;
+    color: var(--meta);
+    cursor: pointer;
+    background: none;
+    border: 0;
+    &::before {
+      margin-right: 12px;
+      letter-spacing: 0;
+      content: "·" / "";
+    }
+    &:hover {
+      color: var(--ink-strong);
+    }
+    &[hidden] {
+      display: none;
+    }
+    // Unless the reader turned the single-key shortcuts off: then ? doesn't open the list, and
+    // this is the way back to the switch, on any device.
+    @media not (any-pointer: fine) {
+      :root:not([data-single-keys="off"]) & {
+        display: none;
+      }
+    }
+  }
 }
 
 @include breakpoint(small) {

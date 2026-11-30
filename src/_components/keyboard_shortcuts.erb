@@ -1,7 +1,14 @@
 <dialog id="<%= self.class.id %>" class="shortcuts" aria-labelledby="shortcuts-title" tabindex="-1">
   <div class="shortcuts-body">
-    <button type="button" class="shortcuts-close" aria-label="<%= t("shortcuts.close") %>"><span aria-hidden="true">×</span></button>
-    <h2 id="shortcuts-title"><%= t("shortcuts.title") %></h2>
+    <div class="shortcuts-header">
+      <h2 id="shortcuts-title"><%= t("shortcuts.title") %></h2>
+      <button type="button" class="shortcuts-close" aria-label="<%= t("shortcuts.close") %>"><span aria-hidden="true">×</span></button>
+    </div>
+    <%# shortcuts.js sets aria-pressed from the reader's saved choice. %>
+    <button type="button" class="shortcuts-switch" aria-pressed="true">
+      <span class="shortcuts-switch-name"><%= t("shortcuts.single_keys") %></span>
+      <span class="shortcuts-switch-state" aria-hidden="true" data-on="<%= t("shortcuts.single_keys_on") %>" data-off="<%= t("shortcuts.single_keys_off") %>"></span>
+    </button>
     <% groups.each do |group| %>
       <h3><%= t("shortcuts.groups.#{group.name}") %></h3>
       <dl>

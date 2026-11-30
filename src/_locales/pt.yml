@@ -45,6 +45,9 @@ pt:
     open: Atalhos de teclado
     close: Fechar
     or: ou
+    single_keys: Atalhos de uma tecla
+    single_keys_on: Ligados
+    single_keys_off: Desligados
     groups:
       move: Navegação
       search: Busca
