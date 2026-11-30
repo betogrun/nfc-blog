@@ -27,13 +27,16 @@ class TestAboutLinks < Bridgetown::Test
   end
 
   describe "footer" do
-    it "links to About between the row of dots and the icons" do
+    # Privacy (#209) follows it, before the icons.
+    it "links to About between the row of dots and Privacy" do
       html get "/"
 
       about = document.query_selector(".site-footer > .site-dinkus + a.site-footer-about")
+      after = about.next_element
 
       assert_equal ["/about", "About"], [about[:href], about.text.strip]
-      assert_equal "nav", about.next_element.name
+      assert_equal %w[site-footer-divider site-footer-privacy nav],
+                   [after[:class], after.next_element[:class], after.next_element.next_element.name]
     end
 
     it "marks About as the current page on the About page" do

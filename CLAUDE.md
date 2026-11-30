@@ -274,7 +274,16 @@ Work is issue-driven, and Ruby code is written test-first.
   `data-lang` comes from `comments.lang` in the locales. giscus uses its built-in `light` and
   `dark` themes, picked as the page's (`giscus_config.js`), and a theme change reaches it
   through `setConfig`. `npm test` covers both and when giscus loads, with stand-ins for the
-  page. Hidden on paper.
+  page. Hidden on paper. `giscus.js` loads giscus wherever an element has the id `comments`, so
+  nothing else may use that id.
+- Privacy (#209): `/privacy` and `/pt/privacy` (`src/privacy.erb`, `src/privacy.pt.erb`), set
+  like a post, say what the site keeps in the browser and who else sees a visit; the footer links
+  to them after About (`privacy.link` in the locales). Their table names every `localStorage` and
+  `sessionStorage` key: `test/test_privacy_honesty.rb` reads the keys from the sources
+  (`frontend/javascript`, the components, layouts, partials and plugins) and fails when one is
+  missing from either page, when the pages name one the code dropped, or when a source touches
+  `document.cookie`. A new key, cookie or third party means a new line on both pages and a new
+  `updated` date; the author approves the text, as with posts.
 - Search (#159) is client-side, with Pagefind (an npm dev dependency, pinned): `bin/bt deploy`
   builds the site, then runs Pagefind over `output/` (settings in `pagefind.yml`), which writes
   the index and its script to `output/pagefind/`. The dev server builds no index: run

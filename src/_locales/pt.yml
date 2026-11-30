@@ -100,6 +100,8 @@ pt:
   not_found:
     lost: Parece que você se perdeu.
     back_html: Vamos voltar pra <a href="%{home}">página inicial</a>!
+  privacy:
+    link: Privacidade
   # Tag names that differ from src/_data/tags.yml.
   tag_names:
     ai: IA

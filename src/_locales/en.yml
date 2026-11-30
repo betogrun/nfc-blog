@@ -121,3 +121,6 @@ en:
   not_found:
     lost: Looks like you got lost.
     back_html: Let's get you back to the <a href="%{home}">homepage</a>!
+  # The privacy page (#209): the footer's link to it, next to About.
+  privacy:
+    link: Privacy

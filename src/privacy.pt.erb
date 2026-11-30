@@ -1,0 +1,125 @@
+---
+layout: default
+title: "Privacidade"
+description: "O que este blog guarda no seu navegador, e quem mais vê a sua visita."
+permalink: /:locale/privacy.*
+updated: 2026-11-30
+---
+<%# The Portuguese version of privacy.erb (#209): the same table and sections. %>
+<article class="article privacy">
+  <header class="article-header">
+    <p class="article-meta">
+      <span class="article-meta-updated"><%= t("post.updated") %> <time datetime="<%= data.updated.iso8601 %>"><%= ArticleMeta.format(data.updated) %></time></span>
+    </p>
+    <h1><%= data.title %></h1>
+    <p class="article-description"><%= data.description %></p>
+  </header>
+
+  <div class="article-content">
+    <p>
+      <span class="opening">Resumindo:</span> este blog não usa cookies nem rastreia você, por
+      isso não tem aviso de cookies. O pouco que ele guarda no seu navegador são escolhas que
+      você fez, e elas ficam lá.
+    </p>
+
+    <h2>O que fica no seu navegador</h2>
+    <p>
+      Nada aqui grava cookies. Alguns valores pequenos vão pro armazenamento do seu navegador,
+      cada um só quando você faz algo que precisa dele:
+    </p>
+    <div class="privacy-table">
+      <table>
+        <thead>
+          <tr><th scope="col">Nome</th><th scope="col">Quem guarda</th><th scope="col">Quando</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>theme</code></td>
+            <td>o blog, no <code>localStorage</code></td>
+            <td>quando você alterna entre o tema claro e o escuro</td>
+          </tr>
+          <tr>
+            <td><code>locale</code></td>
+            <td>o blog, no <code>localStorage</code></td>
+            <td>quando você escolhe inglês ou português no topo da página</td>
+          </tr>
+          <tr>
+            <td><code>single-key-shortcuts</code></td>
+            <td>o blog, no <code>localStorage</code></td>
+            <td>quando você desliga ou liga os atalhos de uma tecla na lista de atalhos de teclado</td>
+          </tr>
+          <tr>
+            <td><code>tagline-roll</code></td>
+            <td>o blog, no <code>sessionStorage</code></td>
+            <td>quando você abre a página inicial: o dado que sorteia o subtítulo, esquecido quando você fecha a aba</td>
+          </tr>
+          <tr>
+            <td><code>giscus-session</code></td>
+            <td>o giscus, no <code>localStorage</code></td>
+            <td>só depois que você entra com o GitHub pra comentar</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Os valores do blog nunca saem do seu navegador: os scripts dele só os leem de volta. O do
+      giscus é como ele lembra que você entrou. Pra apagar tudo, remova os dados deste site
+      nas configurações do navegador.
+    </p>
+
+    <h2>Estatísticas</h2>
+    <p>
+      As visitas são contadas com o Cloudflare Web Analytics, que não guarda nada no seu
+      navegador e não acompanha você de uma visita pra outra nem entre sites. Eu vejo totais,
+      como quantas vezes um post foi lido e quais sites trouxeram leitores pra cá, nunca quem
+      leu. A Cloudflare explica <a href="https://blog.cloudflare.com/privacy-first-web-analytics/">como
+      conta sem rastrear</a> (em inglês), e a <a href="https://www.cloudflare.com/pt-br/privacypolicy/">política
+      de privacidade</a> dela cobre o resto.
+    </p>
+
+    <h2>Comentários</h2>
+    <p>
+      Os comentários ficam no GitHub Discussions, no repositório público do blog, e aparecem
+      aqui pelo giscus. A caixa de comentários só carrega nos posts, e só quando você chega
+      perto dela. A partir daí, o seu navegador conversa com o giscus.app e com o GitHub, que
+      serve os avatares, então os dois veem o seu endereço IP, como qualquer site que você
+      visita. Eles seguem as próprias regras: a
+      <a href="https://github.com/giscus/giscus/blob/main/PRIVACY-POLICY.md">política de
+      privacidade do giscus</a> (em inglês) e a
+      <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement">declaração
+      de privacidade do GitHub</a>. Pra comentar, você entra com o GitHub, e o que você escreve
+      fica público no GitHub, na sua conta.
+    </p>
+
+    <h2>Hospedagem</h2>
+    <p>
+      A Cloudflare serve o site. Como qualquer hospedagem, ela vê cada requisição do seu
+      navegador: o endereço, o seu IP e qual navegador você usa. O blog não tem código próprio
+      no servidor, nem contas, nem formulários que enviem alguma coisa, então não há mais nada
+      pra coletar.
+    </p>
+
+    <h2>Busca</h2>
+    <p>
+      A busca roda no seu navegador, com o Pagefind: ele baixa partes de um índice deste site
+      e procura as suas palavras na sua máquina, então o que você digita não é enviado pra
+      lugar nenhum. Na página de busca, o endereço guarda a sua busca (<code>?q=</code>) pra você
+      recarregar ou compartilhar, e abrir um endereço assim envia a busca junto, como qualquer
+      outro endereço de página.
+    </p>
+
+    <h2>Compartilhar</h2>
+    <p>
+      Os links de compartilhar embaixo de cada post são links simples pros sites que eles
+      nomeiam, sem parâmetros de rastreamento. Nenhum script desses sites carrega aqui, e nada
+      chega até eles antes de você clicar.
+    </p>
+
+    <h2>Dúvidas</h2>
+    <p>
+      Esta página é um relato simples do que o site faz, não um aconselhamento jurídico. Se
+      algo aqui não estiver claro ou parecer errado, <a href="mailto:<%= site.metadata.email %>">me
+      escreva</a>; a página <a href="<%= Locales.path("/about") %>">Sobre</a> conta quem eu sou.
+    </p>
+  </div>
+</article>

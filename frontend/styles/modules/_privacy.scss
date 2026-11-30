@@ -1,0 +1,49 @@
+// =============================================================================
+// Privacy
+// =============================================================================
+
+// The privacy page (#209) is set like a post (.article, .article-header, .article-content):
+// only its table of what the browser keeps needs more. Its names stay whole on a line, and
+// on a phone, where three columns would leave a few words each, every row becomes a short
+// block: the name, who keeps it, when.
+
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.privacy {
+  code {
+    white-space: nowrap;
+  }
+  td {
+    vertical-align: top;
+  }
+}
+
+@include breakpoint(extra-small) {
+  .privacy-table {
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    tr {
+      display: block;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+      &:first-child {
+        border-top: 1px solid var(--rule);
+      }
+    }
+    td {
+      display: block;
+      padding: 0;
+      border: 0;
+      &:first-child {
+        margin-bottom: 2px;
+        font-weight: 600;
+      }
+    }
+  }
+}
