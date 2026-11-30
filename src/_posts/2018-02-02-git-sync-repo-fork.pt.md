@@ -3,6 +3,7 @@ layout: post
 title: "Sincronizando um fork"
 description: "Atualizando um repositório local com as mudanças do upstream"
 tags: [git, github]
+toc: false
 ---
 
 Atenção: confira se você tem um remote configurado apontando pro repositório upstream.
