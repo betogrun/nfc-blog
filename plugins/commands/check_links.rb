@@ -18,6 +18,7 @@ module Commands
     # check fails while a listed problem is gone).
     KNOWN_FAILURES = {
       "posts/docker-rails-vue.html" => ["http://localhost:5000 is not an HTTPS link"],
+      "pt/posts/docker-rails-vue.html" => ["http://localhost:5000 is not an HTTPS link"],
       "posts/git-pre-push-hook.html" => [
         "http://gmodarelli.com/2015/01/code_reviews_rubocop_pre_commit/ is not an HTTPS link"
       ],
