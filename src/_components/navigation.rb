@@ -8,7 +8,7 @@ class Navigation < Bridgetown::Component
 
   # alternates: the page's versions, { locale => path } (Locales.alternates); the language
   # selector shows only when there is more than one. page: the page being rendered, so
-  # the links to About can mark it as current there.
+  # the links to About and Privacy can mark it as current there.
   def initialize(metadata:, tagline: false, alternates: {}, page: nil)
     @metadata = metadata
     @tagline = tagline
@@ -23,6 +23,10 @@ class Navigation < Bridgetown::Component
   def about_path = Locales.path("/about")
 
   def about_page? = current?("/about")
+
+  def privacy_path = Locales.path("/privacy")
+
+  def privacy_page? = current?("/privacy")
 
   def search_path = Locales.path("/search")
 

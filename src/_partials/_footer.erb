@@ -6,6 +6,12 @@
   <% else %>
     <a class="site-footer-about" href="<%= navigation.about_path %>"><%= t("nav.about") %></a>
   <% end %>
+  <span class="site-footer-divider" aria-hidden="true">·</span>
+  <% if navigation.privacy_page? %>
+    <span class="site-footer-privacy" aria-current="page"><%= t("privacy.link") %></span>
+  <% else %>
+    <a class="site-footer-privacy" href="<%= navigation.privacy_path %>"><%= t("privacy.link") %></a>
+  <% end %>
   <nav aria-label="<%= t("footer.elsewhere") %>">
     <% navigation.links.each do |link| %>
       <a href="<%= link.href %>" aria-label="<%= link.title %>"<% if link.external %> rel="noreferrer noopener" target="_blank"<% end %>>
