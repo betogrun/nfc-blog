@@ -3,8 +3,6 @@ require "minitest_helper"
 # The magnifier in the header's top line (#159): it leads to the search page, and / opens it.
 class TestSearchLink < Bridgetown::Test
   GEMS = "/posts/publishing-ruby-gems-with-github-actions".freeze
-  # A post with no translation yet: no language selector.
-  PAGY = "/posts/overwriting-pagy-navigation-helper".freeze
 
   def search_link = document.query_selector(".site-bar .search-link")
 
@@ -18,14 +16,11 @@ class TestSearchLink < Bridgetown::Test
     end
   end
 
-  it "sits first in the line, before the language selector and the theme toggle" do
+  # Where there is no translation, the theme toggle follows it: test_untranslated_post.rb.
+  it "sits first in the line, before the language selector" do
     html get GEMS
 
     assert_equal "language-nav", search_link.next_element[:class]
-
-    html get PAGY
-
-    assert_equal "theme-toggle", search_link.next_element[:class]
   end
 
   # The interface doesn't list the keys; hovering the magnifier names its shortcut.

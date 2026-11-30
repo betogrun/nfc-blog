@@ -5,8 +5,8 @@ class TestLanguageSelector < Bridgetown::Test
   SITE = "https://blog.albertorocha.me".freeze
   GEMS = "/posts/publishing-ruby-gems-with-github-actions".freeze
   GEMS_PT = "/pt#{GEMS}".freeze
-  # A post with no translation yet.
-  PAGY = "/posts/overwriting-pagy-navigation-helper".freeze
+  # Where there is no translation, the page has no selector, hreflang links or redirect:
+  # tested on a fixture post in test_untranslated_post.rb, since every real post has one.
 
   def selector = document.query_selector(".site-bar .language-nav")
 
@@ -67,12 +67,6 @@ class TestLanguageSelector < Bridgetown::Test
         assert_nil document.query_selector("script[data-language-redirect]"), path
       end
     end
-
-    it "is left out where there is no translation" do
-      html get PAGY
-
-      assert_nil selector
-    end
   end
 
   describe "browser language" do
@@ -83,10 +77,6 @@ class TestLanguageSelector < Bridgetown::Test
 
       assert_includes script.text, "navigator.languages"
       assert_equal "en", document.query_selector("html")["data-locale"]
-
-      html get PAGY
-
-      assert_nil document.query_selector("head script[data-language-redirect]")
     end
 
     it "runs before the stylesheet, so the page doesn't flash in the other language" do
@@ -107,12 +97,6 @@ class TestLanguageSelector < Bridgetown::Test
 
       assert_equal({ "en" => "#{SITE}#{GEMS}", "pt" => "#{SITE}#{GEMS_PT}", "x-default" => "#{SITE}#{GEMS}" },
                    alternates)
-    end
-
-    it "has no hreflang links where there is no translation" do
-      html get PAGY
-
-      assert_empty alternates
     end
 
     it "sets og:locale to the page's language, with the other as an alternate" do

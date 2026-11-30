@@ -5,8 +5,6 @@ require "minitest_helper"
 class TestSearchIndex < Bridgetown::Test
   GEMS = "/posts/publishing-ruby-gems-with-github-actions".freeze
   GEMS_PT = "/pt#{GEMS}".freeze
-  # A post with no translation yet.
-  PAGY = "/posts/overwriting-pagy-navigation-helper".freeze
 
   def body = document.query_selector("[data-pagefind-body]")
 
@@ -56,9 +54,10 @@ class TestSearchIndex < Bridgetown::Test
   end
 
   # The lists a post shows in (Locales.listed_posts): the Portuguese search keeps the posts
-  # listed in Portuguese, so an English post with a translation is found through it.
+  # listed in Portuguese, so an English post with a translation is found through it. One without,
+  # listed in both, is tested on a fixture post in test_untranslated_post.rb.
   it "files each post under the languages whose lists show it" do
-    { GEMS => %w[listed:en], PAGY => %w[listed:en listed:pt], GEMS_PT => %w[listed:pt] }.each do |page, filters|
+    { GEMS => %w[listed:en], GEMS_PT => %w[listed:pt] }.each do |page, filters|
       html get page
 
       listed = body.query_selector_all("[data-pagefind-filter^='listed:']").map { it["data-pagefind-filter"] }

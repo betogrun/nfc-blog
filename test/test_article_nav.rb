@@ -64,14 +64,6 @@ class TestArticleNavPage < Bridgetown::Test
     assert_empty document.query_selector_all(".article-nav-language")
   end
 
-  # The Portuguese list holds English posts not translated yet; the nav marks them as the lists do.
-  it "marks an English neighbour on a Portuguese page" do
-    html get "/pt#{GEMS}"
-
-    older = document.query_selector(".article-nav-older")
-    label = older.query_selector(".article-nav-language")
-
-    assert_equal [PAGY, "en"], [older[:href], older[:lang]]
-    assert_equal ["em inglês", "pt-BR"], [label.text.strip, label[:lang]]
-  end
+  # An English neighbour on a Portuguese page, marked as the lists do, is tested on a fixture
+  # post in test_untranslated_post.rb: every real post has a translation.
 end
