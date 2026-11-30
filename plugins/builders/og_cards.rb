@@ -1,7 +1,7 @@
 # Gives every post its Open Graph card (#161, see OgCards): draws the missing ones into
 # tmp/og_cards/, adds them to the site as static files and makes each the post's image, which
 # bridgetown-seo-tag turns into og:image and twitter:image. A post with an `image:` in its
-# front matter keeps it; pages that aren't posts keep the site image (src/_defaults.yml).
+# front matter keeps it; pages that aren't posts get the site card (Builders::SiteCards).
 class Builders::OgCards < SiteBuilder
   CACHE = "tmp/og_cards".freeze
 
@@ -9,7 +9,7 @@ class Builders::OgCards < SiteBuilder
     generator do
       cards = posts.to_h { [it, card(it)] }
 
-      renderer.render(cards.values).each { |card, base| add_file(card, base) }
+      renderer.render(cards.values).each { |card, base| site.static_files << OgCards.static_file(site, card, base) }
       cards.each { |post, card| give_image(post, card) }
     end
   end
@@ -17,11 +17,6 @@ class Builders::OgCards < SiteBuilder
   private
 
   def posts = site.collections.posts.resources.select { OgCards.card?(it.model.data_attributes) }
-
-  def add_file(card, base)
-    dir = File.dirname(card.url).delete_prefix("/")
-    site.static_files << Bridgetown::StaticFile.new(site, base, dir, File.basename(card.url))
-  end
 
   def renderer
     OgCards::Renderer.new(File.join(site.root_dir, CACHE), site: site.metadata.title, host: URI(site.config.url).host)

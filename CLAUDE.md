@@ -180,12 +180,22 @@ Work is issue-driven, and Ruby code is written test-first.
   Garamond (the largest size that fits in three lines), a rule, the site name and its address,
   on the light paper. `Builders::OgCards` makes it the post's `image` (with width, height and the
   title as alt) and its twitter card `summary_large_image`; seo-tag writes the tags. A post with
-  an `image:` in its front matter keeps it; other pages keep the site image (`src/_defaults.yml`).
+  an `image:` in its front matter keeps it.
+- Every other page (the home and its pages, Topics, the tag pages, search, the 404s and About)
+  gets the site card (#181), the masthead centred in the page's language: the name in spaced
+  capitals with the italic ampersand, the byline, the main tagline (`description`), the dinkus
+  and the address (`/site-card.png`, `/pt/site-card.png`). `Builders::SiteCards` draws one per
+  language into `tmp/site_cards/` and gives it, with width, height and alt, to every HTML page
+  still without an `image` when it renders (generated pages included); a page's own `image:`
+  wins. The site-wide twitter card is `summary_large_image` (`site_metadata.yml`). The old
+  photo, `src/images/og-image-2026.jpg`, stays only so previews already cached elsewhere load.
   - Drawing: `frontend/og_card/render.js` (Node, run by the build) lays the card out with fontkit
     from the WOFF2 fonts in `frontend/fonts/`, turns the text into outlines and renders the SVG with
     resvg (`@resvg/resvg-js`); both are pinned npm dev dependencies, with no browser or system
     fonts. Line breaking and the meta line are in `layout.js`, tested with `npm test`.
-  - Caching: `OgCards` (`plugins/og_cards.rb`) keeps the cards in `tmp/og_cards/<digest>/`, keyed
+    The site card is drawn by the same `card.js` (`kind: "site"`).
+  - Caching: `OgCards` (`plugins/og_cards.rb`) keeps the cards in `tmp/og_cards/<digest>/` (the
+    site cards in `tmp/site_cards/`, since each cache drops what its own builder doesn't use), keyed
     on what a card shows and on the renderer's files, fonts and `package-lock.json`, so a card is
     drawn again only when one of them changes; the build adds them as static files.
 - The header has no site links (#141): its top line holds the search magnifier (#159), the

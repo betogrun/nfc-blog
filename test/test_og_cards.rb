@@ -85,6 +85,43 @@ class TestOgCards < Minitest::Test
     end
   end
 
+  TAGLINE = "An adventure log on software, craft and AI.".freeze
+
+  def site_card(tagline = TAGLINE, byline: "by Alberto Rocha", url: "/site-card.png")
+    OgCards::SiteCard.new(name: "Reflections & Refactors", byline:, tagline:, url:)
+  end
+
+  def test_describes_the_site_card_with_the_masthead
+    assert_equal({ "path" => "/site-card.png", "width" => 1200, "height" => 630,
+                   "alt" => "Reflections & Refactors, by Alberto Rocha. An adventure log on software, craft and AI." },
+                 site_card.image)
+  end
+
+  def test_changes_the_site_cards_digest_with_what_it_shows
+    digest = renderer.digest(site_card)
+    changed = [site_card("Another tagline."), site_card(byline: "por Alberto Rocha")]
+
+    changed.each { refute_equal digest, renderer.digest(it), it.inspect }
+  end
+
+  def test_draws_the_site_card
+    Dir.mktmpdir do |cache|
+      pt = site_card("Um diário de aventuras sobre software, ofício e IA.",
+                     byline: "por Alberto Rocha", url: "/pt/site-card.png")
+      bases = renderer(cache).render([site_card, pt])
+
+      assert_equal [1200, 630], png_size(File.binread(File.join(bases[site_card], "site-card.png")))
+      assert_equal [1200, 630], png_size(File.binread(File.join(bases[pt], "pt/site-card.png")))
+    end
+  end
+
+  # Only HTML pages with no image of their own: posts have theirs by then (Builders::OgCards).
+  def test_gives_the_site_card_to_html_pages_without_an_image
+    assert OgCards.site_card?({ "title" => "Topics" }, ".html")
+    refute OgCards.site_card?({ "title" => "Topics", "image" => "/images/mine.png" }, ".html")
+    refute OgCards.site_card?({ "title" => "Feed" }, ".xml")
+  end
+
   def test_removes_the_cards_no_post_uses
     Dir.mktmpdir do |cache|
       old = renderer(cache).render([card("An old title")]).values.first
@@ -137,13 +174,40 @@ class TestOgCardsPage < Bridgetown::Test
     assert_equal ["Publicando gems Ruby com GitHub Actions"], meta("og:image:alt")
   end
 
-  it "keeps the site image on pages that aren't posts" do
-    %w[/ /pt/ /tags /tag/git/ /about /search].each do |path|
-      html get path
+  # Every page that isn't a post (#181): the home and its pages, Topics, the tag pages, search,
+  # the 404 and About, each in its language.
+  PAGES = %w[/ /posts/page/2/ /tags /tag/git/ /search /404.html /about].freeze
 
-      assert_equal ["#{SITE}/images/og-image-2026.jpg"], meta("og:image"), path
-      assert_equal %w[summary], meta("twitter:card"), path
-      assert_empty meta("og:image:width"), path
+  it "points every page that isn't a post at the site card in its language" do
+    PAGES.flat_map { [it, "/pt#{it}"] }.each do |path|
+      html get path
+      card = path.start_with?("/pt/") ? "#{SITE}/pt/site-card.png" : "#{SITE}/site-card.png"
+
+      assert_equal [card], meta("og:image"), path
+      assert_equal [card], meta("twitter:image"), path
+      assert_equal %w[1200], meta("og:image:width"), path
+      assert_equal %w[630], meta("og:image:height"), path
+      assert_equal %w[summary_large_image], meta("twitter:card"), path
     end
+  end
+
+  it "serves the site cards" do
+    %w[/site-card.png /pt/site-card.png].each do |path|
+      card = get path
+
+      assert_predicate card, :ok?, path
+      assert_equal [1200, 630], png_size(card.body), path
+    end
+  end
+
+  it "describes the site card with the masthead, in the page's language" do
+    html get "/"
+
+    assert_equal ["Reflections & Refactors, by Alberto Rocha. An adventure log on software, craft and AI."],
+                 meta("og:image:alt")
+    html get "/pt/about"
+
+    assert_equal ["Reflections & Refactors, por Alberto Rocha. Um diário de aventuras sobre software, ofício e IA."],
+                 meta("og:image:alt")
   end
 end
