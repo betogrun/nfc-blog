@@ -13,17 +13,10 @@ module Commands
       def to_s = "#{[path, line].compact.join(":")}: #{description}#{" (status #{status})" if status}"
     end
 
-    # Problems in post content, left as they are on the live site because posts aren't
-    # edited without the author's approval. Remove an entry once its post is fixed (the
+    # Problems in post content that stay until the author approves a change to the post, as
+    # { "posts/slug.html" => [description] }. Remove an entry once its post is fixed (the
     # check fails while a listed problem is gone).
-    KNOWN_FAILURES = {
-      "posts/git-pre-push-hook.html" => [
-        "http://gmodarelli.com/2015/01/code_reviews_rubocop_pre_commit/ is not an HTTPS link"
-      ],
-      "pt/posts/git-pre-push-hook.html" => [
-        "http://gmodarelli.com/2015/01/code_reviews_rubocop_pre_commit/ is not an HTTPS link"
-      ]
-    }.freeze
+    KNOWN_FAILURES = {}.freeze
 
     CHECKS = %w[Links Images Scripts Favicon OpenGraph].freeze
 
