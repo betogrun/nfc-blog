@@ -162,8 +162,12 @@ $zoom-backdrop: color-mix(in srgb, var(--page-background) 96%, transparent);
   z-index: 1;
 }
 
-// The rest of the page stays still: no cross-fade of the whole window.
-::view-transition-old(root),
+// The rest of the page stays still: no cross-fade of the whole window. The new page covers the
+// old one, so the old one isn't drawn at all: one window-sized layer less on every frame.
+::view-transition-old(root) {
+  display: none;
+}
+
 ::view-transition-new(root) {
   animation: none;
 }
