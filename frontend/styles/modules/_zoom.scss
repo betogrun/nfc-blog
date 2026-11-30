@@ -1,14 +1,19 @@
 // =============================================================================
-// Enlarged images (#164)
+// Enlarged images (#164, #198)
 // =============================================================================
 
 // An image marked {: .zooming} in a post sits in a button (frontend/javascript/zoom.js) and
-// opens in a modal dialog that covers the window, over the page's own paper.
+// opens in a modal dialog that covers the window, over the page's own paper. Where the browser
+// has view transitions, it grows from its place in the post instead (see "Morphing" below).
 
 @use "../variables" as *;
 @use "../mixins" as *;
 
 $zoom-speed: .18s;
+// The morph's timing and easing, those of the zooming library the blog used before #164.
+$zoom-morph-speed: .4s;
+$zoom-morph-easing: cubic-bezier(.4, 0, 0, 1);
+$zoom-backdrop: color-mix(in srgb, var(--page-background) 96%, transparent);
 
 // The button around the image looks like the image alone.
 .zoom-open {
@@ -56,7 +61,7 @@ $zoom-speed: .18s;
   }
 
   &::backdrop {
-    background-color: color-mix(in srgb, var(--page-background) 96%, transparent);
+    background-color: $zoom-backdrop;
     opacity: 0;
     transition: opacity $zoom-speed ease-out, overlay $zoom-speed allow-discrete,
       display $zoom-speed allow-discrete;
@@ -100,6 +105,50 @@ $zoom-speed: .18s;
   cursor: pointer;
   background: none;
   border: 0;
+}
+
+// Morphing (#198). zoom.js marks the dialog .zoom-morph when a view transition opens or closes it.
+// The image carries the transition name "zoom" (set by zoom_motion.js) and the dialog
+// "zoom-backdrop": since the ::backdrop can't be named, the dialog paints the paper itself, so it
+// fades in and out while the image morphs above it. The dialog's own fade is off, and the
+// picture on the page hides while it is open, or it would show under the enlarged one.
+.zoom.zoom-morph {
+  view-transition-name: zoom-backdrop;
+  background-color: $zoom-backdrop;
+
+  &,
+  &::backdrop,
+  img {
+    transition: none;
+  }
+
+  &::backdrop {
+    background: none;
+  }
+}
+
+.zoom-source img {
+  visibility: hidden;
+}
+
+::view-transition-group(zoom),
+::view-transition-old(zoom),
+::view-transition-new(zoom),
+::view-transition-old(zoom-backdrop),
+::view-transition-new(zoom-backdrop) {
+  animation-duration: $zoom-morph-speed;
+  animation-timing-function: $zoom-morph-easing;
+}
+
+// The image above the backdrop, whichever the browser captured first.
+::view-transition-group(zoom) {
+  z-index: 1;
+}
+
+// The rest of the page stays still: no cross-fade of the whole window.
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
 }
 
 // The page behind doesn't scroll while an image is open.
