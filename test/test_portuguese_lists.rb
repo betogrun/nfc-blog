@@ -6,8 +6,8 @@ require "minitest_helper"
 class TestPortugueseLists < Bridgetown::Test
   GEMS = "/posts/publishing-ruby-gems-with-github-actions".freeze
   GEMS_PT = "/pt#{GEMS}".freeze
-  # The next post in the list, with no translation yet.
-  PAGY = "/posts/overwriting-pagy-navigation-helper".freeze
+  # The next post in the list.
+  PAGY_PT = "/pt/posts/overwriting-pagy-navigation-helper".freeze
 
   def items = document.query_selector_all(".article-list-item")
 
@@ -46,7 +46,7 @@ class TestPortugueseLists < Bridgetown::Test
     it "points the older-post link at the next post in the Portuguese list" do
       html get GEMS_PT
 
-      assert_equal PAGY, document.query_selector(".article-nav-older")[:href]
+      assert_equal PAGY_PT, document.query_selector(".article-nav-older")[:href]
     end
   end
 end
