@@ -95,6 +95,12 @@ en:
     # When the index can't be loaded (the dev server builds none).
     unavailable: Search isn't available right now.
     no_js_html: Search needs JavaScript. You can still browse the <a href="%{topics}">topics</a>.
+    # The search dialog (#208): its close button, and the keys it lists at its foot.
+    close: Close search
+    hints:
+      move: choose
+      open: open
+      close: close
   # The comments under a post (#169): the box's accessible name, and giscus's language code.
   comments:
     label: Comments

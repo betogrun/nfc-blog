@@ -1,0 +1,8 @@
+<dialog id="<%= self.class.id %>" class="search-dialog" aria-label="<%= t("search.label") %>">
+  <%= render SearchBox.new(dialog: true) %>
+  <ul class="search-hints">
+    <li><kbd>↑</kbd> <kbd>↓</kbd> <%= t("search.hints.move") %></li>
+    <li><kbd>Enter</kbd> <%= t("search.hints.open") %></li>
+    <li><kbd>Esc</kbd> <%= t("search.hints.close") %></li>
+  </ul>
+</dialog>

@@ -76,6 +76,11 @@ pt:
     more: mais resultados
     unavailable: A busca não está disponível agora.
     no_js_html: A busca precisa de JavaScript. Você ainda pode navegar pelos <a href="%{topics}">assuntos</a>.
+    close: Fechar a busca
+    hints:
+      move: escolher
+      open: abrir
+      close: fechar
   comments:
     label: Comentários
     lang: pt
