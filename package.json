@@ -12,7 +12,7 @@
     "@resvg/resvg-js": "2.6.2",
     "cf": "1.0.0-rc.2",
     "esbuild": "^0.28.2",
-    "fontkit": "2.0.4",
+    "fontkit": "3.0.0",
     "pagefind": "1.6.0",
     "postcss": "^8.5.34",
     "postcss-flexbugs-fixes": "^5.0.2",
