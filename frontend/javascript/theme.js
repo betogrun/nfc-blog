@@ -1,5 +1,7 @@
 // The saved choice is applied before first paint by an inline script in the
 // <head> (see src/_partials/_head.erb). Without one, CSS follows the OS setting.
+import { clickedDuringFade, createThemeFade } from "./theme_fade"
+
 const root = document.documentElement
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)")
 
@@ -15,6 +17,7 @@ const syncThemeSources = () => {
 }
 
 export function setupThemeToggle() {
+  const fade = createThemeFade({ document, matchMedia: (query) => window.matchMedia(query) })
   const toggles = document.querySelectorAll("[data-theme-toggle]")
   const label = () => {
     const next = currentTheme() === "dark" ? "light" : "dark"
@@ -23,14 +26,17 @@ export function setupThemeToggle() {
   }
 
   toggles.forEach((toggle) => {
-    toggle.addEventListener("click", () => {
+    // The next theme is read inside the fade, so two quick clicks go there and back.
+    toggle.addEventListener("click", () => fade(() => {
       const theme = currentTheme() === "dark" ? "light" : "dark"
       root.dataset.theme = theme
       localStorage.setItem("theme", theme)
       syncThemeSources()
       label()
-    })
+    }))
   })
+  // A quick second click, made while the page fades, still reaches the toggle.
+  root.addEventListener("click", (event) => clickedDuringFade(event, toggles, root)?.click())
   prefersDark.addEventListener("change", label)
   syncThemeSources()
   label()

@@ -1,0 +1,25 @@
+// =============================================================================
+// Theme switch (#228)
+// =============================================================================
+
+// The whole page cross-fades from one theme to the other: the browser's own animation for the
+// root, with our timing. theme_fade.js sets data-theme-fade on <html> while it runs, and doesn't
+// start it under reduced motion.
+
+$theme-fade-speed: .25s;
+
+:root[data-theme-fade] {
+  &::view-transition-group(root),
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    animation-duration: $theme-fade-speed;
+    animation-timing-function: ease;
+  }
+
+  // The fade carries every color; one with a transition of its own (links) would trail behind.
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

@@ -152,6 +152,11 @@ Work is issue-driven, and Ruby code is written test-first.
   heading anchors stay.
 - `@include theme(light|dark) { ... }` (in `_mixins.scss`) scopes styles to a theme:
   an explicit `data-theme` on `<html>` wins, otherwise the OS preference applies.
+- The theme toggle cross-fades the page (#228) in .25s, with a view transition of the root:
+  `theme_fade.js` (tested with `npm test`) sets `<html data-theme-fade>` while it runs, which scopes
+  `modules/_theme_fade.scss`. Styles for `::view-transition-*(root)` must stay scoped like this and
+  like the zoom's (`data-zoom-morph`), or one transition changes the others. Without view
+  transitions, under reduced motion or when the OS theme changes, the colors change at once.
 - Code blocks in posts get a copy button from `frontend/javascript/copy_code.js` (#143), with
   labels from `data-copy*` attributes on `.article-content`, in a strip above the code. What it
   copies is decided in `code_text.js`, a pure module tested with `npm test` (`node --test`). `console` blocks copy only the
