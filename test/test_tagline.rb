@@ -47,6 +47,16 @@ class TestTagline < Minitest::Test
     assert_includes script, '"rolled a {roll} on a d{sides}"'
   end
 
+  # The d8 (#239) needs the script, which shows it.
+  def test_ends_the_subtitle_with_a_hidden_button_that_rolls_again
+    button = render(%w[A B], roll: "Roll <another>", die: "<svg></svg>").at_css("p.site-tagline > button.tagline-roll")
+
+    assert_equal "button", button[:type]
+    assert button.key?("hidden")
+    assert_equal "Roll <another>", button["aria-label"]
+    refute_nil button.at_css("svg")
+  end
+
   def test_says_the_roll_in_the_page_language
     script = render(%w[A B], rolled: "tirou {roll} num d{sides}").at_css("script").text
 

@@ -177,6 +177,37 @@
   font-style: italic;
   line-height: 1.4;
   color: var(--meta);
+  position: relative;
+  width: fit-content;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+// The d8 that rolls another tagline (#239, tagline_roll.js). Its target covers the tagline too.
+.tagline-roll {
+  padding: 0;
+  margin-left: .5em;
+  color: inherit;
+  vertical-align: -.1em;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  &[hidden] {
+    display: none;
+  }
+  &::after {
+    position: absolute;
+    inset: -6px;
+    content: "";
+  }
+  &:hover {
+    color: var(--ink-strong);
+  }
+  svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
 }
 
 .site-dinkus {
