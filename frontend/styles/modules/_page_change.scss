@@ -3,7 +3,8 @@
 // =============================================================================
 
 // A link to another page of the blog cross-fades into it, with a cross-document view transition,
-// while the header, the same on every page, stays in place. No JavaScript; without support, or
+// while the header, the same on every page, stays in place and a post's title moves between a
+// list and the post's page. No JavaScript; without support, or
 // under reduced motion, the page changes at once. The rule that turns it on is inline in the
 // <head> (src/_partials/_head.erb).
 
@@ -14,9 +15,26 @@ $page-change-speed: .2s;
 $between-pages: ":root:not([data-zoom-morph], [data-theme-fade], [data-section-jump])";
 
 @media screen and (prefers-reduced-motion: no-preference) {
+  // As wide as their text, so the title in the list grows into the one on the page.
+  .article-list-item h2,
+  .article-header h1 {
+    width: fit-content;
+  }
+
+  .article-header h1 {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
   #{$between-pages} {
     .site-header {
       view-transition-name: site-header;
+    }
+
+    // Each post's own name, from plugins/title_transition.rb.
+    .article-list-item h2,
+    .article-header h1 {
+      view-transition-name: var(--post-title, none);
     }
 
     &::view-transition-group(*),

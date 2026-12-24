@@ -8,7 +8,7 @@ layout: default
   <% Locales.listed_in(resource).each do |locale| %><span data-pagefind-filter="listed:<%= locale %>" hidden></span><% end %>
   <header class="article-header">
     <%= render ArticleMeta.new(post: resource, tags: false) %>
-    <h1><%= data.title %></h1>
+    <h1 style="<%= TitleTransition.style(resource) %>"><%= data.title %></h1>
     <% if data.description %>
       <p class="article-description"><%= data.description %></p>
     <% end %>

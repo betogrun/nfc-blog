@@ -157,7 +157,8 @@ Work is issue-driven, and Ruby code is written test-first.
   `modules/_theme_fade.scss`. Styles for `::view-transition-*(root)` must stay scoped like this and
   like the zoom's (`data-zoom-morph`), or one transition changes the others. Without view
   transitions, under reduced motion or when the OS theme changes, the colors change at once.
-- Going to another page cross-fades in .2s while the header stays still (#236), with
+- Going to another page cross-fades in .2s while the header stays still and a
+  post's title moves between a list and its page (`TitleTransition`, `plugins/title_transition.rb`) (#236), with
   cross-document view transitions, in CSS alone (`modules/_page_change.scss`; the `@view-transition` rule is inline in the `<head>`,
   since the browser sometimes missed it in the stylesheet). Its
   `view-transition-name`s are off while a transition inside the page runs (`data-zoom-morph`,
