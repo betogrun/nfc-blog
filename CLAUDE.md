@@ -273,7 +273,8 @@ Work is issue-driven, and Ruby code is written test-first.
 - The share button after "filed under" (#145) opens the system share sheet on phones (Web Share
   API and a coarse pointer); elsewhere it shows and hides the `ShareLinks` row under it (copy
   link, LinkedIn, Bluesky, X, Hacker News, Reddit, email), built in Ruby from the post's title
-  and URL. Plain links only: no third-party scripts or tracking parameters.
+  and URL. Plain links only: no third-party scripts or tracking parameters. The row fades in with
+  a short slide (#232, CSS only) and closes at once.
 - Comments (#169) are giscus, in GitHub Discussions on this repository (category "Comments",
   Announcement type). giscus is the only third-party script on the site, and it loads only on
   posts: `Comments` (`src/_components/comments.rb`) renders `#comments` after the nav with

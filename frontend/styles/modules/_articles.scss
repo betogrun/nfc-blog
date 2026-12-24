@@ -406,6 +406,18 @@
     padding: 10px 0;
     margin: -10px 0;
   }
+  // Shown by the share button, it fades in and slides down into place (#232); its space opens at
+  // once. It closes at once too: fading out would leave that space empty for a moment.
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation: share-links-in .2s ease;
+  }
+}
+
+@keyframes share-links-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 
 // The end of a post (#153): ← older on the left, Contents in the middle, newer → on the
