@@ -35,3 +35,20 @@
 <% end %>
 <link rel="stylesheet" href="<%= asset_path :css %>">
 <script src="<%= asset_path :js %>" defer></script>
+<%# Fetches a page of the site when its link is hovered for a moment or pressed, so it opens at
+    once (#243). Only its HTML: "prerender" would run its scripts for a page that may never open.
+    Left out: files, links within the page or to it, and the magnifier while it opens the dialog. %>
+<script type="speculationrules">
+  {
+    "prefetch": [{
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": ["/*.xml", "/*.png"] } },
+          { "not": { "selector_matches": ["[href^='#']", "[aria-current]", "[aria-haspopup='dialog']"] } }
+        ]
+      },
+      "eagerness": "moderate"
+    }]
+  }
+</script>
