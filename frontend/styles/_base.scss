@@ -68,6 +68,16 @@ a {
   }
 }
 
+// The check before a copy button's "Copied" (#234, button_message.js), two letters wide whatever
+// the font it comes from. Screen readers get the word alone.
+.button-message[data-done]::before {
+  display: inline-block;
+  width: 2ch;
+  text-align: left;
+  content: "✓";
+  content: "✓" / "";
+}
+
 a,
 button {
   &:focus-visible {

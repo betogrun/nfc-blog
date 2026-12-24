@@ -1,9 +1,8 @@
 // A copy button on every code block in a post (#143). Added here rather than in the HTML,
 // so it only shows where the Clipboard API can work. Labels come from the post body's
 // data- attributes, rendered from the locale files; what gets copied is in code_text.js.
+import { buttonMessage } from "./button_message"
 import { textToCopy } from "./code_text"
-
-const MESSAGE_FOR = 2000
 
 export function setupCopyButtons() {
   if (!navigator.clipboard) return
@@ -21,17 +20,15 @@ export function setupCopyButtons() {
       button.textContent = label
       button.setAttribute("aria-live", "polite")
 
-      let timer
-      const say = (message) => {
-        button.textContent = message
-        clearTimeout(timer)
-        timer = setTimeout(() => { button.textContent = label }, MESSAGE_FOR)
-      }
+      const say = buttonMessage(button)
+      // Room for the longer of the label and "✓ Copied", in the button's monospaced letters, so
+      // it keeps its width (#234).
+      button.firstElementChild.style.minWidth = `${Math.max(label.length, copied.length + 2)}ch`
 
       button.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(textToCopy(languageOf(block), piecesOf(code)))
-          say(copied)
+          say(copied, { done: true })
         } catch {
           say(failed)
         }

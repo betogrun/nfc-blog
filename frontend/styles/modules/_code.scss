@@ -98,6 +98,12 @@ div.highlighter-rouge:has(> .code-copy) div.highlight {
   &:focus-visible {
     color: var(--ink-strong);
   }
+
+  // copy_code.js gives the text a min-width, so the button keeps its size.
+  .button-message {
+    display: inline-block;
+    text-align: center;
+  }
 }
 
 // Tokens

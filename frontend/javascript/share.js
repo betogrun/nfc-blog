@@ -2,26 +2,17 @@
 // system share sheet, falling back to copying the post's URL. Everywhere else it shows and
 // hides the row of share links under it (the ShareLinks component), where "copy link"
 // copies the URL. Hidden in the HTML, so it only shows when JavaScript runs.
+import { buttonMessage } from "./button_message"
 import { shareMode } from "./share_mode"
 
-const MESSAGE_FOR = 2000
-
-// Shows a message in place of a button's label for a moment.
-function say(button, message) {
-  button.dataset.label ??= button.textContent
-  button.textContent = message
-  clearTimeout(button.sayTimer)
-  button.sayTimer = setTimeout(() => { button.textContent = button.dataset.label }, MESSAGE_FOR)
-}
-
-async function copy(button) {
+async function copy(button, say) {
   const { shareUrl: url, shareCopied: copied, shareFailed: failed } = button.dataset
 
   try {
     await navigator.clipboard.writeText(url)
-    say(button, copied)
+    say(copied, { done: true })
   } catch {
-    say(button, failed)
+    say(failed)
   }
 }
 
@@ -32,7 +23,8 @@ export function setupShareButtons() {
   document.querySelectorAll("[data-share-copy]").forEach((button) => {
     if (!navigator.clipboard) return button.closest("li").remove()
 
-    button.addEventListener("click", () => copy(button))
+    const say = buttonMessage(button)
+    button.addEventListener("click", () => copy(button, say))
   })
 
   document.querySelectorAll("[data-share]").forEach((button) => {
@@ -41,6 +33,7 @@ export function setupShareButtons() {
     if (usesShareSheet()) {
       button.removeAttribute("aria-expanded")
       button.removeAttribute("aria-controls")
+      const say = buttonMessage(button)
       button.addEventListener("click", async () => {
         const { shareTitle: title, shareUrl: url } = button.dataset
 
@@ -48,7 +41,7 @@ export function setupShareButtons() {
           await navigator.share({ title, url })
         } catch (error) {
           // AbortError: the reader closed the share sheet. Anything else: copy instead.
-          if (error.name !== "AbortError" && navigator.clipboard) await copy(button)
+          if (error.name !== "AbortError" && navigator.clipboard) await copy(button, say)
         }
       })
     } else {
