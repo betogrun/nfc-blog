@@ -42,6 +42,8 @@ en:
     enable_javascript: Please enable JavaScript to view the comments.
     # The accessible name of the "#" link after a heading in a post.
     section_link: Link to this section
+    # The accessible name of a note's number in a post, followed by the number (#245).
+    note: Note
     # The title of the table of contents of a long post.
     on_this_page: On this page
   code:

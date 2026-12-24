@@ -48,7 +48,7 @@ $ git remote add origin git@github.com:YOUR_USER_NAME/YOUR_REPOSITORY_NAME.git
 $ git push origin master
 ```
 
-It is also possible to enhance the command by making it responsible for add a new remote automatically:
+It is also possible to enhance the command by making it responsible for add a new remote automatically[^silent]:
 ```bash
 $ git config --global alias.gh-create-repo '!sh -c "cURL -u \"YOUR_USER_NAME:YOUR_TOKEN\" https://api.github.com/user/repos -d \"{\\\"name\\\":\\\"$1\\\"}\" && git remote add origin git@github.com:YOUR_USER_NAME/$1.git" -'
 ```
@@ -60,7 +60,7 @@ $ git gh-create-repo my_new_repo
 $ git push origin master
 ```
 
-PS: For a silent output you can use: `cURL -s -o /dev/null`
+[^silent]: For a silent output you can use: `cURL -s -o /dev/null`
 
 # 3. Using a Ruby Gem
 <br>

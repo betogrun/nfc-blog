@@ -41,13 +41,13 @@ Quando a gem estiver pronta, é só rodar o `gem build`, que cria um arquivo `.g
 $ gem build my_gem.gemspec
 ```
 
-Depois de gerar a gem, é só publicar no RubyGems com o comando `gem push`.
+Depois de gerar a gem, é só publicar no RubyGems com o comando `gem push`[^account].
 
 ```shell
 $ gem push my_gem-0.1.0.gem
 ```
 
-Obs.: é preciso ter uma conta no RubyGems e estar autenticado pra publicar gems.
+[^account]: É preciso ter uma conta no RubyGems e estar autenticado pra publicar gems.
 
 ### GitHub Actions
 

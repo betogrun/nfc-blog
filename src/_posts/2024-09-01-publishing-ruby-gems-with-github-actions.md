@@ -41,13 +41,13 @@ Once the gem is ready, you can build it using the `gem build` command, which wil
 $ gem build my_gem.gemspec
 ```
 
-After building the gem, you can publish it to RubyGems using the `gem push` command.
+After building the gem, you can publish it to RubyGems using the `gem push` command[^account].
 
 ```shell
 $ gem push my_gem-0.1.0.gem
 ```
 
-PS: You need to have a RubyGems account and be authenticated to publish gems.
+[^account]: You need to have a RubyGems account and be authenticated to publish gems.
 
 ### GitHub Actions
 

@@ -28,6 +28,12 @@ $column-max-width: 620px;
 $gutter: 24px;
 $gutter-small: 20px;
 
+// Notes in the margin (#245), and the narrowest window that has room for them on both sides of
+// the centred column: 620 + 2 × (190 + 32), and a little air.
+$sidenote-width: 190px;
+$sidenote-gap: 32px;
+$sidenote-min-width: 1100px;
+
 // The smallest touch target for links and buttons.
 $touch-target: 44px;
 
