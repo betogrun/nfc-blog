@@ -157,6 +157,15 @@ Work is issue-driven, and Ruby code is written test-first.
   `modules/_theme_fade.scss`. Styles for `::view-transition-*(root)` must stay scoped like this and
   like the zoom's (`data-zoom-morph`), or one transition changes the others. Without view
   transitions, under reduced motion or when the OS theme changes, the colors change at once.
+- Going to another page fades one out and the next in, rising 12px, in .25s, while the header stays still (#236), with
+  cross-document view transitions (`modules/_page_change.scss`; on a page scrolled down the header
+  leaves and arrives with the page, `page_change.js`; the `@view-transition` rule is inline in the `<head>`,
+  since the browser sometimes missed it in the stylesheet). Its
+  `view-transition-name`s are off while a transition inside the page runs (`data-zoom-morph`,
+  `data-theme-fade`, `data-section-jump`): a new one needs its mark added there.
+  The fonts must be ready when the page shows, or they change in the middle of it: the `<head>`
+  preloads the four every page opens with, and `src/_headers` lets browsers keep everything under
+  `/_bridgetown/static/` (`test/test_font_loading.rb`).
 - A link in the table of contents (#230) goes to its section through the same `page_fade.js`: the
   screen fades out and the section fades in, rising 30px into place, whatever the distance
   (`section_jump.js`, tested with `npm test`; `<html data-section-jump>`, `modules/_section_jump.scss`).
