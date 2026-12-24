@@ -11,6 +11,7 @@ import { setupSearchDialog } from "./search_dialog"
 import { setupShortcuts } from "./shortcuts"
 import { setupPageChange } from "./page_change"
 import { setupSectionJumps } from "./section_jump"
+import { setupTaglineRoll } from "./tagline_roll"
 import { setupZoom } from "./zoom"
 
 setupThemeToggle()
@@ -24,4 +25,5 @@ setupSearchDialog()
 setupShortcuts()
 setupPageChange()
 setupSectionJumps()
+setupTaglineRoll()
 setupZoom()

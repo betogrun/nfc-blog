@@ -37,7 +37,7 @@
       <% end %>
     </p>
     <% if @tagline %>
-      <%= render Tagline.new(taglines:, rolled: t("tagline.rolled")) %>
+      <%= render Tagline.new(taglines:, rolled: t("tagline.rolled"), roll: t("tagline.roll"), die: render(Icon.new("d8"))) %>
     <% end %>
     <div class="site-dinkus" aria-hidden="true">· · ·</div>
   </div>

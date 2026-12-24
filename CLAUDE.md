@@ -281,6 +281,9 @@ Work is issue-driven, and Ruby code is written test-first.
   visit; the first is the main subtitle and the site `description`. Keep the count a die
   size (4, 6, 8, 10, 12 or 20) and each tagline within the length `test/test_taglines.rb`
   allows. The Portuguese ones sit under `pt:` in the same file, one per English tagline.
+- A d8 after the tagline (#239) rolls another one on a click on it or on the tagline, never the one
+  showing: `tagline_roll.js` (tested with `npm test`) spins the die and fades the tagline, in
+  .4s, through the `showRoll` that the `Tagline` component's inline script leaves on the paragraph.
 - The share button after "filed under" (#145) opens the system share sheet on phones (Web Share
   API and a coarse pointer); elsewhere it shows and hides the `ShareLinks` row under it (copy
   link, LinkedIn, Bluesky, X, Hacker News, Reddit, email), built in Ruby from the post's title

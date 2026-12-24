@@ -11,6 +11,8 @@ en:
   tagline:
     # The subtitle's tooltip; {roll} and {sides} are filled in by the page's script.
     rolled: rolled a {roll} on a d{sides}
+    # The die after the subtitle, which rolls another one.
+    roll: Roll another subtitle
   nav:
     about: About
     # Before the author's name under the masthead.
