@@ -1,9 +1,9 @@
-// How the page fades between themes (#228). Run with `npm test`; the page and its view transitions
+// How the page fades when the theme changes (#228) or a section is picked (#230). Run with `npm test`; the page and its view transitions
 // are stand-ins.
 import { test } from "node:test"
 import assert from "node:assert/strict"
 
-import { clickedDuringFade, createThemeFade } from "../../frontend/javascript/theme_fade.js"
+import { clickedDuringFade, createPageFade } from "../../frontend/javascript/page_fade.js"
 
 function fakePage({ transitions = true, reducedMotion = false } = {}) {
   const started = []
@@ -18,6 +18,7 @@ function fakePage({ transitions = true, reducedMotion = false } = {}) {
   return {
     document,
     started,
+    mark: "themeFade",
     matchMedia: (query) => ({ matches: reducedMotion && query === "(prefers-reduced-motion: reduce)" }),
     fading: () => "themeFade" in document.documentElement.dataset
   }
@@ -29,7 +30,7 @@ for (const [name, options] of [["without view transitions", { transitions: false
   test(`${name} the theme changes at once`, () => {
     const page = fakePage(options)
     let updates = 0
-    createThemeFade(page)(() => { updates += 1 })
+    createPageFade(page)(() => { updates += 1 })
 
     assert.equal(updates, 1)
     assert.equal(page.started.length, 0)
@@ -40,7 +41,7 @@ for (const [name, options] of [["without view transitions", { transitions: false
 test("the theme changes inside the transition, and the mark goes when it ends", async () => {
   const page = fakePage()
   let updates = 0
-  createThemeFade(page)(() => { updates += 1 })
+  createPageFade(page)(() => { updates += 1 })
 
   assert.equal(updates, 0, "the old colors are captured first")
   assert.equal(page.fading(), true)
@@ -53,7 +54,7 @@ test("the theme changes inside the transition, and the mark goes when it ends", 
 
 test("a switch during a fade keeps the mark until the second one ends", async () => {
   const page = fakePage()
-  const fade = createThemeFade(page)
+  const fade = createPageFade(page)
   fade(() => {})
   fade(() => {})
 

@@ -153,10 +153,15 @@ Work is issue-driven, and Ruby code is written test-first.
 - `@include theme(light|dark) { ... }` (in `_mixins.scss`) scopes styles to a theme:
   an explicit `data-theme` on `<html>` wins, otherwise the OS preference applies.
 - The theme toggle cross-fades the page (#228) in .25s, with a view transition of the root:
-  `theme_fade.js` (tested with `npm test`) sets `<html data-theme-fade>` while it runs, which scopes
+  `page_fade.js` (tested with `npm test`) sets `<html data-theme-fade>` while it runs, which scopes
   `modules/_theme_fade.scss`. Styles for `::view-transition-*(root)` must stay scoped like this and
   like the zoom's (`data-zoom-morph`), or one transition changes the others. Without view
   transitions, under reduced motion or when the OS theme changes, the colors change at once.
+- A link in the table of contents (#230) goes to its section through the same `page_fade.js`: the
+  screen fades out and the section fades in, rising 30px into place, whatever the distance
+  (`section_jump.js`, tested with `npm test`; `<html data-section-jump>`, `modules/_section_jump.scss`).
+  The heading an address points at (`:target`) shows `--mark` behind its text for about a second,
+  from any link to it. Under reduced motion the jump is instant and nothing is highlighted.
 - Code blocks in posts get a copy button from `frontend/javascript/copy_code.js` (#143), with
   labels from `data-copy*` attributes on `.article-content`, in a strip above the code. What it
   copies is decided in `code_text.js`, a pure module tested with `npm test` (`node --test`). `console` blocks copy only the
