@@ -335,8 +335,8 @@ Work is issue-driven, and Ruby code is written test-first.
 - No jQuery; small vanilla JS only.
 - Hosting: a Cloudflare Worker (`blog`) serving `output/` as static assets, configured in
   `cloudflare.config.ts`. GitHub Actions builds with `BRIDGETOWN_ENV=production` after
-  `bin/ci` and deploys with the `cf` CLI (Wrangler's successor, pinned to an exact version
-  while it is pre-1.0): a preview per PR (`pr-<number>`, deleted on close) and production
+  `bin/ci` and deploys with the `cf` CLI (Wrangler's successor, pinned to an exact version,
+  as it deploys the site): a preview per PR (`pr-<number>`, deleted on close) and production
   on pushes to `main`. Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
 - Never add `domains` to `cloudflare.config.ts`: the custom domain is attached outside the config,
   and a declared one makes CI overwrite DNS records without asking.
