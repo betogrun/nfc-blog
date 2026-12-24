@@ -3,6 +3,9 @@
     so seo_metadata (plugins/builders/seo_metadata.rb) renders it with title: false. %>
 <title><%= metadata.title %> | <%= resource.data.title %></title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<%# Opts into the cross-fade between pages (#236, modules/_page_change.scss). Inline and early:
+    from the stylesheet, the browser now and then missed it and changed the page at once. %>
+<style>@media screen and (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 
 <%= seo_metadata %>
 <%# Each version of the page, for search engines; English is the default. hreflang uses the
