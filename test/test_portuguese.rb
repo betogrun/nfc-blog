@@ -72,7 +72,7 @@ class TestPortuguese < Bridgetown::Test
 
       labels = document.query_selector_all(".site-footer nav a").map { it["aria-label"] }
 
-      assert_equal ["GitHub", "LinkedIn", "X", "E-mail", "Feed RSS"], labels
+      assert_equal ["GitHub", "LinkedIn", "X", "E-mail", "Assinar por RSS"], labels
     end
   end
 

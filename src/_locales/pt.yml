@@ -19,7 +19,7 @@ pt:
   footer:
     elsewhere: Redes e contato
     email: E-mail
-    rss: Feed RSS
+    rss: Assinar por RSS
   post:
     other_language: em inglês
     filed_under: arquivado em
@@ -104,6 +104,8 @@ pt:
     back_html: Vamos voltar pra <a href="%{home}">página inicial</a>!
   privacy:
     link: Privacidade
+  subscribe:
+    copy: copiar endereço
   # Tag names that differ from src/_data/tags.yml.
   tag_names:
     ai: IA

@@ -1,0 +1,45 @@
+---
+layout: default
+title: "Subscribe"
+description: "New posts, in the reader of your choice."
+permalink: /:locale/subscribe.*
+---
+<%# What a feed is and this language's address (#247), with its Portuguese version in
+    subscribe.pt.erb. The footer's RSS icon leads here. %>
+<article class="article subscribe">
+  <header class="article-header">
+    <h1><%= data.title %></h1>
+    <p class="article-description"><%= data.description %></p>
+  </header>
+
+  <div class="article-content">
+    <p>
+      <span class="opening">This blog has a feed:</span> a file with its latest posts, always at
+      the same address. An app called a feed reader checks it from time to time and shows you
+      what's new, next to the other sites you follow. It's known as RSS, and podcasts work the
+      same way.
+    </p>
+    <p>
+      There's no sign-up and no email to hand over, no algorithm decides what you see, and you
+      can stop whenever you like.
+    </p>
+
+    <h2>How to subscribe</h2>
+    <ol>
+      <li>
+        Pick a reader. <a href="https://feedly.com">Feedly</a> and
+        <a href="https://www.inoreader.com">Inoreader</a> work in the browser and on your phone;
+        <a href="https://netnewswire.com">NetNewsWire</a> is free and open source, for Mac, iPhone
+        and iPad. Any other will do.
+      </li>
+      <li>
+        Add this address to it:
+        <%= render "feed_address" %>
+      </li>
+      <li>That's it: new posts show up there.</li>
+    </ol>
+    <p>
+      The posts in Portuguese have <a href="<%= Locales.path("/subscribe", :pt) %>" hreflang="pt">a feed of their own</a>.
+    </p>
+  </div>
+</article>

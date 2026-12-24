@@ -321,6 +321,10 @@ Work is issue-driven, and Ruby code is written test-first.
   missing from either page, when the pages name one the code dropped, or when a source touches
   `document.cookie`. A new key, cookie or third party means a new line on both pages and a new
   `updated` date; the author approves the text, as with posts.
+- Subscribing (#247): the footer's RSS icon leads to `/subscribe` and `/pt/subscribe`
+  (`src/subscribe.erb`, `src/subscribe.pt.erb`), which explain what a feed is and give the
+  language's address with a copy button (`share.js`). The feeds stay unstyled XML, found by readers
+  through the `<head>`: browsers are dropping XSLT. The author approves the text.
 - Search (#159) is client-side, with Pagefind (an npm dev dependency, pinned): `bin/bt deploy`
   builds the site, then runs Pagefind over `output/` (settings in `pagefind.yml`), which writes
   the index and its script to `output/pagefind/`. The dev server builds no index: run

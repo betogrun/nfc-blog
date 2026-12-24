@@ -30,7 +30,6 @@ class TestPortugueseFeed < Bridgetown::Test
 
       assert_equal "https://blog.albertorocha.me/pt/feed.xml",
                    document.query_selector("link[type='application/atom+xml']")[:href]
-      assert_equal "/pt/feed.xml", document.query_selector(".site-footer a[aria-label='Feed RSS']")[:href]
     end
   end
 end
