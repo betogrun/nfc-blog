@@ -28,5 +28,10 @@
 <script>
   if (localStorage.getItem("theme")) document.documentElement.dataset.theme = localStorage.getItem("theme")
 </script>
+<%# The fonts every page opens with, asked for before the styles name them, so the text shows in
+    them from the start (#236). %>
+<% %w[EB-Garamond-400-500 EB-Garamond-400-italic Literata-400-700 IBM-Plex-Mono-400].each do |font| %>
+  <link rel="preload" href="<%= asset_path "fonts/#{font}.woff2" %>" as="font" type="font/woff2" crossorigin>
+<% end %>
 <link rel="stylesheet" href="<%= asset_path :css %>">
 <script src="<%= asset_path :js %>" defer></script>

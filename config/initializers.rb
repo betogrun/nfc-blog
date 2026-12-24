@@ -54,6 +54,9 @@ Bridgetown.configure do |_config|
   # server keeps it. `bin/bt deploy` starts from a clean output/, so production gets a fresh one.
   keep_files %w[.git .svn _bridgetown pagefind]
 
+  # Bridgetown's own list, plus Cloudflare's headers file (src/_headers).
+  include %w[.htaccess _redirects .well-known _headers]
+
   # Posts keep their Jekyll URLs: /posts/:slug (served from posts/:slug.html).
   # https://www.bridgetownrb.com/docs/content/permalinks
   permalink "/:locale/posts/:slug.*"

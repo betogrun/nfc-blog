@@ -1,0 +1,4 @@
+# Read by Cloudflare. The built assets carry a hash of their content in their names, so browsers
+# may keep them without asking again: the fonts are then ready when the next page shows (#236).
+/_bridgetown/static/*
+  Cache-Control: public, max-age=31536000, immutable
