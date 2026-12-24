@@ -136,6 +136,8 @@ Work is issue-driven, and Ruby code is written test-first.
   property in `frontend/styles/_themes.scss` (paper, ink, meta, rule and the code
   palette); use `var(--name)`, and keep every text color at 4.5:1 or more on its
   background in both themes.
+- Line breaks (#241): `text-wrap: pretty` in body text and `balance` in titles, headings and the
+  tagline. No `hyphens: auto`: the text is ragged right, and Portuguese posts keep English terms.
 - A post's opening words are set in small caps by `OpeningPhrase`
   (`plugins/opening_phrase.rb`), called from the post layout.
 - Every h2–h4 in a post links to itself through a `#` that `HeadingAnchors`
