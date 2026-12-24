@@ -11,3 +11,6 @@
 /pt/posts/*.md
   Content-Type: text/markdown; charset=utf-8
   Link: <https://blog.albertorocha.me/pt/posts/:splat>; rel="canonical"
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8

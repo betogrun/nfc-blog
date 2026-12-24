@@ -70,6 +70,10 @@ class TestPostMarkdown < Bridgetown::Test
     end
   end
 
+  it "serves llms.txt as UTF-8, for its titles in Portuguese" do
+    assert_includes File.read("output/_headers"), "/llms.txt\n  Content-Type: text/plain; charset=utf-8\n"
+  end
+
   it "keeps the page as the canonical address, for search engines" do
     headers = File.read("output/_headers")
 
