@@ -47,7 +47,7 @@ class Navigation < Bridgetown::Component
       Link.new("linkedin", "LinkedIn", "https://www.linkedin.com/in/#{social.linkedin}", true),
       Link.new("x", "X", "https://x.com/#{social.x}", true),
       Link.new("email", I18n.t("footer.email"), "mailto:#{@metadata.email}", false),
-      Link.new("rss", I18n.t("footer.rss"), Locales.path("/subscribe"), false)
+      Link.new("rss", "RSS", Locales.path("/rss"), false)
     ]
   end
 end

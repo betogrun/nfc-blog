@@ -1,12 +1,12 @@
 ---
 layout: default
-title: "Subscribe"
-description: "New posts, in the reader of your choice."
-permalink: /:locale/subscribe.*
+title: "RSS"
+description: "A way to follow the blog, with no sign-up or email."
+permalink: /:locale/rss.*
 ---
 <%# What a feed is and this language's address (#247), with its Portuguese version in
-    subscribe.pt.erb. The footer's RSS icon leads here. %>
-<article class="article subscribe">
+    rss.pt.erb. The footer's RSS icon leads here. %>
+<article class="article rss">
   <header class="article-header">
     <h1><%= data.title %></h1>
     <p class="article-description"><%= data.description %></p>
@@ -20,11 +20,11 @@ permalink: /:locale/subscribe.*
       same way.
     </p>
     <p>
-      There's no sign-up and no email to hand over, no algorithm decides what you see, and you
-      can stop whenever you like.
+      The blog asks for no sign-up and no email, no algorithm decides what you see, and you can
+      stop whenever you like.
     </p>
 
-    <h2>How to subscribe</h2>
+    <h2>How to follow</h2>
     <ol>
       <li>
         Pick a reader. <a href="https://feedly.com">Feedly</a> and
@@ -39,7 +39,7 @@ permalink: /:locale/subscribe.*
       <li>That's it: new posts show up there.</li>
     </ol>
     <p>
-      The posts in Portuguese have <a href="<%= Locales.path("/subscribe", :pt) %>" hreflang="pt">a feed of their own</a>.
+      The posts in Portuguese have <a href="<%= Locales.path("/rss", :pt) %>" hreflang="pt">a feed of their own</a>.
     </p>
   </div>
 </article>

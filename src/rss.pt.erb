@@ -1,11 +1,11 @@
 ---
 layout: default
-title: "Assinar"
-description: "Os posts novos, no leitor que você escolher."
-permalink: /:locale/subscribe.*
+title: "RSS"
+description: "Um jeito de acompanhar o blog, sem cadastro nem e-mail."
+permalink: /:locale/rss.*
 ---
-<%# The Portuguese version of subscribe.erb (#247). %>
-<article class="article subscribe">
+<%# The Portuguese version of rss.erb (#247). %>
+<article class="article rss">
   <header class="article-header">
     <h1><%= data.title %></h1>
     <p class="article-description"><%= data.description %></p>
@@ -19,11 +19,11 @@ permalink: /:locale/subscribe.*
       Isso é conhecido como RSS, e os podcasts funcionam do mesmo jeito.
     </p>
     <p>
-      Não tem cadastro nem e-mail pra informar, nenhum algoritmo decide o que você vê, e você
-      pode parar quando quiser.
+      O blog não pede cadastro nem e-mail, nenhum algoritmo decide o que você vê, e você pode
+      parar quando quiser.
     </p>
 
-    <h2>Como assinar</h2>
+    <h2>Como acompanhar</h2>
     <ol>
       <li>
         Escolha um leitor. O <a href="https://feedly.com">Feedly</a> e o
@@ -39,7 +39,7 @@ permalink: /:locale/subscribe.*
     </ol>
     <p>
       Este feed traz só os posts em português. Os posts em inglês têm
-      <a href="<%= Locales.path("/subscribe", :en) %>" hreflang="en">um feed próprio</a>.
+      <a href="<%= Locales.path("/rss", :en) %>" hreflang="en">um feed próprio</a>.
     </p>
   </div>
 </article>

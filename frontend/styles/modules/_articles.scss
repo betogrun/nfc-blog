@@ -483,8 +483,8 @@
   }
 }
 
-// The feed's address on the page about subscribing (#247), on a line of its own.
-.subscribe-address {
+// The feed's address on the RSS page (#247), on a line of its own.
+.feed-address {
   display: flex;
   flex-wrap: wrap;
   gap: 0 20px;
@@ -504,7 +504,7 @@
 
 // Small enough on a phone for the address to fit on one line.
 @include breakpoint(extra-small) {
-  .subscribe-address {
+  .feed-address {
     font-size: 12px;
   }
 }

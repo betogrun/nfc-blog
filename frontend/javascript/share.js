@@ -1,7 +1,7 @@
 // The share button (#145). On phones (a coarse pointer and the Web Share API) it opens the
 // system share sheet, falling back to copying the post's URL. Everywhere else it shows and
 // hides the row of share links under it (the ShareLinks component), where "copy link"
-// copies the URL; the page about subscribing (#247) copies the feed's address with it too. Hidden in the HTML, so it only shows when JavaScript runs.
+// copies the URL; the RSS page (#247) copies the feed's address with it too. Hidden in the HTML, so it only shows when JavaScript runs.
 import { buttonMessage } from "./button_message"
 import { shareMode } from "./share_mode"
 
