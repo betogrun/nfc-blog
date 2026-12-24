@@ -24,7 +24,7 @@ class TestInstantNavigation < Bridgetown::Test
   it "leaves out files and links that open no page" do
     excluded = rules("/").dig("prefetch", 0, "where", "and").filter_map { it["not"] }
 
-    assert_includes excluded, { "href_matches" => ["/*.xml", "/*.png"] }
+    assert_includes excluded, { "href_matches" => ["/*.xml", "/*.png", "/*.md", "/*.txt"] }
     assert_includes excluded, { "selector_matches" => ["[href^='#']", "[aria-current]", "[aria-haspopup='dialog']"] }
   end
 end

@@ -1,0 +1,27 @@
+---
+# An introduction to the blog for AI assistants (#249, https://llmstxt.org): the posts of both
+# languages, linked as Markdown (plugins/post_markdown.rb).
+layout: none
+permalink: /llms.txt
+sitemap: false
+---
+<% metadata = site.metadata %>
+# <%= metadata.title.html_safe %>
+
+> <%= metadata.description.html_safe %>
+
+A personal tech blog by <%= metadata.author %>, in English and Portuguese. The links below are to each post as Markdown; the same address without `.md` is its page.
+<% { "Posts" => :en, "Posts in Portuguese" => :pt }.each do |heading, locale| %>
+
+## <%= heading %>
+
+<% Locales.posts(locale).each do |post| %>
+- [<%= post.data.title.html_safe %>](<%= PostMarkdown.url(post) %>)<%= ": #{post.data.description}".html_safe if post.data.description %>
+<% end %>
+<% end %>
+
+## Optional
+
+- [About the author](<%= absolute_url "/about" %>)
+- [Feed](<%= absolute_url "/feed.xml" %>): the latest posts in English
+- [Feed in Portuguese](<%= absolute_url "/pt/feed.xml" %>): the latest posts in Portuguese
