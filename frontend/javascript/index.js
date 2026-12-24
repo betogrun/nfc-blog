@@ -9,6 +9,7 @@ import { setupKeyboard } from "./keyboard"
 import { setupSearch } from "./search"
 import { setupSearchDialog } from "./search_dialog"
 import { setupShortcuts } from "./shortcuts"
+import { setupPageChange } from "./page_change"
 import { setupSectionJumps } from "./section_jump"
 import { setupZoom } from "./zoom"
 
@@ -21,5 +22,6 @@ setupKeyboard()
 setupSearch()
 setupSearchDialog()
 setupShortcuts()
+setupPageChange()
 setupSectionJumps()
 setupZoom()

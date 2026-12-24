@@ -158,7 +158,8 @@ Work is issue-driven, and Ruby code is written test-first.
   like the zoom's (`data-zoom-morph`), or one transition changes the others. Without view
   transitions, under reduced motion or when the OS theme changes, the colors change at once.
 - Going to another page fades one out and the next in, rising 12px, in .25s, while the header stays still (#236), with
-  cross-document view transitions, in CSS alone (`modules/_page_change.scss`; the `@view-transition` rule is inline in the `<head>`,
+  cross-document view transitions (`modules/_page_change.scss`; on a page scrolled down the header
+  leaves and arrives with the page, `page_change.js`; the `@view-transition` rule is inline in the `<head>`,
   since the browser sometimes missed it in the stylesheet). Its
   `view-transition-name`s are off while a transition inside the page runs (`data-zoom-morph`,
   `data-theme-fade`, `data-section-jump`): a new one needs its mark added there.

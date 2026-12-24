@@ -3,8 +3,8 @@
 // =============================================================================
 
 // On the way to another page of the blog, one page fades out and the next fades in, with a
-// cross-document view transition, while the header, the same on every page, stays in place. No
-// JavaScript; without support, or under reduced motion, the page changes at once. The rule that
+// cross-document view transition, while the header, the same on every page, stays in place
+// (unless one of them is scrolled down: page_change.js). Without support, or under reduced motion, the page changes at once. The rule that
 // turns it on is inline in the <head> (src/_partials/_head.erb).
 
 $page-change-speed: .25s;
@@ -38,11 +38,13 @@ $between-pages: ":root:not([data-zoom-morph], [data-theme-fade], [data-section-j
       mix-blend-mode: normal;
     }
 
-    &::view-transition-old(root) {
+    &::view-transition-old(root),
+    &::view-transition-old(site-header):only-child {
       animation: page-leave $page-change-speed * .4 ease-in both;
     }
 
-    &::view-transition-new(root) {
+    &::view-transition-new(root),
+    &::view-transition-new(site-header):only-child {
       animation: page-arrive $page-change-speed * .6 ease-out $page-change-speed * .4 both;
     }
   }
