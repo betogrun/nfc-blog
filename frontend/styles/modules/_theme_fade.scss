@@ -3,7 +3,7 @@
 // =============================================================================
 
 // The whole page cross-fades from one theme to the other: the browser's own animation for the
-// root, with our timing. theme_fade.js sets data-theme-fade on <html> while it runs, and doesn't
+// root, with our timing. page_fade.js sets data-theme-fade on <html> while it runs, and doesn't
 // start it under reduced motion.
 
 $theme-fade-speed: .25s;

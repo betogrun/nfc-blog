@@ -1,0 +1,77 @@
+// =============================================================================
+// Going to a section of a post (#230)
+// =============================================================================
+
+$jump-speed: .25s;
+$jump-rise: 30px;
+$highlight-speed: 1.4s;
+
+// From the table of contents, the screen fades out and the section fades in, rising into place.
+// section_jump.js sets data-section-jump on <html> while it runs, and doesn't start it under
+// reduced motion.
+:root[data-section-jump] {
+  // The paper stays under both, so the page never flashes between them.
+  &::view-transition {
+    background-color: var(--page-background);
+  }
+
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+
+  &::view-transition-old(root) {
+    animation: section-leave $jump-speed * .4 ease-in both;
+  }
+
+  &::view-transition-new(root) {
+    animation: section-arrive $jump-speed * .8 ease-out $jump-speed * .2 both;
+  }
+}
+
+@keyframes section-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes section-arrive {
+  from {
+    opacity: 0;
+    transform: translateY($jump-rise);
+  }
+}
+
+// The heading the address points at lights up and fades, from any link to it. It shrinks to its
+// text (an h2 stays centered), so the color sits behind the words and not across the column.
+.article-content {
+  h2:target,
+  h3:target,
+  h4:target {
+    width: fit-content;
+  }
+
+  h2:target {
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .article-content :is(h2, h3, h4):target {
+    animation: section-highlight $highlight-speed ease-out;
+  }
+}
+
+@keyframes section-highlight {
+  0%,
+  35% {
+    background-color: var(--mark);
+    box-shadow: 0 0 0 5px var(--mark);
+  }
+
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 5px transparent;
+  }
+}

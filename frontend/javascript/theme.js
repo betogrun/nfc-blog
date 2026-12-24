@@ -1,6 +1,6 @@
 // The saved choice is applied before first paint by an inline script in the
 // <head> (see src/_partials/_head.erb). Without one, CSS follows the OS setting.
-import { clickedDuringFade, createThemeFade } from "./theme_fade"
+import { clickedDuringFade, createPageFade } from "./page_fade"
 
 const root = document.documentElement
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)")
@@ -17,7 +17,11 @@ const syncThemeSources = () => {
 }
 
 export function setupThemeToggle() {
-  const fade = createThemeFade({ document, matchMedia: (query) => window.matchMedia(query) })
+  const fade = createPageFade({
+    document,
+    matchMedia: (query) => window.matchMedia(query),
+    mark: "themeFade"
+  })
   const toggles = document.querySelectorAll("[data-theme-toggle]")
   const label = () => {
     const next = currentTheme() === "dark" ? "light" : "dark"
