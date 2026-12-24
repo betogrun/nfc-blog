@@ -167,6 +167,8 @@ Work is issue-driven, and Ruby code is written test-first.
   copies is decided in `code_text.js`, a pure module tested with `npm test` (`node --test`). `console` blocks copy only the
   commands after a `$` or `%` prompt; Rouge also marks some output as a prompt (`.gp`).
   `bash`, `shell`, `sh` and `zsh` blocks lose a leading `$ ` on each line and keep every line.
+  The button's message ("✓ Copied") and its label fade in through `button_message.js` (#234, tested with
+  `npm test`), which the share row's "copy link" uses too; the code button keeps one width.
 - Images marked `{: .zooming}` (#164): `zoom.js` wraps each in a `.zoom-open` button (named
   from `data-zoom*` attributes on `.article-content`) and opens it in a modal `<dialog>` at the
   largest size that fits the window, up to twice its own (`zoom_size.js`, tested with `npm test`).
