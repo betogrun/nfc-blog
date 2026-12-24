@@ -168,6 +168,10 @@ Work is issue-driven, and Ruby code is written test-first.
   The fonts must be ready when the page shows, or they change in the middle of it: the `<head>`
   preloads the four every page opens with, and `src/_headers` lets browsers keep everything under
   `/_bridgetown/static/` (`test/test_font_loading.rb`).
+- Pages are fetched when their link is hovered or pressed (#243), with speculation rules in the
+  `<head>` (`prefetch`, `moderate`; Chromium only for now, ignored elsewhere). Not `prerender`: it
+  would run a page's scripts before the reader opens it. A new kind of link that opens no page
+  (a file, a dialog) needs excluding there.
 - A link in the table of contents (#230) goes to its section through the same `page_fade.js`: the
   screen fades out and the section fades in, rising 30px into place, whatever the distance
   (`section_jump.js`, tested with `npm test`; `<html data-section-jump>`, `modules/_section_jump.scss`).
