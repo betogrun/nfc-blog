@@ -74,4 +74,9 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
         run: |
           npm ci --no-audit --no-fund
-          npx cf previews delete "pr-$PR" --worker blog --force # Worker name from cloudflare.config.ts
+          # Worker name from cloudflare.config.ts. A PR that ran without secrets (Dependabot's)
+          # has no preview to delete, which is fine; any other error fails the job.
+          if ! result=$(npx cf previews delete "pr-$PR" --worker blog --force 2>&1); then
+            echo "$result"
+            grep -q "Preview not found" <<< "$result"
+          fi
