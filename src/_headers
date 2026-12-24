@@ -2,3 +2,12 @@
 # may keep them without asking again: the fonts are then ready when the next page shows (#236).
 /_bridgetown/static/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The posts as Markdown (#249): UTF-8, and the post's page as the address for search engines.
+/posts/*.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://blog.albertorocha.me/posts/:splat>; rel="canonical"
+
+/pt/posts/*.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://blog.albertorocha.me/pt/posts/:splat>; rel="canonical"

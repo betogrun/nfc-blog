@@ -326,6 +326,11 @@ Work is issue-driven, and Ruby code is written test-first.
   language's address with a copy button (`share.js`). The feeds stay unstyled XML, found by readers
   through the `<head>`: browsers are dropping XSLT. Don't call the page
   "subscribe": that reads as a newsletter. The author approves the text.
+- Posts as Markdown (#249): each is also served at `/posts/<slug>.md` (`PostMarkdown`,
+  `plugins/post_markdown.rb`), with its data as front matter, full addresses and no Kramdown syntax;
+  the `<head>` names it and "markdown" after "share" links to it. `src/_headers` sets its type and
+  makes the page canonical. `/llms.txt` (`src/llms.txt.erb`) lists them for AI assistants, and
+  `check_deploy` follows its links.
 - Search (#159) is client-side, with Pagefind (an npm dev dependency, pinned): `bin/bt deploy`
   builds the site, then runs Pagefind over `output/` (settings in `pagefind.yml`), which writes
   the index and its script to `output/pagefind/`. The dev server builds no index: run

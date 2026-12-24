@@ -56,11 +56,26 @@ module CheckDeployFixtures
       "/robots.txt" => [200, "Sitemap: #{SITE}/sitemap.xml"],
       "/search" => [200, "search"], "/pt/search" => [200, "busca"],
       "/pagefind/pagefind.js" => [200, "export async function search() {}"]
-    }
+    }.merge(markdown_pages)
+  end
+
+  def markdown_pages
+    { "/llms.txt" => [200, "- [Hello](#{SITE}/posts/hello.md): a post"], "/posts/hello.md" => [200, "# Hello"] }
   end
 
   def problems(pages, legacy: ["/", "/about"], missing: HEALTHY_MISSING)
     Commands::CheckDeploy.problems(FakeHost.new(pages, missing:), site_url: SITE, legacy_paths: legacy)
+  end
+end
+
+# The posts as Markdown, found through llms.txt (#249).
+class TestCheckDeployMarkdown < Minitest::Test
+  include CheckDeployFixtures
+
+  def test_checks_the_posts_llms_txt_lists_as_markdown
+    pages = healthy_pages.except("/posts/hello.md")
+
+    assert_equal ["/posts/hello.md: status 404, expected 200"], problems(pages)
   end
 end
 
@@ -124,10 +139,10 @@ class TestCheckDeploy < Minitest::Test
   end
 
   def test_reports_missing_sitemap_feed_and_robots
-    pages = healthy_pages.except("/sitemap.xml", "/feed.xml", "/pt/feed.xml", "/robots.txt")
+    pages = healthy_pages.except("/sitemap.xml", "/feed.xml", "/pt/feed.xml", "/robots.txt", "/llms.txt")
+    missing = %w[/sitemap.xml /feed.xml /pt/feed.xml /robots.txt /llms.txt]
 
-    assert_equal %w[/sitemap.xml /feed.xml /pt/feed.xml /robots.txt].map { "#{it}: status 404, expected 200" },
-                 problems(pages)
+    assert_equal missing.map { "#{it}: status 404, expected 200" }, problems(pages)
   end
 
   # Unknown paths must get the site's 404 page with a 404 status, not a 200 or a bare error.

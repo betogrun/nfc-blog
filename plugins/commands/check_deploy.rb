@@ -13,7 +13,7 @@ module Commands
     include SiteUrl
 
     LEGACY_URLS = File.expand_path("../../test/fixtures/legacy_urls.txt", __dir__)
-    FEEDS = %w[/sitemap.xml /feed.xml /pt/feed.xml /robots.txt].freeze
+    FEEDS = %w[/sitemap.xml /feed.xml /pt/feed.xml /robots.txt /llms.txt].freeze
     # The search pages, kept out of the sitemap, and Pagefind's script, built after the site (#159).
     SEARCH = %w[/search /pt/search /pagefind/pagefind.js].freeze
     # A missing path in each language, and the <html lang> its 404 page must have.
@@ -104,11 +104,12 @@ module Commands
     end
 
     # Paths of the site's own URLs in the sitemap (with each page's translations) and the
-    # feeds' entries.
+    # feeds' entries, and in llms.txt (the posts as Markdown, #249).
     def self.linked_paths(responses, site_url)
       origin = site_url.chomp("/")
       urls = xml_values(responses["/sitemap.xml"], "loc, xhtml\\:link") +
-             %w[/feed.xml /pt/feed.xml].flat_map { xml_values(responses[it], "entry link[rel='alternate']") }
+             %w[/feed.xml /pt/feed.xml].flat_map { xml_values(responses[it], "entry link[rel='alternate']") } +
+             responses["/llms.txt"].body.scan(/\]\(([^)\s]+)\)/).flatten
 
       urls.filter_map { it.delete_prefix(origin) if it.start_with?("#{origin}/") }
     end

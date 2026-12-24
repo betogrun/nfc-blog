@@ -30,6 +30,8 @@ en:
     other_language: in Portuguese
     filed_under: filed under
     share: share
+    # The link to the post as Markdown (#249).
+    markdown: markdown
     link_copied: link copied
     copy_failed: copy failed
     copy_link: copy link
