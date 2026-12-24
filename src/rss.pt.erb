@@ -1,0 +1,45 @@
+---
+layout: default
+title: "RSS"
+description: "Um jeito de acompanhar o blog, sem cadastro nem e-mail."
+permalink: /:locale/rss.*
+---
+<%# The Portuguese version of rss.erb (#247). %>
+<article class="article rss">
+  <header class="article-header">
+    <h1><%= data.title %></h1>
+    <p class="article-description"><%= data.description %></p>
+  </header>
+
+  <div class="article-content">
+    <p>
+      <span class="opening">Este blog tem um feed:</span> um arquivo com os posts mais recentes,
+      sempre no mesmo endereço. Um aplicativo chamado leitor de feeds consulta esse arquivo de
+      tempos em tempos e mostra o que há de novo, junto com os outros sites que você acompanha.
+      Isso é conhecido como RSS, e os podcasts funcionam do mesmo jeito.
+    </p>
+    <p>
+      O blog não pede cadastro nem e-mail, nenhum algoritmo decide o que você vê, e você pode
+      parar quando quiser.
+    </p>
+
+    <h2>Como acompanhar</h2>
+    <ol>
+      <li>
+        Escolha um leitor. O <a href="https://feedly.com">Feedly</a> e o
+        <a href="https://www.inoreader.com">Inoreader</a> funcionam no navegador e no celular; o
+        <a href="https://netnewswire.com">NetNewsWire</a> é gratuito e de código aberto, pra Mac,
+        iPhone e iPad. Qualquer outro também serve.
+      </li>
+      <li>
+        Adicione este endereço nele:
+        <%= render "feed_address" %>
+      </li>
+      <li>Pronto: os posts novos aparecem lá.</li>
+    </ol>
+    <p>
+      Este feed traz só os posts em português. Os posts em inglês têm
+      <a href="<%= Locales.path("/rss", :en) %>" hreflang="en">um feed próprio</a>.
+    </p>
+  </div>
+</article>

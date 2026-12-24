@@ -1,0 +1,7 @@
+<%# The feed's address in the page's language, and a button that copies it (share.js shows it). %>
+<% feed = absolute_url(Locales.path("/feed.xml")) %>
+<span class="feed-address">
+  <a href="<%= feed %>"><%= feed %></a>
+  <button type="button" data-share-copy data-share-url="<%= feed %>" data-share-copied="<%= t("post.link_copied") %>"
+    data-share-failed="<%= t("post.copy_failed") %>" aria-live="polite" hidden><%= t("rss.copy") %></button>
+</span>

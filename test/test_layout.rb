@@ -48,7 +48,7 @@ class TestLayout < Bridgetown::Test
 
       links = document.query_selector_all(".site-footer nav a")
 
-      assert_equal(["GitHub", "LinkedIn", "X", "Email", "RSS feed"], links.map { it["aria-label"] })
+      assert_equal(%w[GitHub LinkedIn X Email RSS], links.map { it["aria-label"] })
       assert_equal "https://x.com/betogrun", links[2][:href]
       links.each { refute_nil it.query_selector("svg path") }
     end

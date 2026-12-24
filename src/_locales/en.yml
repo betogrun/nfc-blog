@@ -25,7 +25,6 @@ en:
   footer:
     elsewhere: Elsewhere
     email: Email
-    rss: RSS feed
   post:
     # After the title of a post listed in the other language.
     other_language: in Portuguese
@@ -128,3 +127,6 @@ en:
   # The privacy page (#209): the footer's link to it, next to About.
   privacy:
     link: Privacy
+  # The RSS page (#247): the button that copies the feed's address.
+  rss:
+    copy: copy address

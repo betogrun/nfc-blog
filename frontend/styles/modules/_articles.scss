@@ -483,6 +483,32 @@
   }
 }
 
+// The feed's address on the RSS page (#247), on a line of its own.
+.feed-address {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  align-items: baseline;
+  margin: 6px 0;
+  font-family: $mono-font-family;
+  font-size: 14px;
+  a {
+    overflow-wrap: anywhere;
+  }
+  button {
+    @extend %link-button;
+    font-size: 13px;
+    color: var(--meta);
+  }
+}
+
+// Small enough on a phone for the address to fit on one line.
+@include breakpoint(extra-small) {
+  .feed-address {
+    font-size: 12px;
+  }
+}
+
 // The share links the share button shows and hides on desktops (#145), on a line of their
 // own under a dotted rule. Vertical padding keeps the touch targets tall.
 .share-links {
