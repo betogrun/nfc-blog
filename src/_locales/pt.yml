@@ -33,6 +33,7 @@ pt:
     updated: atualizado em
     enable_javascript: Ative o JavaScript para ver os comentários.
     section_link: Link pra esta seção
+    note: Nota
     on_this_page: Nesta página
   code:
     copy: Copiar

@@ -14,7 +14,8 @@ layout: default
     <% end %>
   </header>
 
-  <% body = HeadingAnchors.add(OpeningPhrase.wrap(Autolinks.mark(yield)), label: t("post.section_link")) %>
+  <% text = Sidenotes.add(Autolinks.mark(yield), label: t("post.note")) %>
+  <% body = HeadingAnchors.add(OpeningPhrase.wrap(text), label: t("post.section_link")) %>
   <%= render ArticleToc.new(entries: TableOfContents.entries(body)) %>
 
   <div class="article-content" data-copy="<%= t("code.copy") %>"

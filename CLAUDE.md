@@ -143,6 +143,12 @@ Work is issue-driven, and Ruby code is written test-first.
 - Every h2–h4 in a post links to itself through a `#` that `HeadingAnchors`
   (`plugins/heading_anchors.rb`) appends in the post layout, using Kramdown's ids. Don't change
   how ids are generated: shared links point at them.
+- Footnotes in a post (`text[^name]`, then `[^name]: the note`) show beside the text (#245):
+  `Sidenotes` (`plugins/sidenotes.rb`), called from the post layout, copies each after its number.
+  From 1100px wide the copy hangs in the right margin; below, the number is a checkbox that opens it
+  under its line (CSS only). Kramdown's list stays for paper and the feeds. A note holds paragraphs
+  only (the build fails on a list or a code block), and doesn't go in a heading. Don't put in one
+  something the reader must do: on a phone it's closed.
 - On paper (`frontend/styles/_print.scss`, #147) an outside link prints its URL after its text.
   A link whose text already is its URL (an autolink, `<https://…>`) gets the `autolink` class
   from `Autolinks` (`plugins/autolinks.rb`, #163) in the post layout and prints it once.
