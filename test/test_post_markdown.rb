@@ -1,5 +1,6 @@
 require "minitest_helper"
 require "yaml"
+require_relative "../plugins/post_markdown"
 
 # Posts served as Markdown and the llms.txt that lists them (#249).
 class TestPostMarkdown < Bridgetown::Test

@@ -14,8 +14,8 @@ class Builders::PostMarkdown < SiteBuilder
     text = I18n.with_locale(post.data.locale) { ::PostMarkdown.render(post) }
 
     add_resource :pages, "#{path.delete_prefix("/")}.txt" do
-      layout :none
-      template_engine :none
+      layout "none"
+      template_engine "none"
       permalink path
       sitemap false
       content text
