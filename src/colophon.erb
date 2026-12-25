@@ -1,0 +1,86 @@
+---
+layout: default
+title: "Colophon"
+description: "How this blog is made."
+permalink: /:locale/colophon.*
+---
+<%# How the blog is made (#253), with its Portuguese version in colophon.pt.erb. Keep both true:
+    a change of font, tool or host changes a line here. %>
+<article class="article colophon">
+  <header class="article-header">
+    <h1><%= data.title %></h1>
+    <p class="article-description"><%= data.description %></p>
+  </header>
+
+  <div class="article-content">
+    <p>
+      <span class="opening">Printed books</span> often carry a colophon on their last page: a short note
+      on the type, the paper and the press behind the book. Since this blog looks like a book, it seemed
+      only fair that it had one too.
+    </p>
+
+    <h2>Type</h2>
+    <p>
+      There are three typefaces, each with its own job. Titles are in
+      <a href="https://github.com/octaviopardo/EBGaramond12">EB Garamond</a>, by Georg Duffner and Octavio
+      Pardo, which brings to the screen the types Claude Garamont made in the 16th century. The text is
+      in <a href="https://github.com/googlefonts/literata">Literata</a>, which TypeTogether drew for
+      Google Play Books. In other words, a typeface made for reading books on screens, which is just what
+      I needed here. And code and dates are in <a href="https://github.com/IBM/plex">IBM Plex Mono</a>.
+      All three are open source, and the files come from the blog itself, not from a font service.
+    </p>
+
+    <h2>Look</h2>
+    <p>
+      The idea was for a page here to feel like a page of a book: ink on paper, small caps to open a
+      post, and notes in the margin, right beside the text, as in
+      <a href="https://edwardtufte.github.io/tufte-css/">Edward Tufte's books</a>. And for those who read
+      at night, there is a dark theme. Under all of that is still the structure of
+      <a href="https://github.com/nielsenramon/chalk">Chalk</a>, the theme the blog started with, because
+      I have always liked it.
+    </p>
+
+    <h2>Build</h2>
+    <p>
+      Ruby is my favorite language, so the blog is made with
+      <a href="https://www.bridgetownrb.com">Bridgetown</a>, a site generator that lets me write
+      templates, components and configuration in Ruby. The posts are Markdown files, which can go
+      anywhere if one day I want to switch. There is little JavaScript, and no framework.
+    </p>
+    <p>
+      And what many people have already solved well, I didn't have to redo: search is
+      <a href="https://pagefind.app">Pagefind</a>, which runs in your browser, and comments are
+      <a href="https://giscus.app">giscus</a>, which keeps everything in GitHub Discussions.
+    </p>
+
+    <h2>Hosting</h2>
+    <p>
+      The result is a set of static files, served by
+      <a href="https://developers.cloudflare.com/workers/static-assets/">Cloudflare Workers</a>. GitHub
+      Actions tests every change and creates a preview link, where I see how it turned out before
+      publishing.
+    </p>
+
+    <h2>Principles</h2>
+    <p>
+      A few things hold for the whole blog. It has no ads, sets no cookies and doesn't track you, and
+      the <a href="<%= Locales.path("/privacy") %>">Privacy</a> page has the details. Links from years ago
+      still work. And you can read the posts without JavaScript, with just a keyboard, or on paper.
+    </p>
+
+    <h2>History</h2>
+    <p>
+      The blog began in 2017, on Jekyll and GitHub Pages, sat still for a good while and moved house in
+      2026. How I got to these choices is for another text:
+      <a href="<%= Locales.path("/posts/revamping-the-blog") %>">Why I didn't build my blog from
+      scratch</a>.
+    </p>
+
+    <h2>Source code</h2>
+    <p>
+      All of this is in a <a href="https://github.com/betogrun/nfc-blog">public repository on GitHub</a>:
+      the code, the posts and the history of every change. If you're curious about how something was
+      done, the answer is there. And if you find a mistake, open an issue.
+    </p>
+  </div>
+</article>

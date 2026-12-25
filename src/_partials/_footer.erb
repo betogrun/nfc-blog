@@ -12,6 +12,12 @@
   <% else %>
     <a class="site-footer-privacy" href="<%= navigation.privacy_path %>"><%= t("privacy.link") %></a>
   <% end %>
+  <span class="site-footer-divider" aria-hidden="true">·</span>
+  <% if navigation.colophon_page? %>
+    <span class="site-footer-colophon" aria-current="page"><%= t("colophon.link") %></span>
+  <% else %>
+    <a class="site-footer-colophon" href="<%= navigation.colophon_path %>"><%= t("colophon.link") %></a>
+  <% end %>
   <nav aria-label="<%= t("footer.elsewhere") %>">
     <% navigation.links.each do |link| %>
       <a href="<%= link.href %>" aria-label="<%= link.title %>"<% if link.external %> rel="noreferrer noopener" target="_blank"<% end %>>

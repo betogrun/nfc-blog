@@ -321,6 +321,9 @@ Work is issue-driven, and Ruby code is written test-first.
   missing from either page, when the pages name one the code dropped, or when a source touches
   `document.cookie`. A new key, cookie or third party means a new line on both pages and a new
   `updated` date; the author approves the text, as with posts.
+- Colophon (#253): `/colophon` and `/pt/colophon` (`src/colophon.erb`, `src/colophon.pt.erb`) say how
+  the blog is made; the footer links to them after Privacy. Changing a font, tool or host means
+  changing its line on both pages; the author approves the text.
 - RSS (#247): the footer's RSS icon leads to `/rss` and `/pt/rss`
   (`src/rss.erb`, `src/rss.pt.erb`), which explain what a feed is and give the
   language's address with a copy button (`share.js`). The feeds stay unstyled XML, found by readers

@@ -129,6 +129,9 @@ en:
   # The privacy page (#209): the footer's link to it, next to About.
   privacy:
     link: Privacy
+  # The colophon (#253): the footer's link to it, after Privacy.
+  colophon:
+    link: Colophon
   # The RSS page (#247): the button that copies the feed's address.
   rss:
     copy: copy address
