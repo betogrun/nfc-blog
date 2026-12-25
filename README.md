@@ -44,3 +44,15 @@ GitHub Actions deploys the build in `output/` to the Worker
 page, and pages rewritten by Cloudflare. CI needs the `CLOUDFLARE_API_TOKEN` and
 `CLOUDFLARE_ACCOUNT_ID` repository secrets and skips the deploy steps without them, as it
 does for Dependabot's pull requests, which run without repository secrets.
+
+## License
+
+- **Code:** the [MIT License](LICENSE), code samples in the posts included. The styles come from
+  [Chalk](https://github.com/nielsenramon/chalk), by Nielsen Ramon, also under MIT.
+- **Posts, the text of the pages and images** (`src/_posts`, `src/images` and the prose in
+  `src/*.erb`): © Alberto Rocha, all rights reserved. Quote them with a link, but please don't
+  republish them.
+- **Fonts** (`frontend/fonts`): the SIL Open Font License, with each family's license next to
+  its files.
+
+Logos and trademarks belong to their owners.
