@@ -104,6 +104,8 @@ pt:
     back_html: Vamos voltar pra <a href="%{home}">página inicial</a>!
   privacy:
     link: Privacidade
+  colophon:
+    link: Colofão
   rss:
     copy: copiar endereço
   # Tag names that differ from src/_data/tags.yml.

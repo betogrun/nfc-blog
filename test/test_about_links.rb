@@ -27,7 +27,7 @@ class TestAboutLinks < Bridgetown::Test
   end
 
   describe "footer" do
-    # Privacy (#209) follows it, before the icons.
+    # Privacy (#209) follows it.
     it "links to About between the row of dots and Privacy" do
       html get "/"
 
@@ -35,8 +35,8 @@ class TestAboutLinks < Bridgetown::Test
       after = about.next_element
 
       assert_equal ["/about", "About"], [about[:href], about.text.strip]
-      assert_equal %w[site-footer-divider site-footer-privacy nav],
-                   [after[:class], after.next_element[:class], after.next_element.next_element.name]
+      assert_equal %w[site-footer-divider site-footer-privacy],
+                   [after[:class], after.next_element[:class]]
     end
 
     it "marks About as the current page on the About page" do

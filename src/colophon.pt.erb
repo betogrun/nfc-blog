@@ -1,0 +1,76 @@
+---
+layout: default
+title: "Colofão"
+description: "Como este blog é feito."
+permalink: /:locale/colophon.*
+---
+<%# The Portuguese version of colophon.erb (#253): the same sections. %>
+<article class="article colophon">
+  <header class="article-header">
+    <h1><%= data.title %></h1>
+    <p class="article-description"><%= data.description %></p>
+  </header>
+
+  <div class="article-content">
+    <p>
+      <span class="opening">Livros impressos</span> costumam terminar com um colofão: uma nota curta
+      sobre as fontes, o papel e a gráfica. Este é o do blog.
+    </p>
+
+    <h2>Tipografia</h2>
+    <ul>
+      <li>
+        <strong>Títulos:</strong> <a href="https://github.com/octaviopardo/EBGaramond12">EB Garamond</a>,
+        de Georg Duffner e Octavio Pardo, uma releitura dos tipos que Claude Garamont fez no
+        século XVI.
+      </li>
+      <li>
+        <strong>Texto:</strong> <a href="https://github.com/googlefonts/literata">Literata</a>, que a
+        TypeTogether desenhou pra leitura de livros em telas, no Google Play Livros.
+      </li>
+      <li>
+        <strong>Código e datas:</strong> <a href="https://github.com/IBM/plex">IBM Plex Mono</a>, da
+        família de fontes da própria IBM.
+      </li>
+    </ul>
+    <p>As três são de código aberto, e é o próprio blog que serve os arquivos.</p>
+
+    <h2>Visual</h2>
+    <p>
+      As páginas são compostas como as de um livro: tinta sobre papel, versaletes na abertura dos
+      posts e notas na margem, uma ideia dos <a href="https://edwardtufte.github.io/tufte-css/">livros
+      de Edward Tufte</a>. Pra noite, há um tema escuro. Por baixo de tudo ainda está a estrutura do
+      <a href="https://github.com/nielsenramon/chalk">Chalk</a>, o tema com que o blog começou.
+    </p>
+
+    <h2>Construção</h2>
+    <p>
+      Os posts são arquivos Markdown, e o <a href="https://www.bridgetownrb.com">Bridgetown</a>
+      transforma cada um numa página HTML simples, com templates e componentes em Ruby. O JavaScript
+      é pouco e sem framework. A busca é o <a href="https://pagefind.app">Pagefind</a>, que roda no
+      seu navegador, e os comentários são o <a href="https://giscus.app">giscus</a>, guardados no
+      GitHub Discussions.
+    </p>
+
+    <h2>Hospedagem</h2>
+    <p>
+      As páginas são arquivos estáticos no <a href="https://developers.cloudflare.com/workers/static-assets/">Cloudflare
+      Workers</a>. O GitHub Actions testa cada mudança e publica.
+    </p>
+
+    <h2>Princípios</h2>
+    <ul>
+      <li>Sem anúncios, sem cookies e sem rastreamento: a página de <a href="<%= Locales.path("/privacy") %>">Privacidade</a> traz os detalhes.</li>
+      <li>Os links antigos continuam funcionando.</li>
+      <li>Dá pra ler os posts sem JavaScript, só com o teclado ou no papel.</li>
+    </ul>
+
+    <h2>História</h2>
+    <p>
+      O blog começou em 2017, com Jekyll e GitHub Pages, e mudou pro Bridgetown e pra Cloudflare em
+      2026. <a href="<%= Locales.path("/posts/revamping-the-blog") %>">Por que eu não fiz o meu blog do
+      zero</a> conta como cheguei nessas escolhas. Tudo, inclusive os posts, está
+      <a href="https://github.com/betogrun/nfc-blog">no GitHub</a>.
+    </p>
+  </div>
+</article>

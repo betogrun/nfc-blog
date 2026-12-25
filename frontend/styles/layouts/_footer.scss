@@ -3,8 +3,8 @@
 // =============================================================================
 
 // A row of dots, echoing the masthead's, a link to About for readers who end a post
-// wondering who wrote it and one to Privacy (#209), then the outside links as icons above
-// the copyright line.
+// wondering who wrote it, one to Privacy (#209) and one to the colophon (#253), then the
+// outside links as icons above the copyright line.
 // No rule: the pagination and the list end above it.
 
 @use "../variables" as *;
@@ -42,7 +42,8 @@
   }
   // In the spaced caps the header's links used to have.
   .site-footer-about,
-  .site-footer-privacy {
+  .site-footer-privacy,
+  .site-footer-colophon {
     @include touch-target;
     @include spaced-caps($caps-letter-spacing);
     font-family: $display-font-family;
@@ -51,11 +52,13 @@
     text-decoration: none;
   }
   a.site-footer-about:hover,
-  a.site-footer-privacy:hover {
+  a.site-footer-privacy:hover,
+  a.site-footer-colophon:hover {
     color: var(--ink-strong);
   }
   span.site-footer-about,
-  span.site-footer-privacy {
+  span.site-footer-privacy,
+  span.site-footer-colophon {
     color: var(--ink-strong);
   }
   .site-footer-divider {
