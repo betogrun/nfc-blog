@@ -93,6 +93,12 @@ All code, comments, documentation, posts, commit messages, issues, and pull
 requests are written in **English**. Conversations with the author may happen in
 Portuguese.
 
+## License
+
+MIT for the code (`LICENSE`, #255), all rights reserved for the posts, the pages' text and the
+images; the README says what each covers. Keep Chalk's copyright line in `LICENSE`. A new font
+goes in `frontend/fonts/` with its license; a font or other third-party file needs one that allows it.
+
 ## PR and commit style
 
 - Do not mention Claude Code or add `Co-Authored-By` trailers in commit messages
