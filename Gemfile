@@ -25,7 +25,7 @@ git_source(:codeberg) { "https://codeberg.org/#{it}.git" }
 
 # If you need to upgrade/switch Bridgetown versions, change the line below
 # and then run `bundle update bridgetown`
-gem "bridgetown", "~> 2.2.2"
+gem "bridgetown", "~> 2.2.3"
 
 # Plugins: sitemap and SEO/Open Graph metadata
 gem "bridgetown-seo-tag", "~> 7.0"
